@@ -1,0 +1,2276 @@
+[
+  {
+    "table": "t0",
+    "code": "N00",
+    "label": "Total number of significant accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N01",
+    "label": "Collisions of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N011",
+    "label": "Collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N012",
+    "label": "Collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N02",
+    "label": "Derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N03",
+    "label": "Level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N031",
+    "label": "Level crossing accidents on passive LCs",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N032",
+    "label": "Level crossing accidents on manual LCs",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N033",
+    "label": "Level crossing accidents on LCs automatic with user-side warning",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N034",
+    "label": "Level crossing accidents on LCs automatic with user-side protection",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N035",
+    "label": "Level crossing accidents on rail-side protected LCs",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N04",
+    "label": "Accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N05",
+    "label": "Fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N06",
+    "label": "Other accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N07",
+    "label": "Suicides",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N08",
+    "label": "Attempted suicides",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N10",
+    "label": "All accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t0",
+    "code": "N11",
+    "label": "Collisions of train relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t0",
+    "code": "N12",
+    "label": "Derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t0",
+    "code": "N13",
+    "label": "Level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t0",
+    "code": "N14",
+    "label": "Accidents to persons relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t0",
+    "code": "N15",
+    "label": "Fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t0",
+    "code": "N16",
+    "label": "Other accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t0",
+    "code": "N17",
+    "label": "Suicide events relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t0",
+    "code": "N18",
+    "label": "Total number of accidents involving at least one railway vehicle transporting dangerous goods",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N19",
+    "label": "Accidents involving dangerous goods NOT released",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N20",
+    "label": "Accidents involving dangerous goods which ARE released",
+    "unit": "count"
+  },
+  {
+    "table": "t0",
+    "code": "N21",
+    "label": "Total number of accidents involving at least one railway vehicle transporting dangerous goods relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t0",
+    "code": "N22",
+    "label": "Accidents involving dangerous goods NOT released relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t0",
+    "code": "N23",
+    "label": "Accidents involving dangerous goods which ARE released relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "LS00",
+    "label": "Total number of level-crossing users seriously injured in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "LS01",
+    "label": "Total number of level-crossing users seriously injured in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "LS011",
+    "label": "Level-crossing users seriously injured in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "LS012",
+    "label": "Level-crossing users seriously injured in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "LS02",
+    "label": "Total number of level-crossing users seriously injured in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "LS03",
+    "label": "Total number of level-crossing users seriously injured in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "LS04",
+    "label": "Total number of level-crossing users seriously injured in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "LS05",
+    "label": "Total number of level-crossing users seriously injured in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "LS06",
+    "label": "Total number of level-crossing users seriously injured in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "LS10",
+    "label": "Total number of level-crossing users seriously injured in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "LS11",
+    "label": "Total number of level-crossing users seriously injured in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "LS12",
+    "label": "Total number of level-crossing users seriously injured in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "LS13",
+    "label": "Total number of level-crossing users seriously injured in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "LS14",
+    "label": "Total number of level-crossing users seriously injured in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "LS15",
+    "label": "Total number of level-crossing users seriously injured in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "LS16",
+    "label": "Total number of level-crossing users seriously injured in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "OS00",
+    "label": "Total number of other persons seriously injured in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OS01",
+    "label": "Total number of other persons seriously injured in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OS011",
+    "label": "Other persons seriously injured in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OS012",
+    "label": "Other persons seriously injured in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OS02",
+    "label": "Total number of other persons seriously injured in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OS03",
+    "label": "Total number of other persons seriously injured in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OS04",
+    "label": "Total number of other persons seriously injured in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OS05",
+    "label": "Total number of other persons seriously injured in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OS06",
+    "label": "Total number of other persons seriously injured in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OS10",
+    "label": "Total number of other persons seriously injured in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "OS11",
+    "label": "Total number of other persons seriously injured in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "OS12",
+    "label": "Total number of other persons seriously injured in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "OS13",
+    "label": "Total number of other persons seriously injured in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "OS14",
+    "label": "Total number of other persons seriously injured in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "OS15",
+    "label": "Total number of other persons seriously injured in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "OS16",
+    "label": "Total number of other persons seriously injured in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "OSE00",
+    "label": "Other persons not on platform seriously injured",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSE011",
+    "label": "Other persons not on platform seriously injured in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSE012",
+    "label": "Other persons not on platform seriously injured in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSE02",
+    "label": "Other persons not on platform seriously injured in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSE03",
+    "label": "Other persons not on platform seriously injured in level-crossing accidents, including accidents involving pedestrians at level-crossings",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSE04",
+    "label": "Other persons not on platform seriously injured in accidents to persons caused by rolling stock in motion, with the exception of suicides",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSE05",
+    "label": "Other persons not on platform seriously injured in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSE06",
+    "label": "Other persons not on platform seriously injured in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSP00",
+    "label": "Other persons on platform seriously injured",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSP011",
+    "label": "Other persons on platform seriously injured in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSP012",
+    "label": "Other persons on platform seriously injured in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSP02",
+    "label": "Other persons on platform seriously injured in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSP03",
+    "label": "Other persons on platform seriously injured in level-crossing accidents, including accidents involving pedestrians at level-crossings",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSP04",
+    "label": "Other persons on platform seriously injured in accidents to persons caused by rolling stock in motion, with the exception of suicides",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSP05",
+    "label": "Other persons on platform seriously injured in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "OSP06",
+    "label": "Other persons on platform seriously injured in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS00",
+    "label": "Total number of passengers seriously injured in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS01",
+    "label": "Total number of passengers seriously injured in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS011",
+    "label": "Passengers seriously injured in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS012",
+    "label": "Passengers seriously injured in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS02",
+    "label": "Total number of passengers seriously injured in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS03",
+    "label": "Total number of passengers seriously injured in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS04",
+    "label": "Total number of passengers seriously injured in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS05",
+    "label": "Total number of passengers seriously injured in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS06",
+    "label": "Total number of passengers seriously injured in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS10",
+    "label": "Total number of passengers seriously injured in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "PS11",
+    "label": "Total number of passengers seriously injured in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "PS12",
+    "label": "Total number of passengers seriously injured in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "PS13",
+    "label": "Total number of passengers seriously injured in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "PS14",
+    "label": "Total number of passengers seriously injured in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "PS15",
+    "label": "Total number of passengers seriously injured in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "PS16",
+    "label": "Total number of passengers seriously injured in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "PS20",
+    "label": "Total number of passengers seriously injured in all accidents relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS21",
+    "label": "Total number of passengers seriously injured in collisions relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS22",
+    "label": "Total number of passengers seriously injured in derailments of trains relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS23",
+    "label": "Total number of passengers seriously injured in level-crossing accidents relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS24",
+    "label": "Total number of passengers seriously injured in accidents to persons caused by rolling stock in motion  relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS25",
+    "label": "Total number of passengers seriously injured in fires in rolling stock relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS26",
+    "label": "Total number of passengers seriously injured in other categories relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS30",
+    "label": "Passengers seriously injured in all accidents relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS31",
+    "label": "Passengers seriously injured in collisions relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS32",
+    "label": "Passengers seriously injured in derailments of trains relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS33",
+    "label": "Passengers seriously injured in level-crossing accidents relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS34",
+    "label": "Passengers seriously injured in accidents to persons caused by rolling stock in motion  relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS35",
+    "label": "Passengers seriously injured in fires in rolling stock relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "PS36",
+    "label": "Passengers seriously injured in other categories relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "SS00",
+    "label": "Total number of employees or contractors seriously injured in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "SS01",
+    "label": "Total number of employees or contractors seriously injured in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "SS011",
+    "label": "Employees seriously injured in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "SS012",
+    "label": "Employees seriously injured in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "SS02",
+    "label": "Total number of employees or contractors seriously injured in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "SS03",
+    "label": "Total number of employees or contractors seriously injured in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "SS04",
+    "label": "Total number of employees or contractors seriously injured in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "SS05",
+    "label": "Total number of employees or contractors seriously injured in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "SS06",
+    "label": "Total number of employees or contractors seriously injured in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "SS10",
+    "label": "Total number of employees or contractors seriously injured in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "SS11",
+    "label": "Total number of employees or contractors seriously injured in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "SS12",
+    "label": "Total number of employees or contractors seriously injured in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "SS13",
+    "label": "Total number of employees or contractors seriously injured in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "SS14",
+    "label": "Total number of employees or contractors seriously injured in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "SS15",
+    "label": "Total number of employees or contractors seriously injured in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "SS16",
+    "label": "Total number of employees or contractors seriously injured in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "TS00",
+    "label": "Total number of persons seriously injured in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "TS01",
+    "label": "Total number of persons seriously injured in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "TS011",
+    "label": "Persons seriously injured in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "TS012",
+    "label": "Persons seriously injured in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "TS02",
+    "label": "Total number of persons seriously injured in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "TS03",
+    "label": "Total number of persons seriously injured in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "TS04",
+    "label": "Total number of persons seriously injured in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "TS05",
+    "label": "Total number of persons seriously injured in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "TS06",
+    "label": "Total number of persons seriously injured in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "TS10",
+    "label": "Total number of persons seriously injured in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "TS11",
+    "label": "Total number of persons seriously injured in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "TS12",
+    "label": "Total number of persons seriously injured in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "TS13",
+    "label": "Total number of persons seriously injured in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "TS14",
+    "label": "Total number of persons seriously injured in accidents to persons caused by rolling stock in motion relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "TS15",
+    "label": "Total number of persons seriously injured in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "TS16",
+    "label": "Total number of persons seriously injured in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "US00",
+    "label": "Total number of unauthorised persons seriously injured in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "US01",
+    "label": "Total number of unauthorised persons seriously injured in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "US011",
+    "label": "Unauthorised persons seriously injured in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "US012",
+    "label": "Unauthorised persons seriously injured in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "US02",
+    "label": "Total number of unauthorised persons seriously injured in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "US03",
+    "label": "Total number of unauthorised persons seriously injured in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "US04",
+    "label": "Total number of unauthorised persons seriously injured in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "US05",
+    "label": "Total number of unauthorised persons seriously injured in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "US06",
+    "label": "Total number of unauthorised persons seriously injured in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t1",
+    "code": "US10",
+    "label": "Total number of unauthorised persons seriously injured in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "US11",
+    "label": "Total number of unauthorised persons seriously injured in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "US12",
+    "label": "Total number of unauthorised persons seriously injured in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "US13",
+    "label": "Total number of unauthorised persons seriously injured in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "US14",
+    "label": "Total number of unauthorised persons seriously injured in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "US15",
+    "label": "Total number of unauthorised persons seriously injured in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t1",
+    "code": "US16",
+    "label": "Total number of unauthorised persons seriously injured in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "LK00",
+    "label": "Total number of level-crossing users killed in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "LK01",
+    "label": "Total number of level-crossing users killed in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "LK011",
+    "label": "Total number of level-crossing users killed in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "LK012",
+    "label": "Total number of level-crossing users killed in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "LK02",
+    "label": "Total number of level-crossing users killed in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "LK03",
+    "label": "Total number of level-crossing users killed in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "LK04",
+    "label": "Total number of level-crossing users killed in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "LK05",
+    "label": "Total number of level-crossing users killed in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "LK06",
+    "label": "Total number of level-crossing users killed in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "LK10",
+    "label": "Total number of level-crossing users killed in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "LK11",
+    "label": "Total number of level-crossing users killed in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "LK12",
+    "label": "Total number of level-crossing users killed in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "LK13",
+    "label": "Total number oflevel-crossing users killed in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "LK14",
+    "label": "Total number of level-crossing users killed in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "LK15",
+    "label": "Total number of level-crossing users killed in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "LK16",
+    "label": "Total number of level-crossing users killed in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "OK00",
+    "label": "Total number of other persons killed in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OK01",
+    "label": "Total number of other persons killed in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OK011",
+    "label": "Total number of other persons killed in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OK012",
+    "label": "Total number of other persons killed in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OK02",
+    "label": "Total number of other persons killed in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OK03",
+    "label": "Total number of other persons killed in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OK04",
+    "label": "Total number of other persons killed in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OK05",
+    "label": "Total number of other persons killed in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OK06",
+    "label": "Total number of other persons killed in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OK10",
+    "label": "Total number of other persons killed in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "OK11",
+    "label": "Total number of other persons killed in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "OK12",
+    "label": "Total number of other persons killed in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "OK13",
+    "label": "Total number of other persons killed in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "OK14",
+    "label": "Total number of other persons killed in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "OK15",
+    "label": "Total number of other persons killed in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "OK16",
+    "label": "Total number of other persons killed in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "OKE00",
+    "label": "Total number of other persons not on platform killed",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKE011",
+    "label": "Total number of other persons not on platform killed in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKE012",
+    "label": "Total number of other persons not on platform killed in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKE02",
+    "label": "Total number of other persons not on killed injured in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKE03",
+    "label": "Total number of other persons not on platform killed in level-crossing accidents, including accidents involving pedestrians at level-crossings",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKE04",
+    "label": "Total number of other persons not on platform killed in accidents to persons caused by rolling stock in motion, with the exception of suicides",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKE05",
+    "label": "Total number of other persons not on platform killed in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKE06",
+    "label": "Total number of other persons not on platform killed in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKP00",
+    "label": "Total number of other persons on platform killed",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKP011",
+    "label": "Total number of other persons on platform killed in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKP012",
+    "label": "Total number of other persons on platform killed in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKP02",
+    "label": "Total number of other persons on platform killed in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKP03",
+    "label": "Total number of other persons on platform killed in level-crossing accidents, including accidents involving pedestrians at level-crossings",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKP04",
+    "label": "Total number of other persons on platform killed in accidents to persons caused by rolling stock in motion, with the exception of suicides",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKP05",
+    "label": "Total number of other persons on platform killed in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "OKP06",
+    "label": "Total number of other persons on platform killed in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK00",
+    "label": "Total number of passengers killed in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK01",
+    "label": "Total number of passengers killed in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK011",
+    "label": "Number of passengers killed in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK012",
+    "label": "Number of passengers killed in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK02",
+    "label": "Total number of passengers killed in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK03",
+    "label": "Total number of passengers killed in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK04",
+    "label": "Total number of passengers killed in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK05",
+    "label": "Total number of passengers killed in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK06",
+    "label": "Total number of passengers killed in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK10",
+    "label": "Total number of passengers killed in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "PK11",
+    "label": "Total number of passengers killed in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "PK12",
+    "label": "Total number of passengers killed in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "PK13",
+    "label": "Total number of passengers killed in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "PK14",
+    "label": "Total number of passengers killed in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "PK15",
+    "label": "Total number of passengers killed in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "PK16",
+    "label": "Total number of passengers killed in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "PK20",
+    "label": "Total number of passengers killed in all accidents relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK21",
+    "label": "Total number of passengers killed in collisions relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK22",
+    "label": "Total number of passengers killed in derailments of trains relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK23",
+    "label": "Total number of passengers killed in level-crossing accidents relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK24",
+    "label": "Total number of passengers killed in accidents to persons caused by rolling stock in motion  relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK25",
+    "label": "Total number of passengers killed in fires in rolling stock relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK26",
+    "label": "Total number of passengers killed in other categories relative to passenger train km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK30",
+    "label": "Total number of passengers killed in all accidents relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK31",
+    "label": "Total number of passengers killed in collisions relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK32",
+    "label": "Total number of passengers killed in derailments of trains relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK33",
+    "label": "Total number of passengers killed in level-crossing accidents relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK34",
+    "label": "Total number of passengers killed in accidents to persons caused by rolling stock in motion  relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK35",
+    "label": "Total number of passengers killed in fires in rolling stock relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "PK36",
+    "label": "Total number of passengers killed in other categories relative to passenger km",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "SK00",
+    "label": "Total number of employees killed in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "SK01",
+    "label": "Total number of employees killed in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "SK011",
+    "label": "Total number of employees killed in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "SK012",
+    "label": "Total number of employees killed in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "SK02",
+    "label": "Total number of employees killed in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "SK03",
+    "label": "Total number of employees killed in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "SK04",
+    "label": "Total number of employees killed in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "SK05",
+    "label": "Total number of employees killed in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "SK06",
+    "label": "Total number of employees killed in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "SK10",
+    "label": "Total number of employees killed in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "SK11",
+    "label": "Total number of employees killed in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "SK12",
+    "label": "Total number of employees killed in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "SK13",
+    "label": "Total number of employees killed in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "SK14",
+    "label": "Total number of employees killed in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "SK15",
+    "label": "Total number of employees killed in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "SK16",
+    "label": "Total number of employees killed in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "TK00",
+    "label": "Total number of persons killed in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "TK01",
+    "label": "Total number of persons killed in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "TK011",
+    "label": "Number of persons killed in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "TK012",
+    "label": "Number of persons killed in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "TK02",
+    "label": "Total number of persons killed in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "TK03",
+    "label": "Total number of persons killed in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "TK04",
+    "label": "Total number of persons killed in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "TK05",
+    "label": "Total number of persons killed in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "TK06",
+    "label": "Total number of persons killed in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "TK10",
+    "label": "Total number of persons killed in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "TK11",
+    "label": "Total number of persons killed in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "TK12",
+    "label": "Total number of persons killed in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "TK13",
+    "label": "Total number of persons killed in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "TK14",
+    "label": "Total number of persons killed in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "TK15",
+    "label": "Total number of persons killed in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "TK16",
+    "label": "Total number of persons killed in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "UK00",
+    "label": "Total number of unauthorised persons killed in all accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "UK01",
+    "label": "Total number of unauthorised persons killed in collisions",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "UK011",
+    "label": "Total number of unauthorised persons killed in collisions of train with rail vehicle",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "UK012",
+    "label": "Total number of unauthorised persons killed in collisions of train with obstacle within the clearance gauge",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "UK02",
+    "label": "Total number of unauthorised persons killed in derailments of trains",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "UK03",
+    "label": "Total number of unauthorised persons killed in level-crossing accidents",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "UK04",
+    "label": "Total number of unauthorised persons killed in accidents to persons caused by rolling stock in motion",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "UK05",
+    "label": "Total number of unauthorised persons killed in fires in rolling stock",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "UK06",
+    "label": "Total number ofunauthorised persons killed in other categories",
+    "unit": "count"
+  },
+  {
+    "table": "t2",
+    "code": "UK10",
+    "label": "Total number of unauthorised persons killed in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "UK11",
+    "label": "Total number of unauthorised persons killed in collisions relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "UK12",
+    "label": "Total number of unauthorised persons killed in derailments of trains relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "UK13",
+    "label": "Total number of unauthorised persons killed in level-crossing accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "UK14",
+    "label": "Total number of unauthorised persons killed in accidents to persons caused by rolling stock in motion  relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "UK15",
+    "label": "Total number of unauthorised persons killed in fires in rolling stock relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t2",
+    "code": "UK16",
+    "label": "Total number of unauthorised persons killed in other categories relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t3",
+    "code": "I00",
+    "label": "Total number of precursors",
+    "unit": "count"
+  },
+  {
+    "table": "t3",
+    "code": "I01",
+    "label": "Total precursors of accidents with broken rails",
+    "unit": "count"
+  },
+  {
+    "table": "t3",
+    "code": "I02",
+    "label": "Total precursors of accidents with track buckles and other track misalignments",
+    "unit": "count"
+  },
+  {
+    "table": "t3",
+    "code": "I03",
+    "label": "Total precursors of accidents with wrong-side signalling failures",
+    "unit": "count"
+  },
+  {
+    "table": "t3",
+    "code": "I04",
+    "label": "Total precursors of accidents with signals passed at danger",
+    "unit": "count"
+  },
+  {
+    "table": "t3",
+    "code": "I041",
+    "label": "Total precursors of accidents with signals passed at danger when passing a danger point",
+    "unit": "count"
+  },
+  {
+    "table": "t3",
+    "code": "I042",
+    "label": "Total precursors of accidents with signals passed at danger without passing a danger point",
+    "unit": "count"
+  },
+  {
+    "table": "t3",
+    "code": "I05",
+    "label": "Total precursors of accidents with broken wheels on rolling stock in service",
+    "unit": "count"
+  },
+  {
+    "table": "t3",
+    "code": "I06",
+    "label": "Total precursors of accidents with broken axles on rolling stock in service",
+    "unit": "count"
+  },
+  {
+    "table": "t3",
+    "code": "I10",
+    "label": "Total number of precursors in all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t3",
+    "code": "I11",
+    "label": "Total precursors of accidents  with broken rails relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t3",
+    "code": "I12",
+    "label": "Total precursors of accidents with track buckles relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t3",
+    "code": "I13",
+    "label": "Total precursors of accidents with wrong-side signalling failures relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t3",
+    "code": "I14",
+    "label": "Total precursors of accidents with signals passed at danger relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t3",
+    "code": "I15",
+    "label": "Total precursors of accidents with broken wheels on rolling stock in service relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t3",
+    "code": "I16",
+    "label": "Total precursors of accidents with broken axles on rolling stock in service relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t4",
+    "code": "C00",
+    "label": "Economic impact of ALL accidents",
+    "unit": "eur"
+  },
+  {
+    "table": "t4",
+    "code": "C01",
+    "label": "Economic impact of fatalities",
+    "unit": "eur"
+  },
+  {
+    "table": "t4",
+    "code": "C02",
+    "label": "Economic impact of serious injuries",
+    "unit": "eur"
+  },
+  {
+    "table": "t4",
+    "code": "C03",
+    "label": "Cost of material damages to rolling stock or infrastructure for all accidents",
+    "unit": "eur"
+  },
+  {
+    "table": "t4",
+    "code": "C04",
+    "label": "Cost of delays as a consequence of all accidents",
+    "unit": "eur"
+  },
+  {
+    "table": "t4",
+    "code": "C05",
+    "label": "Minutes of delays of passenger trains of all accidents",
+    "unit": "minutes"
+  },
+  {
+    "table": "t4",
+    "code": "C06",
+    "label": "Minutes of delays of freight trains of all accidents",
+    "unit": "minutes"
+  },
+  {
+    "table": "t4",
+    "code": "C07",
+    "label": "Cost of damage to the environment for all accidents",
+    "unit": "eur"
+  },
+  {
+    "table": "t4",
+    "code": "C10",
+    "label": "Economic impact of significant accidents ONLY",
+    "unit": "eur"
+  },
+  {
+    "table": "t4",
+    "code": "C13",
+    "label": "Cost of material damages to rolling stock or infrastructure for significant accidents",
+    "unit": "eur"
+  },
+  {
+    "table": "t4",
+    "code": "C14",
+    "label": "Cost of delays as a consequence of significant accidents",
+    "unit": "eur"
+  },
+  {
+    "table": "t4",
+    "code": "C15",
+    "label": "Minutes of delays of passenger trains of significant accidents",
+    "unit": "minutes"
+  },
+  {
+    "table": "t4",
+    "code": "C16",
+    "label": "Minutes of delays of freight trains of significant accidents",
+    "unit": "minutes"
+  },
+  {
+    "table": "t4",
+    "code": "C17",
+    "label": "Cost of damage to the environment for significant accidents",
+    "unit": "eur"
+  },
+  {
+    "table": "t4",
+    "code": "C20",
+    "label": "Economic impact of ALL accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t4",
+    "code": "C21",
+    "label": "Economic impact of significant accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t4",
+    "code": "C22",
+    "label": "Economic impact of fatalities relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t4",
+    "code": "C23",
+    "label": "Economic impact of serious injuries relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t4",
+    "code": "C24",
+    "label": "Cost of material damages to rolling stock or infrastructure of all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t4",
+    "code": "C25",
+    "label": "Cost of delays as a consequence of all accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t4",
+    "code": "C26",
+    "label": "Cost of material damages to rolling stock or infrastructure of significant accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t4",
+    "code": "C27",
+    "label": "Cost of delays as a consequence of significant accidents relative to train km",
+    "unit": "rate_tkm"
+  },
+  {
+    "table": "t5",
+    "code": "T01",
+    "label": "Percentage of tracks with Automatic Train Protection (ATP) in operation",
+    "unit": "pct"
+  },
+  {
+    "table": "t5",
+    "code": "T02",
+    "label": "Percentage of train kilometres using operational ATP systems",
+    "unit": "pct"
+  },
+  {
+    "table": "t5",
+    "code": "T03",
+    "label": "Total number of active and passive level crossings",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T04",
+    "label": "Total number of active and passive level crossings relative to track km",
+    "unit": "rate_trk"
+  },
+  {
+    "table": "t5",
+    "code": "T06",
+    "label": "Total number of active level crossings",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T07",
+    "label": "Total number of active level crossings with automatic user-side warning",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T08",
+    "label": "Total number of active level crossings with automatic user-side protection",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T081",
+    "label": "Total number of active level crossings with automatic user-side protection",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T09",
+    "label": "Total number of active level crossings with automatic user-side protection and warning",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T10",
+    "label": "Total number of active level crossings with automatic user-side protection and warning, and rail-side protection",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T11",
+    "label": "Total number of active level crossings with manual user-side warning",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T12",
+    "label": "Total number of active level crossings with manual user-side protection",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T13",
+    "label": "Total number of active level crossings with manual user-side protection and warning",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T14",
+    "label": "Total number of passive level crossings",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T15",
+    "label": "Total number of active level crossings - Manual",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T16",
+    "label": "Total number of active level crossings relative to line km",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T17",
+    "label": "Total number of active level crossings with automatic user-side warning relative to line km",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T18",
+    "label": "Total number of active level crossings with automatic user-side protection relative to line km",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T19",
+    "label": "Total number of active level crossings with automatic user-side protection and warning relative to line km",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T20",
+    "label": "Total number of active level crossings with automatic user-side protection and warning, and rail-side protection relative to line km",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T21",
+    "label": "Total number of active level crossings with manual user-side warning relative to line km",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T22",
+    "label": "Total number of active level crossings with manual user-side protection relative to line km",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T23",
+    "label": "Total number of active level crossings with manual user-side protection and warning relative to line km",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T24",
+    "label": "Total number of passive level crossings  relative to line km",
+    "unit": "count"
+  },
+  {
+    "table": "t5",
+    "code": "T25",
+    "label": "Total number of active level crossings relative to track km",
+    "unit": "rate_trk"
+  },
+  {
+    "table": "t5",
+    "code": "T26",
+    "label": "Total number of active level crossings with automatic user-side warning relative to track km",
+    "unit": "rate_trk"
+  },
+  {
+    "table": "t5",
+    "code": "T27",
+    "label": "Total number of active level crossings with automatic user-side protection relative to track km",
+    "unit": "rate_trk"
+  },
+  {
+    "table": "t5",
+    "code": "T28",
+    "label": "Total number of active level crossings with automatic user-side protection and warning relative to track km",
+    "unit": "rate_trk"
+  },
+  {
+    "table": "t5",
+    "code": "T29",
+    "label": "Total number of active level crossings with automatic user-side protection and warning, and rail-side protection relative to track km",
+    "unit": "rate_trk"
+  },
+  {
+    "table": "t5",
+    "code": "T30",
+    "label": "Total number of active level crossings with manual user-side warning relative to track km",
+    "unit": "rate_trk"
+  },
+  {
+    "table": "t5",
+    "code": "T31",
+    "label": "Total number of active level crossings with manual user-side protection relative to track km",
+    "unit": "rate_trk"
+  },
+  {
+    "table": "t5",
+    "code": "T32",
+    "label": "Total number of active level crossings with manual user-side protection and warning relative to track km",
+    "unit": "rate_trk"
+  },
+  {
+    "table": "t5",
+    "code": "T33",
+    "label": "Total number of passive level crossings  relative to track km",
+    "unit": "rate_trk"
+  },
+  {
+    "table": "t5",
+    "code": "TP01",
+    "label": "Percentage of tracks with Train Protection Systems (TPSs) in operation providing warning",
+    "unit": "pct"
+  },
+  {
+    "table": "t5",
+    "code": "TP02",
+    "label": "Percentage of tracks with Train Protection Systems (TPSs) in operation providing warning and automatic stop",
+    "unit": "pct"
+  },
+  {
+    "table": "t5",
+    "code": "TP03",
+    "label": "Percentage of tracks with Train Protection Systems (TPSs) in operation providing warning and automatic stop and discrete supervision of speed",
+    "unit": "pct"
+  },
+  {
+    "table": "t5",
+    "code": "TT01",
+    "label": "Percentage of train kilometers run with Train Protection Systems (TPSs) in operation providing warning",
+    "unit": "pct"
+  },
+  {
+    "table": "t5",
+    "code": "TT02",
+    "label": "Percentage of train kilometers run with Train Protection Systems (TPSs) in operation providing warning and automatic stop",
+    "unit": "pct"
+  },
+  {
+    "table": "t5",
+    "code": "TT03",
+    "label": "Percentage of train kilometers run with Train Protection Systems (TPSs) in operation providing warning and automatic stop and discrete supervision of speed",
+    "unit": "pct"
+  },
+  {
+    "table": "t6",
+    "code": "R01",
+    "label": "Total number of train km",
+    "unit": "mln_tkm"
+  },
+  {
+    "table": "t6",
+    "code": "R02",
+    "label": "Number of passenger km",
+    "unit": "mln_pkm"
+  },
+  {
+    "table": "t6",
+    "code": "R03",
+    "label": "Number of track kilometres",
+    "unit": "km"
+  },
+  {
+    "table": "t6",
+    "code": "R04",
+    "label": "Number of other train km",
+    "unit": "mln_tkm"
+  },
+  {
+    "table": "t6",
+    "code": "R05",
+    "label": "Number of passenger train km",
+    "unit": "mln_tkm"
+  },
+  {
+    "table": "t6",
+    "code": "R06",
+    "label": "Number of freight train km",
+    "unit": "mln_tkm"
+  },
+  {
+    "table": "t6",
+    "code": "R07",
+    "label": "Number of freight tonne km",
+    "unit": "mln_ftkm"
+  },
+  {
+    "table": "t6",
+    "code": "R08",
+    "label": "Number of line kilometres",
+    "unit": "km"
+  },
+  {
+    "table": "t7",
+    "code": "R09",
+    "label": "Average percentage of work passengers per year",
+    "unit": "pct"
+  },
+  {
+    "table": "t7",
+    "code": "R10",
+    "label": "Average percentage of non-work passengers per year",
+    "unit": "pct"
+  },
+  {
+    "table": "t7",
+    "code": "R11",
+    "label": "National value of preventing a fatality",
+    "unit": "eur"
+  },
+  {
+    "table": "t7",
+    "code": "R12",
+    "label": "National value of preventing a serious injury",
+    "unit": "eur"
+  },
+  {
+    "table": "t7",
+    "code": "R13",
+    "label": "National value of time for a work passenger of a train an hour",
+    "unit": "eur"
+  },
+  {
+    "table": "t7",
+    "code": "R14",
+    "label": "National value of time for a non-work passenger of a train an hour",
+    "unit": "eur"
+  },
+  {
+    "table": "t7",
+    "code": "R15",
+    "label": "National value of time for a tonne freight an hour",
+    "unit": "eur"
+  },
+  {
+    "table": "t7",
+    "code": "R16",
+    "label": "Fall back value of preventing a fatality",
+    "unit": "eur"
+  },
+  {
+    "table": "t7",
+    "code": "R17",
+    "label": "Fall back value of preventing a serious injury",
+    "unit": "eur"
+  },
+  {
+    "table": "t7",
+    "code": "R18",
+    "label": "Fall back value of time for a work passenger of a train an hour",
+    "unit": "eur"
+  },
+  {
+    "table": "t7",
+    "code": "R19",
+    "label": "Fall back value of time for a non-work passenger of a train an hour",
+    "unit": "eur"
+  },
+  {
+    "table": "t7",
+    "code": "R20",
+    "label": "Fall back value of time for a tonne freight an hour",
+    "unit": "eur"
+  }
+]

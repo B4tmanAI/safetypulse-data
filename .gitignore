@@ -1,0 +1,9 @@
+# Julkinen repo: vain data/, docs/ ja README.md
+*
+!.gitignore
+!.gitattributes
+!README.md
+!data/
+!data/**
+!docs/
+!docs/**
