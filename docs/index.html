@@ -57,6 +57,7 @@ h3{font-size:14px;font-weight:650}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
+.hint{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 a{color:var(--accent)}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -221,6 +222,7 @@ footer{font-size:12px;color:var(--muted)}
           <label class="sel" for="ovYear" style="font-size:12px;color:var(--muted)">Vuosi <select id="ovYear"></select></label>
           <div class="chips" id="ovWin" role="group" aria-label="Keskiarvojakso"></div>
         </div>
+        <p class="chart-note">Kuolleet (TK00) ja FWSI sisältävät luvattomat liikkujat radalla (UK00), mutta eivät itsemurhia (N07). Itsemurhat näkyvät vain niille erikseen nimetyissä kaavioissa.</p>
       </div>
       <div class="kpis six" id="kpis" aria-live="polite"></div>
     </section>
@@ -385,18 +387,19 @@ footer{font-size:12px;color:var(--muted)}
         <span class="eyebrow" id="cmpTableSub"></span>
       </header>
       <div class="scroll"><table class="grid" id="cmpTable"></table></div>
+      <p class="chart-note">Kokonaiskuolleet (TK00) ja FWSI sisältävät luvattomat liikkujat radalla (UK00), mutta eivät itsemurhia (N07). Itsemurhat ovat mukana vain rivillä ”Itsemurhat + luvattomat / milj. junakm”.</p>
     </section>
 
     <section class="two-eq">
       <div class="panel"><header><h2>Onnettomuudet / milj. junakm</h2><span class="eyebrow" id="cmpSub1">N00 / R01</span></header><div id="cmpChart1"></div><div class="legend" id="cmpLeg1"></div></div>
-      <div class="panel"><header><h2>Kuolleet / milj. junakm</h2><span class="eyebrow" id="cmpSub2">TK00 / R01</span></header><div id="cmpChart2"></div><div class="legend" id="cmpLeg2"></div></div>
+      <div class="panel"><header><h2>Kuolleet / milj. junakm</h2><span class="eyebrow" id="cmpSub2">TK00 / R01</span></header><div id="cmpChart2"></div><div class="legend" id="cmpLeg2"></div><p class="chart-note">Sisältää luvattomat liikkujat (UK00) sekä muut onnettomuusuhrit; ei sisällä itsemurhia (N07).</p></div>
       <div class="panel"><header><h2>Matkustajakuolemat / mrd. henkilökm</h2><span class="eyebrow" id="cmpSub5">PK00 / R02 · ERA A-10</span></header><div id="cmpChart5"></div><div class="legend" id="cmpLeg5"></div></div>
       <div class="panel"><header><h2>Matkustajien vakavat loukkaantumiset / mrd. hkm</h2><span class="eyebrow" id="cmpSub6">PS00 / R02</span></header><div id="cmpChart6"></div><div class="legend" id="cmpLeg6"></div></div>
       <div class="panel"><header><h2>Henkilöstökuolemat / mrd. junakm</h2><span class="eyebrow" id="cmpSub7">SK00 / R01 · ERA A-26</span></header><div id="cmpChart7"></div><div class="legend" id="cmpLeg7"></div></div>
       <div class="panel"><header><h2>Henkilöstön vakavat loukkaantumiset / mrd. junakm</h2><span class="eyebrow" id="cmpSub8">SS00 / R01</span></header><div id="cmpChart8"></div><div class="legend" id="cmpLeg8"></div></div>
       <div class="panel"><header><h2>Tasoristeysonnettomuudet / milj. junakm</h2><span class="eyebrow" id="cmpSub9">N03 / R01 · ERA A-28</span></header><div id="cmpChart9"></div><div class="legend" id="cmpLeg9"></div></div>
       <div class="panel"><header><h2>Ennakkotapaukset / milj. junakm</h2><span class="eyebrow" id="cmpSub3">I00 / R01</span></header><div id="cmpChart3"></div><div class="legend" id="cmpLeg3"></div></div>
-      <div class="panel"><header><h2>FWSI / milj. junakm</h2><span class="eyebrow" id="cmpSub10">(TK00 + 0,1·TS00) / R01 · ERA A-8</span></header><div id="cmpChart10"></div><div class="legend" id="cmpLeg10"></div></div>
+      <div class="panel"><header><h2>FWSI / milj. junakm</h2><span class="eyebrow" id="cmpSub10">(TK00 + 0,1·TS00) / R01 · ERA A-8</span></header><div id="cmpChart10"></div><div class="legend" id="cmpLeg10"></div><p class="chart-note">FWSI (Fatalities and Weighted Serious Injuries): kuolleet (TK00) + 0,1 × vakavasti loukkaantuneet (TS00) jaettuna miljoonilla junakilometreillä (R01). Sisältää luvattomat liikkujat (UK00/US00), ei sisällä itsemurhia (N07). Pienempi arvo tarkoittaa parempaa turvallisuutta.</p></div>
       <div class="panel"><header><h2>ATP-kattavuus radoilla (%)</h2><span class="eyebrow" id="cmpSub4">T01</span></header><div id="cmpChart4"></div><div class="legend" id="cmpLeg4"></div></div>
     </section>
 
@@ -421,7 +424,7 @@ footer{font-size:12px;color:var(--muted)}
         </div>
       </header>
       <div class="attr" id="cmpRank"></div>
-      <p class="chart-note">Klikkaa maata lisätäksesi tai poistaaksesi sen rinnakkaisvertailusta. EU-27-rivi on laskettu suoritepainotetusti ERA:n raportointimenetelmällä.</p>
+      <p class="chart-note" id="cmpRankNote">Klikkaa maata lisätäksesi tai poistaaksesi sen rinnakkaisvertailusta. EU-27-rivi on laskettu suoritepainotetusti ERA:n raportointimenetelmällä.</p>
     </section>
   </div>
 
@@ -444,6 +447,7 @@ footer{font-size:12px;color:var(--muted)}
             </select>
           </label>
         </div>
+        <p class="chart-note">Kuolleet (TK00) ja FWSI sisältävät luvattomat liikkujat radalla (UK00), mutta eivät itsemurhia (N07). Itsemurhat näkyvät erillisessä ”Itsemurhat ja luvattomien kuolemat” -kaaviossa.</p>
       </div>
       <div class="kpis six" id="fiKpis"></div>
     </section>
@@ -466,6 +470,7 @@ footer{font-size:12px;color:var(--muted)}
         <header><h2>Pääturvallisuustulokset (FI)</h2><span class="eyebrow">Kuolleet, loukkaantuneet &amp; onnettomuudet · ERA A-3</span></header>
         <div id="fiOutcomes"></div>
         <div class="legend" id="fiOutcomesLeg"></div>
+        <p class="chart-note">Sisältää luvattomat liikkujat (UK00/US00), ei sisällä itsemurhia (N07).</p>
       </div>
       <div class="panel">
         <header><h2>Sisäiset vs. ulkoiset onnettomuudet (FI)</h2><span class="eyebrow">ERA A-17</span></header>
@@ -497,6 +502,7 @@ footer{font-size:12px;color:var(--muted)}
         <header><h2>Itsemurhat ja luvattomien kuolemat (FI)</h2><span class="eyebrow">N07 &amp; UK00 · ERA A-21</span></header>
         <div id="fiSuic"></div>
         <div class="legend" id="fiSuicLeg"></div>
+        <p class="chart-note">Itsemurhat (N07) tilastoidaan erillään merkittävistä onnettomuuksista eivätkä sisälly TK00-kuolleisiin. Luvattomat radalla liikkujat (UK00) sisältyvät myös TK00-kuolleisiin.</p>
       </div>
     </section>
 
@@ -504,6 +510,7 @@ footer{font-size:12px;color:var(--muted)}
       <div class="panel">
         <header><h2>Kuolleet ja vakavasti loukkaantuneet ryhmittäin</h2><span class="eyebrow" id="fiVictimSub"></span></header>
         <div class="attr" id="fiVictims"></div>
+        <p class="chart-note">Sisältää luvattomat liikkujat (UK00/US00), ei sisällä itsemurhia (N07).</p>
       </div>
       <div class="panel">
         <header><h2>Ennakkotapaukset ja tekninen turvallisuus</h2><span class="eyebrow" id="fiTechSub"></span></header>
@@ -556,6 +563,38 @@ footer{font-size:12px;color:var(--muted)}
       <p style="margin-top:0;max-width:80ch">Sivusto esittää Euroopan unionin rautatieviraston (ERA) julkaisemia Common Safety Indicators (CSI) -tilastoja. Kansalliset turvallisuusviranomaiset (Suomessa Liikenne- ja viestintävirasto Traficom) raportoivat CSI-tiedot vuosittain rautatieturvallisuusdirektiivin (EU) 2016/798 mukaisesti.</p>
       <ul id="srcLinks" style="padding-left:18px;margin:8px 0 14px"></ul>
       <p class="caveat" id="note2006"></p>
+      <div class="src-sub">
+        <h3 style="margin-bottom:8px">Keskeisten tunnuslukujen selitteet</h3>
+        <p style="margin:0 0 12px;max-width:80ch"><strong>FWSI / milj. junakm</strong> (<em>Fatalities and Weighted Serious Injuries</em>, kuolleet ja painotetut vakavasti loukkaantuneet per miljoona junakilometriä, ERA A-8): yhdistetty turvallisuustunnusluku, joka lasketaan kaavalla <span class="mono">(TK00 + 0,1 × TS00) / R01</span>. Yksi vakavasti loukkaantunut painotetaan kertoimella 0,1 (10 vakavasti loukkaantunutta vastaa painoltaan yhtä kuollutta). Suhteutus liikennesuoritteeseen (milj. junakm, R01) tekee erikokoisista rautatieverkoista keskenään vertailukelpoisia; pienempi luku tarkoittaa parempaa turvallisuustasoa.</p>
+        <h3 style="margin-bottom:8px">Milloin itsemurhat ja luvattomat liikkujat sisältyvät kuolleisiin?</h3>
+        <div class="scroll">
+          <table class="logtbl">
+            <thead>
+              <tr><th>Mittari / näkymä</th><th>Itsemurhat (N07)</th><th>Luvattomat radalla (UK00)</th><th>Selite</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Kaikki kuolleet (<span class="mono">TK00</span>) ja <span class="mono">FWSI</span></th>
+                <td><strong>Ei mukana</strong></td>
+                <td><strong>Mukana</strong></td>
+                <td>Merkittävien onnettomuuksien uhrit: matkustajat (<span class="mono">PK00</span>) + henkilöstö (<span class="mono">SK00</span>) + tasoristeysten käyttäjät (<span class="mono">LK00</span>) + luvattomat (<span class="mono">UK00</span>) + muut (<span class="mono">OK00</span>).</td>
+              </tr>
+              <tr>
+                <th>Erilliset uhriryhmät (<span class="mono">PK00</span>, <span class="mono">SK00</span>, <span class="mono">LK00</span>)</th>
+                <td><strong>Ei mukana</strong></td>
+                <td><strong>Ei mukana</strong></td>
+                <td>Käsittää vain kyseisen uhriryhmän (esim. pelkät matkustajat tai rautatiehenkilöstö).</td>
+              </tr>
+              <tr>
+                <th>Itsemurhat (<span class="mono">N07</span>) sekä <em>Itsemurhat + luvattomat</em> (<span class="mono">N07 + UK00</span>, ERA A-21 / A-22)</th>
+                <td><strong>Mukana</strong></td>
+                <td><strong>Mukana</strong> (kun <span class="mono">UK00</span> mainittu)</td>
+                <td>Itsemurhat raportoidaan ERA CSI -tilastoissa erillään onnettomuuksista ja näkyvät vain näissä erikseen nimetyissä kaavioissa ja riveissä.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
       <div class="src-sub">
         <h3 style="margin-bottom:8px">Tekijänoikeus, uudelleenkäyttö ja vastuuvapaus</h3>
         <p style="margin:0 0 8px;max-width:80ch">Tilastoaineiston lähde ja tekijänoikeus: <strong>© European Union Agency for Railways (ERA)</strong>, Common Safety Indicators (CSI). ERA:n julkaisemien aineistojen uudelleenkäyttö on sallittua, kun lähde mainitaan.</p>
@@ -627,6 +666,8 @@ const TILES = [
 ];
 
 const LINE_COLORS = ["var(--fi)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--c6)"];
+const FWSI_HELP = "FWSI (Fatalities and Weighted Serious Injuries): kuolleet (TK00) + 0,1 × vakavasti loukkaantuneet (TS00) jaettuna miljoonilla junakilometreillä (R01). Sisältää luvattomat liikkujat (UK00/US00), ei sisällä itsemurhia (N07). Pienempi luku tarkoittaa parempaa turvallisuutta.";
+const TK00_HELP = "Kaikki kuolleet merkittävissä onnettomuuksissa (TK00): sisältää luvattomat radalla liikkujat (UK00), matkustajat (PK00), henkilöstön (SK00), tasoristeysten käyttäjät (LK00) ja muut (OK00). Ei sisällä itsemurhia (N07).";
 const ACC_TYPES = [
   ["N01","Törmäykset","var(--c1)"],
   ["N02","Suistumiset","var(--c5)"],
@@ -1288,13 +1329,13 @@ async function renderOverview() {
   const dec0 = win === 1 ? 0 : 1;
   const cards = [
     ["Merkittävät onnettomuudet", n00, "N00", rN00 != null ? `${fmtNum(rN00, 3)} / milj. junakm` : ""],
-    ["Kuolleet (kaikki)", tk00, "TK00", rTk != null ? `${fmtNum(rTk, 3)} / milj. junakm` : ""],
-    ["Vakavasti loukkaantuneet", ts00, "TS00", fwsi != null ? `FWSI ${fmtNum(fwsi, 3)} / milj. junakm` : ""],
+    ["Kuolleet (kaikki)", tk00, "TK00", rTk != null ? `${fmtNum(rTk, 3)} / milj. junakm` : "", null, TK00_HELP],
+    ["Vakavasti loukkaantuneet", ts00, "TS00", fwsi != null ? `FWSI ${fmtNum(fwsi, 3)} / milj. junakm` : "", null, FWSI_HELP],
     ["Matkustajat (kuol. / loukk.)", null, null, rPk != null ? `${fmtNum(rPk, 3)} kuol. / mrd. hkm` : "", `${fmtNum(pk00, dec0)} / ${fmtNum(ps00, dec0)}`],
     ["Henkilöstö (kuol. / loukk.)", null, null, rSk != null ? `${fmtNum(rSk, 2)} kuol. / mrd. junakm` : "", `${fmtNum(sk00, dec0)} / ${fmtNum(ss00, dec0)}`],
     ["Ennakkotapaukset (I00)", i00, "I00", rate("I00", yi, "r01") != null ? `${fmtNum(rate("I00", yi, "r01"), 2)} / milj. junakm` : ""]
   ];
-  cards.forEach(([label, val, code, sub2, customVal]) => {
+  cards.forEach(([label, val, code, sub2, customVal, sub2Tip]) => {
     let dTxt = "", dCls = "delta";
     if (win === 1 && code && val != null && prevYi >= 0) {
       const prev = metric(code, prevYi, 1);
@@ -1310,7 +1351,7 @@ async function renderOverview() {
       el("b", {}, customVal != null ? customVal : fmtNum(val, dec0)),
       el("span", {}, label),
       dTxt ? el("span", {class: dCls}, dTxt) : null,
-      sub2 ? el("span", {class: "delta"}, sub2) : null
+      sub2 ? el("span", {class: sub2Tip ? "delta hint" : "delta", title: sub2Tip || null}, sub2) : null
     ));
   });
 
@@ -1356,7 +1397,12 @@ async function renderOverview() {
       box.append(b);
     }
   }
-  $("mapSub").textContent = `${mapCode} · ${wInfo.label}${mapUnit}`;
+  const mapSub = $("mapSub");
+  mapSub.textContent = mapCode === "FWSI"
+    ? `FWSI · ${wInfo.label} · (TK00 + 0,1·TS00) / milj. junakm`
+    : `${mapCode} · ${wInfo.label}${mapUnit}`;
+  mapSub.title = mapCode === "FWSI" ? FWSI_HELP : "";
+  mapSub.classList.toggle("hint", mapCode === "FWSI");
 
   // Onnettomuustrendi
   $("ovTrendTitle").textContent = `Merkittävät onnettomuudet tyypeittäin (${scopeLbl})`;
@@ -1388,7 +1434,7 @@ function renderOverviewTheme(scope, yi, win, wInfo, scopeLbl) {
     const [b1, l1] = makePanel(
       `Pääturvallisuustulokset (${scopeLbl})`,
       `ERA A-3 · ${yrs[0]}–${yrs[yrs.length - 1]}`,
-      "Kuolleet (TK00) ja vakavasti loukkaantuneet (TS00) pinottuina pylväinä, merkittävät onnettomuudet (N00) viivana."
+      "Kuolleet (TK00) ja vakavasti loukkaantuneet (TS00) pinottuina pylväinä, merkittävät onnettomuudet (N00) viivana. Sisältää luvattomat liikkujat (UK00/US00), ei sisällä itsemurhia (N07)."
     );
     renderComboBarLineSvg(b1, l1, yrs, [
       {label: "Kuolleet (TK00)", color: "var(--c2)", vals: yrs.map((_, i) => scopeYearVal("TK00", scope, i, "abs"))},
@@ -1401,7 +1447,7 @@ function renderOverviewTheme(scope, yi, win, wInfo, scopeLbl) {
     const [b2, l2] = makePanel(
       `Onnettomuus-, kuolleisuus- ja FWSI-trendit (${scopeLbl})`,
       `ERA A-7 & A-8${smTxt}`,
-      "Onnettomuudet, kuolleet ja FWSI per milj. junakm; matkustajakuolemat per mrd. henkilökm."
+      "Onnettomuudet, kuolleet ja FWSI per milj. junakm; matkustajakuolemat per mrd. henkilökm. FWSI = (TK00 + 0,1 × TS00) / R01. TK00 ja FWSI sisältävät luvattomat liikkujat (UK00), eivät itsemurhia (N07)."
     );
     renderLineSvg(b2, l2, yrs, [
       {label: "Onnettomuudet / milj. junakm", color: "var(--c1)", vals: yrs.map((_, i) => scopeAgg("N00", scope, i, sm, "r01"))},
@@ -1435,7 +1481,7 @@ function renderOverviewTheme(scope, yi, win, wInfo, scopeLbl) {
     const [b4] = makePanel(
       `Kuolleet ja loukkaantuneet uhriryhmittäin (${scopeLbl})`,
       `ERA A-19 · ${wInfo.label}`,
-      "Kuolleet ja vakavasti loukkaantuneet ilman itsemurhia (keskiarvo / v. monivuotisella jaksolla)."
+      "Merkittävien onnettomuuksien uhrit (keskiarvo / v. monivuotisella jaksolla): sisältää luvattomat liikkujat (UK00/US00), ei sisällä itsemurhia (N07)."
     );
     const vGroups = [
       ["Luvattomat radalla", "UK00", "US00"],
@@ -1891,9 +1937,9 @@ async function renderCompare() {
   const metrics = [
     ["Merkittävät onnettomuudet (N00 / v.)", cc => aggVal("N00", cc, yi, win, "abs")],
     ["Onnettomuudet / milj. junakm", cc => aggVal("N00", cc, yi, win, "r01")],
-    ["Kuolleet yhteensä (TK00 / v.)", cc => aggVal("TK00", cc, yi, win, "abs")],
-    ["Kuolleet / milj. junakm (ERA A-9)", cc => aggVal("TK00", cc, yi, win, "r01")],
-    ["FWSI / milj. junakm (ERA A-8)", cc => fwsiAt(cc, yi, win)],
+    ["Kuolleet yhteensä (TK00 / v.)", cc => aggVal("TK00", cc, yi, win, "abs"), TK00_HELP],
+    ["Kuolleet / milj. junakm (ERA A-9)", cc => aggVal("TK00", cc, yi, win, "r01"), TK00_HELP],
+    ["FWSI / milj. junakm (ERA A-8)", cc => fwsiAt(cc, yi, win), FWSI_HELP],
     ["Vakavasti loukkaantuneet (TS00 / v.)", cc => aggVal("TS00", cc, yi, win, "abs")],
     ["Matkustajakuolemat (PK00, jakso yht.)", cc => aggSum("PK00", cc, yi, win)],
     ["Matkustajakuolemat / mrd. hkm (ERA A-10)", cc => aggVal("PK00", cc, yi, win, "r02")],
@@ -1914,8 +1960,8 @@ async function renderCompare() {
   const hr = el("tr", {}, el("th", {}, "Mittari"), ...st.cmpCountries.map(cc => el("th", {}, `${cc} · ${countryName(cc)}`)));
   tbl.append(el("thead", {}, hr));
   const tb = el("tbody");
-  metrics.forEach(([lbl, fn]) => {
-    tb.append(el("tr", {}, el("th", {scope: "row"}, lbl), ...st.cmpCountries.map(cc => el("td", {class: "num"}, fmtCompact(fn(cc))))));
+  metrics.forEach(([lbl, fn, tip]) => {
+    tb.append(el("tr", {}, el("th", {scope: "row", class: tip ? "hint" : null, title: tip || null}, lbl), ...st.cmpCountries.map(cc => el("td", {class: "num"}, fmtCompact(fn(cc))))));
   });
   tbl.append(tb);
 
@@ -1999,6 +2045,9 @@ async function renderCompare() {
   const maxV = Math.max(1e-6, ...rows.map(r => r.val));
   $("cmpRankTitle").textContent = rankMeta[0];
   $("cmpRankSub").textContent = `${wInfo.label}${euVal != null ? ` · EU-27: ${fmtNum(euVal, rankMeta[2])}${rankMeta[1]}` : ""}`;
+  $("cmpRankNote").textContent =
+    "Klikkaa maata lisätäksesi tai poistaaksesi sen rinnakkaisvertailusta. EU-27-rivi on laskettu suoritepainotetusti ERA:n raportointimenetelmällä." +
+    (mKey === "fwsi" ? ` ${FWSI_HELP}` : mKey === "fat_rate" ? ` ${TK00_HELP}` : "");
   const rk = $("cmpRank"); rk.textContent = "";
   rows.forEach(r => {
     const pct = Math.max(0, Math.min(100, (r.val / maxV) * 100));
@@ -2061,16 +2110,16 @@ async function renderFinland() {
   const fiSkSum = aggSum("SK00", "FI", yi, win), fiSsSum = aggSum("SS00", "FI", yi, win);
   [
     ["Merkittävät onnettomuudet", fmtNum(aggVal("N00","FI",yi,win,"abs"), dec0), `${fmtNum(fiRate, 3)} / milj. junakm`],
-    ["Kuolleet (TK00)", fmtNum(aggVal("TK00","FI",yi,win,"abs"), dec0), `${fmtNum(aggVal("TK00","FI",yi,win,"r01"), 3)} / milj. junakm`],
-    ["Vakavasti loukkaantuneet", fmtNum(aggVal("TS00","FI",yi,win,"abs"), dec0), `FWSI ${fmtNum(fiFwsi, 3)} / milj. junakm`],
+    ["Kuolleet (TK00)", fmtNum(aggVal("TK00","FI",yi,win,"abs"), dec0), `${fmtNum(aggVal("TK00","FI",yi,win,"r01"), 3)} / milj. junakm`, TK00_HELP],
+    ["Vakavasti loukkaantuneet", fmtNum(aggVal("TS00","FI",yi,win,"abs"), dec0), `FWSI ${fmtNum(fiFwsi, 3)} / milj. junakm`, FWSI_HELP],
     ["Matkustajat (kuol. / loukk.)", `${fmtNum(fiPkSum, 0)} / ${fmtNum(fiPsSum, 0)}`, `${win > 1 ? `${win} v. yht. · ` : ""}${fmtNum(fiPkRate, 3)} kuol. / mrd. hkm`],
     ["Henkilöstö (kuol. / loukk.)", `${fmtNum(fiSkSum, 0)} / ${fmtNum(fiSsSum, 0)}`, `${win > 1 ? `${win} v. yht. · ` : ""}${fmtNum(fiSkRate, 2)} kuol. / mrd. junakm`],
     ["ATP-kattavuus radoilla", `${fmtNum(aggVal("T01","FI",yi,win,"abs"), 1)} %`, "Table 5 · T01 (%)"]
-  ].forEach(([lbl, val, sub]) => {
+  ].forEach(([lbl, val, sub, tip]) => {
     fk.append(el("div", {class: "kpi"},
       el("b", {}, val),
       el("span", {}, lbl),
-      el("span", {class: "delta"}, sub)
+      el("span", {class: tip ? "delta hint" : "delta", title: tip || null}, sub)
     ));
   });
 
