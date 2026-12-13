@@ -141,9 +141,15 @@ svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
 .attr-row.click{cursor:pointer}
 .attr-row.click:hover{background:var(--soft)}
 .attr-row.fi{background:color-mix(in srgb,var(--fi) 11%,transparent);font-weight:600}
+.attr-row.eu{background:color-mix(in srgb,var(--accent) 8%,transparent);font-weight:600;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
 .attr-row .mono{text-align:right}
 .bar{height:8px;background:var(--soft);border-radius:999px;overflow:hidden;position:relative}
 .bar>i{display:block;height:100%;background:var(--c,var(--accent));border-radius:999px}
+.bar-seg{display:flex;height:10px;background:var(--soft);border-radius:999px;overflow:hidden;width:100%}
+.bar-seg>i{display:block;height:100%}
+.subbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1020px){.kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* taulukot */
 .scroll{overflow-x:auto}
@@ -206,10 +212,29 @@ footer{font-size:12px;color:var(--muted)}
         <div class="scope-bar">
           <div class="chips" id="ovScope" role="group" aria-label="Yleiskuvan alue"></div>
           <label class="sel" for="ovYear" style="font-size:12px;color:var(--muted)">Vuosi <select id="ovYear"></select></label>
+          <div class="chips" id="ovWin" role="group" aria-label="Keskiarvojakso"></div>
         </div>
       </div>
-      <div class="kpis" id="kpis" aria-live="polite"></div>
+      <div class="kpis six" id="kpis" aria-live="polite"></div>
     </section>
+
+    <section class="panel" aria-label="ERA-raportin teemavalinta">
+      <div class="subbar">
+        <div class="chips" id="ovTheme" role="group" aria-label="ERA 2026 -raportin kuvaajateema"></div>
+        <div class="controls" style="gap:8px">
+          <label class="sel" for="ovSmooth">Aikasarjojen tasoitus
+            <select id="ovSmooth">
+              <option value="1">Vuosiarvo (1 v.)</option>
+              <option value="3">3 v. liukuva ka.</option>
+              <option value="5">5 v. liukuva ka.</option>
+              <option value="10">10 v. liukuva ka.</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-eq" id="ovThemeGrid"></section>
 
     <section class="two">
       <div class="panel">
@@ -222,6 +247,7 @@ footer{font-size:12px;color:var(--muted)}
             <select id="mapInd" aria-label="Kartan indikaattori"></select>
             <select id="mapNorm" aria-label="Kartan normalisointi">
               <option value="r01">Per milj. junakm</option>
+              <option value="r02">Per mrd. henkilökm</option>
               <option value="abs">Absoluuttinen</option>
             </select>
           </div>
@@ -278,7 +304,10 @@ footer{font-size:12px;color:var(--muted)}
             <span class="eyebrow" id="exRankSub"></span>
           </div>
           <select id="exRankMode" aria-label="Pylväskaavion jakso">
-            <option value="last">Valittu loppuvuosi</option>
+            <option value="last">Valittu loppuvuosi (1 v.)</option>
+            <option value="avg3">3 v. keskiarvo</option>
+            <option value="avg5">5 v. keskiarvo</option>
+            <option value="avg10">10 v. keskiarvo</option>
             <option value="avg">Aikavälin keskiarvo</option>
             <option value="sum">Aikavälin summa</option>
           </select>
@@ -292,7 +321,15 @@ footer{font-size:12px;color:var(--muted)}
             <h2 id="exLineTitle">Aikasarja maittain</h2>
             <span class="eyebrow" id="exLineSub"></span>
           </div>
-          <div class="chips" id="exPresets"></div>
+          <div class="controls" style="gap:6px">
+            <select id="exSmooth" aria-label="Aikasarjan liukuva keskiarvo">
+              <option value="1">Vuosiarvo</option>
+              <option value="3">3 v. liukuva ka.</option>
+              <option value="5">5 v. liukuva ka.</option>
+              <option value="10">10 v. liukuva ka.</option>
+            </select>
+            <div class="chips" id="exPresets"></div>
+          </div>
         </header>
         <div class="chips" id="exCountries" style="margin-bottom:10px"></div>
         <div id="exLine"></div>
@@ -321,7 +358,16 @@ footer{font-size:12px;color:var(--muted)}
     <section class="panel filters" aria-label="Maavertailun valinnat">
       <div class="controls" style="margin-bottom:10px">
         <div class="chips" id="cmpPresets" role="group" aria-label="Maaryhmät"></div>
-        <label class="sel" for="cmpYear">Vertailuvuosi <select id="cmpYear"></select></label>
+        <label class="sel" for="cmpYear">Vuosi <select id="cmpYear"></select></label>
+        <div class="chips" id="cmpWin" role="group" aria-label="Vertailujakso"></div>
+        <label class="sel" for="cmpSmooth">Aikasarjat
+          <select id="cmpSmooth">
+            <option value="1">Vuosiarvo (1 v.)</option>
+            <option value="3">3 v. liukuva ka.</option>
+            <option value="5">5 v. liukuva ka.</option>
+            <option value="10">10 v. liukuva ka.</option>
+          </select>
+        </label>
       </div>
       <div class="chips" id="cmpCountries" role="group" aria-label="Valitut maat (enintään 6)"></div>
     </section>
@@ -335,10 +381,40 @@ footer{font-size:12px;color:var(--muted)}
     </section>
 
     <section class="two-eq">
-      <div class="panel"><header><h2>Onnettomuudet / milj. junakm</h2><span class="eyebrow">N00 / R01</span></header><div id="cmpChart1"></div><div class="legend" id="cmpLeg1"></div></div>
-      <div class="panel"><header><h2>Kuolleet / milj. junakm</h2><span class="eyebrow">TK00 / R01</span></header><div id="cmpChart2"></div><div class="legend" id="cmpLeg2"></div></div>
-      <div class="panel"><header><h2>Ennakkotapaukset / milj. junakm</h2><span class="eyebrow">I00 / R01</span></header><div id="cmpChart3"></div><div class="legend" id="cmpLeg3"></div></div>
-      <div class="panel"><header><h2>ATP-kattavuus radoilla (%)</h2><span class="eyebrow">T01</span></header><div id="cmpChart4"></div><div class="legend" id="cmpLeg4"></div></div>
+      <div class="panel"><header><h2>Onnettomuudet / milj. junakm</h2><span class="eyebrow" id="cmpSub1">N00 / R01</span></header><div id="cmpChart1"></div><div class="legend" id="cmpLeg1"></div></div>
+      <div class="panel"><header><h2>Kuolleet / milj. junakm</h2><span class="eyebrow" id="cmpSub2">TK00 / R01</span></header><div id="cmpChart2"></div><div class="legend" id="cmpLeg2"></div></div>
+      <div class="panel"><header><h2>Matkustajakuolemat / mrd. henkilökm</h2><span class="eyebrow" id="cmpSub5">PK00 / R02 · ERA A-10</span></header><div id="cmpChart5"></div><div class="legend" id="cmpLeg5"></div></div>
+      <div class="panel"><header><h2>Matkustajien vakavat loukkaantumiset / mrd. hkm</h2><span class="eyebrow" id="cmpSub6">PS00 / R02</span></header><div id="cmpChart6"></div><div class="legend" id="cmpLeg6"></div></div>
+      <div class="panel"><header><h2>Henkilöstökuolemat / mrd. junakm</h2><span class="eyebrow" id="cmpSub7">SK00 / R01 · ERA A-26</span></header><div id="cmpChart7"></div><div class="legend" id="cmpLeg7"></div></div>
+      <div class="panel"><header><h2>Henkilöstön vakavat loukkaantumiset / mrd. junakm</h2><span class="eyebrow" id="cmpSub8">SS00 / R01</span></header><div id="cmpChart8"></div><div class="legend" id="cmpLeg8"></div></div>
+      <div class="panel"><header><h2>Tasoristeysonnettomuudet / milj. junakm</h2><span class="eyebrow" id="cmpSub9">N03 / R01 · ERA A-28</span></header><div id="cmpChart9"></div><div class="legend" id="cmpLeg9"></div></div>
+      <div class="panel"><header><h2>Ennakkotapaukset / milj. junakm</h2><span class="eyebrow" id="cmpSub3">I00 / R01</span></header><div id="cmpChart3"></div><div class="legend" id="cmpLeg3"></div></div>
+      <div class="panel"><header><h2>FWSI / milj. junakm</h2><span class="eyebrow" id="cmpSub10">(TK00 + 0,1·TS00) / R01 · ERA A-8</span></header><div id="cmpChart10"></div><div class="legend" id="cmpLeg10"></div></div>
+      <div class="panel"><header><h2>ATP-kattavuus radoilla (%)</h2><span class="eyebrow" id="cmpSub4">T01</span></header><div id="cmpChart4"></div><div class="legend" id="cmpLeg4"></div></div>
+    </section>
+
+    <section class="panel">
+      <header>
+        <div>
+          <h2 id="cmpRankTitle">Kaikkien maiden ERA-vertailu</h2>
+          <span class="eyebrow" id="cmpRankSub"></span>
+        </div>
+        <div class="controls" style="gap:8px">
+          <select id="cmpRankMetric" aria-label="Maavertailun ERA-mittari">
+            <option value="fat_rate">Kaikki kuolleet / milj. junakm (ERA A-9)</option>
+            <option value="pass_fat">Matkustajakuolemat / mrd. henkilökm (ERA A-10)</option>
+            <option value="pass_inj">Matkustajien vakavat loukkaantumiset / mrd. hkm</option>
+            <option value="staff_fat">Henkilöstökuolemat / mrd. junakm (ERA A-26)</option>
+            <option value="staff_inj">Henkilöstön vakavat loukkaantumiset / mrd. junakm</option>
+            <option value="fwsi">FWSI / milj. junakm (ERA A-8)</option>
+            <option value="lc_rate">Tasoristeysonnettomuudet / milj. junakm (ERA A-28)</option>
+            <option value="prec_ratio">Ennakkotapaukset / onnettomuus -suhde (ERA A-30)</option>
+            <option value="costs">Onnettomuuksien kustannukset, milj. € (ERA A-2)</option>
+          </select>
+        </div>
+      </header>
+      <div class="attr" id="cmpRank"></div>
+      <p class="chart-note">Klikkaa maata lisätäksesi tai poistaaksesi sen rinnakkaisvertailusta. EU-27-rivi on laskettu suoritepainotetusti ERA:n raportointimenetelmällä.</p>
     </section>
   </div>
 
@@ -346,16 +422,54 @@ footer{font-size:12px;color:var(--muted)}
   <div class="tabpanel" id="tab-suomi" role="tabpanel" aria-labelledby="tabbtn-suomi" hidden>
     <section class="summary">
       <div class="panel picture">
-        <div class="eyebrow">Suomi · FI</div>
+        <div class="eyebrow" id="fiEyebrow">Suomi · FI</div>
         <h2 id="fiTitle">Suomen rautatieturvallisuus</h2>
         <p id="fiText" class="muted">Ladataan Suomen tilastoja…</p>
+        <div class="scope-bar">
+          <label class="sel" for="fiYear" style="font-size:12px;color:var(--muted)">Vuosi <select id="fiYear"></select></label>
+          <div class="chips" id="fiWin" role="group" aria-label="Suomen tarkastelujakso"></div>
+          <label class="sel" for="fiSmooth" style="font-size:12px;color:var(--muted)">Aikasarjat
+            <select id="fiSmooth">
+              <option value="1">Vuosiarvo</option>
+              <option value="3">3 v. liukuva</option>
+              <option value="5">5 v. liukuva</option>
+              <option value="10">10 v. liukuva</option>
+            </select>
+          </label>
+        </div>
       </div>
-      <div class="kpis" id="fiKpis"></div>
+      <div class="kpis six" id="fiKpis"></div>
     </section>
 
     <section class="two-eq">
       <div class="panel">
-        <header><h2>Suomi vs. Pohjoismaat ja Euroopan mediaani</h2><span class="eyebrow">Merkittävät onnettomuudet / milj. junakm</span></header>
+        <header><h2>Henkilöstön kuolemat ja vakavat loukkaantumiset</h2><span class="eyebrow">FI · SK00 &amp; SS00 · ERA A-25</span></header>
+        <div id="fiStaff"></div>
+        <div class="legend" id="fiStaffLeg"></div>
+      </div>
+      <div class="panel">
+        <header><h2>Matkustajien kuolemat ja vakavat loukkaantumiset</h2><span class="eyebrow">FI · PK00 &amp; PS00</span></header>
+        <div id="fiPass"></div>
+        <div class="legend" id="fiPassLeg"></div>
+      </div>
+    </section>
+
+    <section class="two-eq">
+      <div class="panel">
+        <header><h2>Pääturvallisuustulokset (FI)</h2><span class="eyebrow">Kuolleet, loukkaantuneet &amp; onnettomuudet · ERA A-3</span></header>
+        <div id="fiOutcomes"></div>
+        <div class="legend" id="fiOutcomesLeg"></div>
+      </div>
+      <div class="panel">
+        <header><h2>Sisäiset vs. ulkoiset onnettomuudet (FI)</h2><span class="eyebrow">ERA A-17</span></header>
+        <div id="fiIntExt"></div>
+        <div class="legend" id="fiIntExtLeg"></div>
+      </div>
+    </section>
+
+    <section class="two-eq">
+      <div class="panel">
+        <header><h2>Suomi vs. Pohjoismaat ja EU-27</h2><span class="eyebrow" id="fiTrendSub">Merkittävät onnettomuudet / milj. junakm</span></header>
         <div id="fiTrend"></div>
         <div class="legend" id="fiTrendLeg"></div>
       </div>
@@ -363,6 +477,19 @@ footer{font-size:12px;color:var(--muted)}
         <header><h2>Suomen onnettomuustyypit</h2><span class="eyebrow">N01–N06 · 2006–2025</span></header>
         <div id="fiTypes"></div>
         <div class="legend" id="fiTypesLeg"></div>
+      </div>
+    </section>
+
+    <section class="two-eq">
+      <div class="panel">
+        <header><h2>Tasoristeysonnettomuudet ja uhrit (FI)</h2><span class="eyebrow">N03, TK03 &amp; TS03 · ERA A-27</span></header>
+        <div id="fiLc"></div>
+        <div class="legend" id="fiLcLeg"></div>
+      </div>
+      <div class="panel">
+        <header><h2>Itsemurhat ja luvattomien kuolemat (FI)</h2><span class="eyebrow">N07 &amp; UK00 · ERA A-21</span></header>
+        <div id="fiSuic"></div>
+        <div class="legend" id="fiSuicLeg"></div>
       </div>
     </section>
 
@@ -391,6 +518,7 @@ footer{font-size:12px;color:var(--muted)}
           <select id="scNormY">
             <option value="abs">Absoluuttinen</option>
             <option value="r01">Per milj. junakm</option>
+            <option value="r08">Per ratakm (R08)</option>
           </select>
         </label>
         <label class="sel" for="scYear">Vuosi
@@ -398,6 +526,7 @@ footer{font-size:12px;color:var(--muted)}
           <select id="scYear"></select>
           <button class="btn" id="scNext" type="button" aria-label="Seuraava vuosi">→</button>
         </label>
+        <div class="chips" id="scWin" role="group" aria-label="Hajontakaavion jakso"></div>
       </div>
     </section>
 
@@ -409,7 +538,7 @@ footer{font-size:12px;color:var(--muted)}
         </div>
       </header>
       <div id="scPlot"></div>
-      <p class="chart-note">Korrelaatio kuvaa lineaarista yhteyttä valitun vuoden poikkileikkauksessa (Pearson r), ei suoraa syy-seuraussuhdetta. Suomi (FI) on korostettu sinisellä.</p>
+      <p class="chart-note">Korrelaatio kuvaa lineaarista yhteyttä (Pearson r ja selitysaste R²), ei suoraa syy-seuraussuhdetta. Suomi (FI) on korostettu sinisellä; katkoviiva näyttää lineaarisen trendisuoran.</p>
     </section>
   </div>
 
@@ -497,12 +626,24 @@ const PRESET_GROUPS = [
   ["Keski-Eurooppa", ["AT","CH","CZ","NL","BE"]]
 ];
 
+const EU27_EXCLUDE = new Set(["CH","NO","UK","CT"]);
+const WINDOW_OPTS = [[1,"1 v."],[3,"3 v. ka."],[5,"5 v. ka."],[10,"10 v. ka."]];
+const OV_THEMES = [
+  ["outcomes", "Päätulokset & trendit"],
+  ["people", "Matkustajat & henkilöstö"],
+  ["lc", "Tasoristeykset & ulkoiset"],
+  ["costs", "Kustannukset & tekniikka"]
+];
+
 const cache = {};
 let IDX = null, STATUS = null;
 const st = {
   tab: "yleiskuva",
-  ovScope: "EU",
+  ovScope: "EU27",
   ovYear: null,
+  ovWin: 1,
+  ovTheme: "outcomes",
+  ovSmooth: 1,
   mapInd: "N00",
   mapNorm: "r01",
   exTable: "t0",
@@ -513,15 +654,24 @@ const st = {
   exY1: 2025,
   exFlags: true,
   exRankMode: "last",
+  exSmooth: 1,
   exCountries: ["FI","SE","NO","DK","DE"],
   exSortCol: "last",
   exSortDir: -1,
   cmpCountries: ["FI","SE","NO","DK"],
   cmpYear: null,
+  cmpWin: 1,
+  cmpSmooth: 1,
+  cmpRankMetric: "fat_rate",
+  fiYear: null,
+  fiWin: 1,
+  fiSmooth: 1,
   scX: "T01",
   scY: "N00",
   scNormY: "r01",
-  scYear: null
+  scYear: null,
+  scWin: 1,
+  scMode: "std"
 };
 
 const countryName = cc => (IDX && IDX.countryMap[cc]) || cc;
@@ -606,35 +756,165 @@ function normVal(code, cc, yi, norm) {
   if (!norm || norm === "abs") return v;
   const m = indMeta(code);
   if (m && (m.unit === "pct" || m.unit === "rate_tkm" || m.unit === "rate_trk")) return v;
-  const refCode = norm.toUpperCase();
+  const refCode = norm === "r01b" ? "R01" : norm.toUpperCase();
   const denom = rawVal(refCode, cc, yi);
   if (!denom || denom <= 0) return null;
   if (norm === "r01") return v / denom;             // R01 = milj. junakm -> per milj. junakm
+  if (norm === "r01b") return (v / denom) * 1000;   // R01 = milj. junakm -> per mrd. junakm (ERA A-26)
   if (norm === "r02") return (v / denom) * 1000;    // R02 = milj. henkilökm -> per mrd. henkilökm
   if (norm === "r03") return (v / denom) * 1000;    // R03 = raidekm -> per 1 000 raidekm
   if (norm === "r07") return (v / denom) * 1000;    // R07 = milj. tonnikm -> per mrd. tonnikm
+  if (norm === "r08") return v / denom;             // R08 = ratakm -> per ratakm (ERA A-22)
   return v;
 }
 function normLabel(norm) {
-  return {abs:"", r01:" / milj. junakm", r02:" / mrd. henkilökm", r03:" / 1 000 raidekm", r07:" / mrd. tonnikm"}[norm] || "";
+  return {
+    abs:"", r01:" / milj. junakm", r01b:" / mrd. junakm",
+    r02:" / mrd. henkilökm", r03:" / 1 000 raidekm", r07:" / mrd. tonnikm", r08:" / ratakm"
+  }[norm] || "";
 }
-function europeSum(code, yi) {
-  let s = 0, n = 0;
-  for (const c of IDX.countries) {
-    const v = rawVal(code, c.code, yi);
-    if (v != null) { s += v; n++; }
+function scopeCountries(scope) {
+  if (!IDX) return [];
+  if (scope === "EU27") return IDX.countries.filter(c => !EU27_EXCLUDE.has(c.code)).map(c => c.code);
+  if (scope === "ALL" || scope === "EU") return IDX.countries.map(c => c.code);
+  return [scope];
+}
+function windowIndices(endYi, win) {
+  const start = Math.max(0, endYi - win + 1);
+  const idxs = [];
+  for (let i = start; i <= endYi; i++) idxs.push(i);
+  const y0 = IDX.years[start], y1 = IDX.years[endYi];
+  const label = win <= 1 || y0 === y1 ? String(y1) : `${y0}–${y1} (${idxs.length} v. ka.)`;
+  return {idxs, y0, y1, label};
+}
+function sumCodesAt(codes, cc, yi) {
+  let s = 0, has = false;
+  for (const c of codes) {
+    const v = rawVal(c, cc, yi);
+    if (v != null) { s += v; has = true; }
   }
+  return has ? s : null;
+}
+function denomScale(norm) {
+  if (norm === "r01") return ["R01", 1];
+  if (norm === "r01b") return ["R01", 1000];
+  if (norm === "r02") return ["R02", 1000];
+  if (norm === "r03") return ["R03", 1000];
+  if (norm === "r07") return ["R07", 1000];
+  if (norm === "r08") return ["R08", 1];
+  return [null, 1];
+}
+/* Monivuotinen keskiarvo yhdelle maalle: suhdeluvuille suoritepainotettu (ERA:n menetelmä), muille vuosikeskiarvo */
+function aggVal(code, cc, endYi, win = 1, norm = "abs") {
+  if (endYi < 0) return null;
+  if (win <= 1) return normVal(code, cc, endYi, norm);
+  const {idxs} = windowIndices(endYi, win);
+  const m = indMeta(code);
+  const skipNorm = !norm || norm === "abs" || (m && (m.unit === "pct" || m.unit === "rate_tkm" || m.unit === "rate_trk"));
+  if (skipNorm) {
+    let s = 0, n = 0;
+    for (const yi of idxs) { const v = rawVal(code, cc, yi); if (v != null) { s += v; n++; } }
+    return n ? s / n : null;
+  }
+  const [refCode, scale] = denomScale(norm);
+  let num = 0, den = 0;
+  for (const yi of idxs) {
+    const v = rawVal(code, cc, yi);
+    const d = rawVal(refCode, cc, yi);
+    if (v != null && d != null && d > 0) { num += v; den += d; }
+  }
+  return den > 0 ? (num / den) * scale : null;
+}
+function aggSum(code, cc, endYi, win = 1) {
+  if (endYi < 0) return null;
+  const {idxs} = windowIndices(endYi, win);
+  let s = 0, n = 0;
+  for (const yi of idxs) { const v = rawVal(code, cc, yi); if (v != null) { s += v; n++; } }
   return n ? s : null;
 }
-function europeRate(code, yi) {
+/* Aluekohtainen (EU27 / ALL / yksittäinen maa) vuosiarvo tai monivuotinen keskiarvo */
+function scopeYearVal(code, scope, yi, norm = "abs") {
+  const ccs = scopeCountries(scope);
+  if (ccs.length === 1) return normVal(code, ccs[0], yi, norm);
+  const [refCode, scale] = denomScale(norm);
+  if (!refCode) {
+    let s = 0, n = 0;
+    for (const cc of ccs) { const v = rawVal(code, cc, yi); if (v != null) { s += v; n++; } }
+    return n ? s : null;
+  }
   let num = 0, den = 0;
-  for (const c of IDX.countries) {
-    const v = rawVal(code, c.code, yi);
-    const r = rawVal("R01", c.code, yi);
-    if (v != null && r != null && r > 0) { num += v; den += r; }
+  for (const cc of ccs) {
+    const v = rawVal(code, cc, yi);
+    const d = rawVal(refCode, cc, yi);
+    if (v != null && d != null && d > 0) { num += v; den += d; }
+  }
+  return den > 0 ? (num / den) * scale : null;
+}
+function scopeAgg(code, scope, endYi, win = 1, norm = "abs") {
+  if (endYi < 0) return null;
+  if (win <= 1) return scopeYearVal(code, scope, endYi, norm);
+  const ccs = scopeCountries(scope);
+  const {idxs} = windowIndices(endYi, win);
+  const [refCode, scale] = denomScale(norm);
+  if (!refCode) {
+    let tot = 0, yrs = 0;
+    for (const yi of idxs) {
+      let s = 0, n = 0;
+      for (const cc of ccs) { const v = rawVal(code, cc, yi); if (v != null) { s += v; n++; } }
+      if (n) { tot += s; yrs++; }
+    }
+    return yrs ? tot / yrs : null;
+  }
+  let num = 0, den = 0;
+  for (const yi of idxs) {
+    for (const cc of ccs) {
+      const v = rawVal(code, cc, yi);
+      const d = rawVal(refCode, cc, yi);
+      if (v != null && d != null && d > 0) { num += v; den += d; }
+    }
+  }
+  return den > 0 ? (num / den) * scale : null;
+}
+function fwsiAt(scope, endYi, win = 1) {
+  if (endYi < 0) return null;
+  const ccs = scopeCountries(scope);
+  const {idxs} = windowIndices(endYi, win);
+  let num = 0, den = 0;
+  for (const yi of idxs) {
+    for (const cc of ccs) {
+      const k = rawVal("TK00", cc, yi);
+      const s = rawVal("TS00", cc, yi);
+      const r = rawVal("R01", cc, yi);
+      if ((k != null || s != null) && r != null && r > 0) {
+        num += (k || 0) + 0.1 * (s || 0);
+        den += r;
+      }
+    }
   }
   return den > 0 ? num / den : null;
 }
+function costVal(cc, yi) {
+  const c10 = rawVal("C10", cc, yi);
+  if (c10 != null) return c10;
+  return rawVal("C00", cc, yi);
+}
+function costAgg(cc, endYi, win = 1) {
+  const {idxs} = windowIndices(endYi, win);
+  let s = 0, n = 0;
+  for (const yi of idxs) { const v = costVal(cc, yi); if (v != null) { s += v; n++; } }
+  return n ? s / n : null;
+}
+function renderWinChips(container, currentWin, onChange) {
+  container.textContent = "";
+  WINDOW_OPTS.forEach(([w, lbl]) => {
+    container.append(el("button", {
+      class: "chip", type: "button", "aria-pressed": String(currentWin === w),
+      onclick: () => onChange(w)
+    }, lbl));
+  });
+}
+function europeSum(code, yi) { return scopeYearVal(code, "ALL", yi, "abs"); }
+function europeRate(code, yi) { return scopeYearVal(code, "ALL", yi, "r01"); }
 
 /* Teemanappi (jaettu tk-theme) */
 function initTheme() {
@@ -761,23 +1041,22 @@ function renderLineSvg(container, legendEl, years, series, opts = {}) {
   container.append(svg);
 }
 
-/* SVG pinottu pylväskaavio (onnettomuustyypit) */
-function renderStackedAccidents(container, legendEl, scopeCc) {
+/* SVG yleiskäyttöinen pinottu pylväskaavio */
+function renderStackedBarsSvg(container, legendEl, years, series, opts = {}) {
   container.textContent = "";
-  legendEl.textContent = "";
-  const years = IDX.years;
-  const rows = years.map((yr, yi) => {
-    const vals = ACC_TYPES.map(([code]) => scopeCc === "EU" ? (europeSum(code, yi) || 0) : (rawVal(code, scopeCc, yi) || 0));
+  if (legendEl) legendEl.textContent = "";
+  const rows = years.map((yr, i) => {
+    const vals = series.map(s => Math.max(0, s.vals[i] || 0));
     return {yr, vals, tot: vals.reduce((a, b) => a + b, 0)};
   });
-  const max = Math.max(5, ...rows.map(r => r.tot));
-  const W = 560, H = 225, pl = 42, pr = 10, pt = 14, pb = 26;
+  const max = Math.max(opts.minMax || 5, ...rows.map(r => r.tot));
+  const W = 560, H = opts.height || 225, pl = 44, pr = 10, pt = 14, pb = 26;
   const iw = W - pl - pr, ih = H - pt - pb;
   const y = v => pt + ih - (v / max) * ih;
-  const bw = Math.min(20, (iw / years.length) * 0.68);
-  const x = i => pl + (i + 0.5) * (iw / years.length);
+  const bw = Math.min(20, (iw / Math.max(1, years.length)) * 0.68);
+  const x = i => pl + (i + 0.5) * (iw / Math.max(1, years.length));
 
-  const svg = svgEl("svg", {viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Merkittävät onnettomuudet tyypeittäin vuosittain"});
+  const svg = svgEl("svg", {viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": opts.aria || "Pinottu pylväskaavio"});
   for (let k = 0; k <= 4; k++) {
     const val = (max * k) / 4;
     svg.append(
@@ -785,6 +1064,7 @@ function renderStackedAccidents(container, legendEl, scopeCc) {
       svgEl("text", {x: pl - 6, y: y(val) + 3, "text-anchor": "end"}, fmtCompact(val))
     );
   }
+  const stepX = Math.max(1, Math.ceil(years.length / 8));
   rows.forEach((r, i) => {
     let acc = 0;
     r.vals.forEach((v, j) => {
@@ -792,107 +1072,259 @@ function renderStackedAccidents(container, legendEl, scopeCc) {
       const y0 = y(acc), y1 = y(acc + v);
       svg.append(svgEl("rect", {
         x: (x(i) - bw / 2).toFixed(1), y: y1.toFixed(1),
-        width: bw.toFixed(1), height: Math.max(0.5, y0 - y1 - 0.5).toFixed(1),
-        fill: ACC_TYPES[j][2]
-      }, svgEl("title", {}, `${r.yr} · ${ACC_TYPES[j][1]}: ${fmtNum(v, 0)}`)));
+        width: bw.toFixed(1), height: Math.max(0.8, y0 - y1 - 0.5).toFixed(1),
+        fill: series[j].color
+      }, svgEl("title", {}, `${r.yr} · ${series[j].label}: ${fmtNum(v, opts.dec ?? 0)} (yht. ${fmtNum(r.tot, opts.dec ?? 0)})`)));
       acc += v;
     });
-    if (i === rows.length - 1 || (i % 3 === 0 && rows.length - 1 - i >= 2)) {
+    if (i === rows.length - 1 || (i % stepX === 0 && rows.length - 1 - i >= 2)) {
       svg.append(svgEl("text", {x: x(i), y: H - 6, "text-anchor": "middle"}, String(r.yr)));
     }
   });
   container.append(svg);
-  ACC_TYPES.forEach(([, name, col]) => {
-    legendEl.append(el("span", {}, el("i", {class: "swatch", style: `background:${col}`}), name));
+  if (legendEl) {
+    series.forEach(s => {
+      legendEl.append(el("span", {}, el("i", {class: "swatch", style: `background:${s.color}`}), s.label));
+    });
+  }
+}
+
+/* SVG pinottu pylväs + viiva -yhdistelmäkaavio (ERA A-3, A-27) */
+function renderComboBarLineSvg(container, legendEl, years, barSeries, lineSeries, opts = {}) {
+  container.textContent = "";
+  if (legendEl) legendEl.textContent = "";
+  const totals = years.map((_, i) => barSeries.reduce((a, s) => a + Math.max(0, s.vals[i] || 0), 0));
+  const lineVals = lineSeries.flatMap(s => s.vals.filter(v => v != null && Number.isFinite(v)));
+  const max = Math.max(opts.minMax || 5, ...totals, ...lineVals);
+  const W = 560, H = opts.height || 230, pl = 44, pr = 12, pt = 14, pb = 26;
+  const iw = W - pl - pr, ih = H - pt - pb;
+  const y = v => pt + ih - (v / max) * ih;
+  const bw = Math.min(18, (iw / Math.max(1, years.length)) * 0.64);
+  const x = i => pl + (i + 0.5) * (iw / Math.max(1, years.length));
+
+  const svg = svgEl("svg", {viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": opts.aria || "Yhdistelmäkaavio"});
+  for (let k = 0; k <= 4; k++) {
+    const val = (max * k) / 4;
+    svg.append(
+      svgEl("line", {x1: pl, x2: W - pr, y1: y(val), y2: y(val), stroke: "var(--line)", "stroke-width": 1}),
+      svgEl("text", {x: pl - 6, y: y(val) + 3, "text-anchor": "end"}, fmtCompact(val))
+    );
+  }
+  const stepX = Math.max(1, Math.ceil(years.length / 8));
+  years.forEach((yr, i) => {
+    let acc = 0;
+    barSeries.forEach(s => {
+      const v = Math.max(0, s.vals[i] || 0);
+      if (!v) return;
+      const y0 = y(acc), y1 = y(acc + v);
+      svg.append(svgEl("rect", {
+        x: (x(i) - bw / 2).toFixed(1), y: y1.toFixed(1),
+        width: bw.toFixed(1), height: Math.max(0.8, y0 - y1 - 0.5).toFixed(1),
+        fill: s.color, opacity: 0.88
+      }, svgEl("title", {}, `${yr} · ${s.label}: ${fmtNum(v, 0)}`)));
+      acc += v;
+    });
+    if (i === years.length - 1 || (i % stepX === 0 && years.length - 1 - i >= 2)) {
+      svg.append(svgEl("text", {x: x(i), y: H - 6, "text-anchor": "middle"}, String(yr)));
+    }
   });
+  lineSeries.forEach(s => {
+    let d = "";
+    s.vals.forEach((v, i) => {
+      if (v == null) return;
+      const prevNull = i === 0 || s.vals[i - 1] == null;
+      d += `${prevNull ? "M" : "L"}${x(i).toFixed(1)},${y(v).toFixed(1)} `;
+    });
+    if (d) {
+      svg.append(svgEl("path", {
+        d, fill: "none", stroke: s.color, "stroke-width": 2.4,
+        "stroke-linejoin": "round", "stroke-linecap": "round"
+      }));
+    }
+    s.vals.forEach((v, i) => {
+      if (v == null) return;
+      svg.append(svgEl("circle", {
+        cx: x(i).toFixed(1), cy: y(v).toFixed(1), r: 2.8, fill: s.color, stroke: "var(--panel)", "stroke-width": 1
+      }, svgEl("title", {}, `${yrLabel(years, i)} · ${s.label}: ${fmtNum(v, 0)}`)));
+    });
+  });
+  container.append(svg);
+  if (legendEl) {
+    barSeries.forEach(s => legendEl.append(el("span", {}, el("i", {class: "swatch", style: `background:${s.color}`}), s.label)));
+    lineSeries.forEach(s => legendEl.append(el("span", {}, el("i", {class: "swatch", style: `background:${s.color};height:3px;border-radius:1px`}), s.label)));
+  }
+}
+function yrLabel(years, i) { return years[i] != null ? String(years[i]) : ""; }
+
+/* SVG kaksiakselinen viivakaavio (ERA A-26: matkustajat vs. henkilöstö) */
+function renderDualAxisLineSvg(container, legendEl, years, leftS, rightS, opts = {}) {
+  container.textContent = "";
+  if (legendEl) legendEl.textContent = "";
+  const lVals = leftS.vals.filter(v => v != null && Number.isFinite(v));
+  const rVals = rightS.vals.filter(v => v != null && Number.isFinite(v));
+  if (!lVals.length && !rVals.length) {
+    container.append(el("div", {class: "empty-state"}, "Ei riittävästi dataa tälle jaksolle."));
+    return;
+  }
+  const maxL = Math.max(1e-4, ...lVals), maxR = Math.max(1e-4, ...rVals);
+  const W = 560, H = opts.height || 235, pl = 44, pr = 44, pt = 14, pb = 26;
+  const iw = W - pl - pr, ih = H - pt - pb;
+  const x = i => pl + (years.length > 1 ? i * (iw / (years.length - 1)) : iw / 2);
+  const yL = v => pt + ih - (v / maxL) * ih;
+  const yR = v => pt + ih - (v / maxR) * ih;
+
+  const svg = svgEl("svg", {viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": opts.aria || "Kaksiakselinen aikasarja"});
+  for (let i = 0; i <= 4; i++) {
+    const frac = i / 4;
+    const yy = pt + ih - frac * ih;
+    svg.append(
+      svgEl("line", {x1: pl, x2: W - pr, y1: yy, y2: yy, stroke: "var(--line)", "stroke-width": 1}),
+      svgEl("text", {x: pl - 6, y: yy + 3, "text-anchor": "end", style: `fill:${leftS.color}`}, fmtNum(maxL * frac, maxL < 1 ? 2 : 1)),
+      svgEl("text", {x: W - pr + 6, y: yy + 3, "text-anchor": "start", style: `fill:${rightS.color}`}, fmtNum(maxR * frac, maxR < 1 ? 2 : 1))
+    );
+  }
+  const stepX = Math.max(1, Math.ceil(years.length / 8));
+  years.forEach((yr, i) => {
+    if (i === years.length - 1 || (i % stepX === 0 && years.length - 1 - i >= 2)) {
+      svg.append(svgEl("text", {x: x(i), y: H - 6, "text-anchor": "middle"}, String(yr)));
+    }
+  });
+  [[leftS, yL], [rightS, yR]].forEach(([s, yFn]) => {
+    let d = "";
+    s.vals.forEach((v, i) => {
+      if (v == null) return;
+      const prevNull = i === 0 || s.vals[i - 1] == null;
+      d += `${prevNull ? "M" : "L"}${x(i).toFixed(1)},${yFn(v).toFixed(1)} `;
+    });
+    if (d) svg.append(svgEl("path", {d, fill: "none", stroke: s.color, "stroke-width": 2.3, "stroke-linejoin": "round", "stroke-linecap": "round"}));
+    s.vals.forEach((v, i) => {
+      if (v == null) return;
+      svg.append(svgEl("circle", {cx: x(i).toFixed(1), cy: yFn(v).toFixed(1), r: 2.8, fill: s.color},
+        svgEl("title", {}, `${s.label} (${years[i]}): ${fmtNum(v, 3)}${s.unit || ""}`)));
+    });
+    if (legendEl) legendEl.append(el("span", {}, el("i", {class: "swatch", style: `background:${s.color}`}), s.label));
+  });
+  container.append(svg);
+}
+
+/* SVG pinottu pylväskaavio (onnettomuustyypit) */
+function renderStackedAccidents(container, legendEl, scopeCc) {
+  const series = ACC_TYPES.map(([code, label, color]) => ({
+    label, color,
+    vals: IDX.years.map((_, yi) => scopeYearVal(code, scopeCc, yi, "abs") || 0)
+  }));
+  renderStackedBarsSvg(container, legendEl, IDX.years, series, {aria: "Merkittävät onnettomuudet tyypeittäin vuosittain"});
 }
 
 /* 1. YLEISKUVA */
 async function renderOverview() {
-  await ensureTablesForCodes(["N00","N01","N02","N03","N04","N05","N06","TK00","TS00","I00","T01","R01"]);
+  await ensureTablesForCodes([
+    "N00","N01","N02","N03","N04","N05","N06","N07","N19","N20",
+    "TK00","PK00","SK00","LK00","UK00","OK00","TK03",
+    "TS00","PS00","SS00","LS00","US00","OS00","TS03",
+    "I00","C00","C01","C02","C10","C13","C14","C17",
+    "T01","TP01","TP02","TP03","T07","T08","T081","T09","T10","T14","T15",
+    "R01","R02","R08"
+  ]);
   const yi = yearIdx(st.ovYear);
   const prevYi = yi > 0 ? yi - 1 : -1;
-  const isEu = st.ovScope === "EU";
+  const scope = st.ovScope;
+  const win = st.ovWin;
+  const wInfo = windowIndices(yi, win);
+  const scopeLbl = scope === "EU27" ? "EU-27" : (scope === "ALL" ? "Eurooppa (29)" : "Suomi (FI)");
 
-  // Scope chips
+  // Scope & window chips
   const sc = $("ovScope"); sc.textContent = "";
-  [["EU","Eurooppa yhteensä (29)"],["FI","Suomi (FI)"]].forEach(([k, lbl]) => {
+  [["EU27","EU-27"],["ALL","Eurooppa (29)"],["FI","Suomi (FI)"]].forEach(([k, lbl]) => {
     sc.append(el("button", {
       class: "chip", type: "button", "aria-pressed": String(st.ovScope === k),
       onclick: () => { st.ovScope = k; renderOverview(); }
     }, lbl));
   });
+  renderWinChips($("ovWin"), st.ovWin, w => { st.ovWin = w; renderOverview(); });
 
   // KPIs
-  const metric = (code, yIdx) => yIdx < 0 ? null : (isEu ? europeSum(code, yIdx) : rawVal(code, "FI", yIdx));
-  const rate = (code, yIdx) => yIdx < 0 ? null : (isEu ? europeRate(code, yIdx) : normVal(code, "FI", yIdx, "r01"));
-  const avg5 = code => {
-    const vals = [];
-    for (let k = Math.max(0, yi - 5); k < yi; k++) {
-      const v = metric(code, k);
-      if (v != null) vals.push(v);
-    }
-    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
-  };
+  const metric = (code, yIdx, w = win) => yIdx < 0 ? null : scopeAgg(code, scope, yIdx, w, "abs");
+  const rate = (code, yIdx, norm = "r01", w = win) => yIdx < 0 ? null : scopeAgg(code, scope, yIdx, w, norm);
 
   const n00 = metric("N00", yi), tk00 = metric("TK00", yi), ts00 = metric("TS00", yi), i00 = metric("I00", yi);
-  $("picLabel").textContent = `ERA CSI · ${isEu ? "Eurooppa" : "Suomi"} · ${st.ovYear}`;
-  $("picTitle").textContent = isEu
-    ? `${st.ovYear}: ${fmtNum(n00, 0)} merkittävää onnettomuutta Euroopassa`
-    : `${st.ovYear}: ${fmtNum(n00, 0)} merkittävää onnettomuutta Suomessa`;
-  const rN00 = rate("N00", yi), rTk = rate("TK00", yi);
+  const pk00 = metric("PK00", yi), ps00 = metric("PS00", yi), sk00 = metric("SK00", yi), ss00 = metric("SS00", yi);
+  const rN00 = rate("N00", yi, "r01"), rTk = rate("TK00", yi, "r01"), rPk = rate("PK00", yi, "r02"), rSk = rate("SK00", yi, "r01b");
+  const fwsi = fwsiAt(scope, yi, win);
+
+  $("picLabel").textContent = `ERA CSI · ${scopeLbl} · ${wInfo.label}`;
+  $("picTitle").textContent = win === 1
+    ? `${st.ovYear}: ${fmtNum(n00, 0)} merkittävää onnettomuutta (${scopeLbl})`
+    : `${wInfo.label}: ${fmtNum(n00, 1)} onnettomuutta / v. (${scopeLbl})`;
   $("picText").className = "";
   $("picText").textContent =
-    `Vuonna ${st.ovYear} tilastoitiin ${fmtNum(tk00, 0)} kuollutta (${fmtNum(rTk, 3)} / milj. junakm) ` +
-    `ja ${fmtNum(ts00, 0)} vakavasti loukkaantunutta. Merkittävien onnettomuuksien suhteellinen taso oli ` +
-    `${fmtNum(rN00, 3)} / milj. junakm. Aineisto kattaa vuodet ${IDX.years[0]}–${IDX.years[IDX.years.length - 1]} ` +
-    `(${IDX.indicators.length} indikaattoria, ${IDX.countries.length} maata/aluetta).`;
+    `${win === 1 ? `Vuonna ${st.ovYear}` : `Jaksolla ${wInfo.y0}–${wInfo.y1} keskimäärin vuodessa`} tilastoitiin ` +
+    `${fmtNum(tk00, win === 1 ? 0 : 1)} kuollutta (${fmtNum(rTk, 3)} / milj. junakm) ja ` +
+    `${fmtNum(ts00, win === 1 ? 0 : 1)} vakavasti loukkaantunutta (FWSI ${fmtNum(fwsi, 3)} / milj. junakm). ` +
+    `Matkustajakuolleisuus oli ${fmtNum(rPk, 3)} / mrd. henkilökm ja henkilöstökuolleisuus ${fmtNum(rSk, 2)} / mrd. junakm.`;
 
   const kpis = $("kpis"); kpis.textContent = "";
+  const dec0 = win === 1 ? 0 : 1;
   const cards = [
-    ["N00", "Merkittävät onnettomuudet", n00],
-    ["TK00", "Kuolleet (kaikki onnettomuudet)", tk00],
-    ["TS00", "Vakavasti loukkaantuneet", ts00],
-    ["I00", "Ennakkotapaukset (precursors)", i00]
+    ["Merkittävät onnettomuudet", n00, "N00", rN00 != null ? `${fmtNum(rN00, 3)} / milj. junakm` : ""],
+    ["Kuolleet (kaikki)", tk00, "TK00", rTk != null ? `${fmtNum(rTk, 3)} / milj. junakm` : ""],
+    ["Vakavasti loukkaantuneet", ts00, "TS00", fwsi != null ? `FWSI ${fmtNum(fwsi, 3)} / milj. junakm` : ""],
+    ["Matkustajat (kuol. / loukk.)", null, null, rPk != null ? `${fmtNum(rPk, 3)} kuol. / mrd. hkm` : "", `${fmtNum(pk00, dec0)} / ${fmtNum(ps00, dec0)}`],
+    ["Henkilöstö (kuol. / loukk.)", null, null, rSk != null ? `${fmtNum(rSk, 2)} kuol. / mrd. junakm` : "", `${fmtNum(sk00, dec0)} / ${fmtNum(ss00, dec0)}`],
+    ["Ennakkotapaukset (I00)", i00, "I00", rate("I00", yi, "r01") != null ? `${fmtNum(rate("I00", yi, "r01"), 2)} / milj. junakm` : ""]
   ];
-  cards.forEach(([code, label, val]) => {
-    const prev = metric(code, prevYi);
-    const r = rate(code, yi);
-    const a5 = avg5(code);
+  cards.forEach(([label, val, code, sub2, customVal]) => {
     let dTxt = "", dCls = "delta";
-    if (val != null && prev != null && prev > 0) {
-      const pct = ((val - prev) / prev) * 100;
-      dTxt = `${pct >= 0 ? "+" : "−"}${fmtNum(Math.abs(pct), 1)} % ed. vuoteen`;
-      dCls += pct <= 0 ? " good" : " bad";
+    if (win === 1 && code && val != null && prevYi >= 0) {
+      const prev = metric(code, prevYi, 1);
+      if (prev != null && prev > 0) {
+        const pct = ((val - prev) / prev) * 100;
+        dTxt = `${pct >= 0 ? "+" : "−"}${fmtNum(Math.abs(pct), 1)} % ed. vuoteen`;
+        dCls += pct <= 0 ? " good" : " bad";
+      }
+    } else if (win > 1 && code) {
+      dTxt = `${wInfo.y0}–${wInfo.y1} keskiarvo / v.`;
     }
-    const sub2 = r != null ? `${fmtNum(r, 3)} / milj. junakm` + (a5 != null ? ` · 5 v. ka. ${fmtCompact(a5)}` : "") : "";
     kpis.append(el("div", {class: "kpi"},
-      el("b", {}, fmtNum(val, 0)),
+      el("b", {}, customVal != null ? customVal : fmtNum(val, dec0)),
       el("span", {}, label),
       dTxt ? el("span", {class: dCls}, dTxt) : null,
       sub2 ? el("span", {class: "delta"}, sub2) : null
     ));
   });
 
-  // Kartta
+  // ERA 2026 teemavalitsin
+  const thBox = $("ovTheme"); thBox.textContent = "";
+  OV_THEMES.forEach(([k, lbl]) => {
+    thBox.append(el("button", {
+      class: "chip", type: "button", "aria-pressed": String(st.ovTheme === k),
+      onclick: () => { st.ovTheme = k; renderOverview(); }
+    }, lbl));
+  });
+  renderOverviewTheme(scope, yi, win, wInfo, scopeLbl);
+
+  // Kartta (tukee myös 1/3/5/10 v. keskiarvoa ja FWSI:tä)
   const mapCode = st.mapInd;
   const mapNorm = st.mapNorm;
   const valsByCc = {};
-  IDX.countries.forEach(c => { valsByCc[c.code] = normVal(mapCode, c.code, yi, mapNorm); });
+  IDX.countries.forEach(c => {
+    valsByCc[c.code] = mapCode === "FWSI" ? fwsiAt(c.code, yi, win) : aggVal(mapCode, c.code, yi, win, mapNorm);
+  });
   const posVals = Object.values(valsByCc).filter(v => v != null && v > 0);
   const maxMap = Math.max(1e-6, ...posVals);
   const box = $("tiles"); box.textContent = "";
+  const mapUnit = mapCode === "FWSI" ? " / milj. junakm" : normLabel(mapNorm);
   for (let r = 0; r < 6; r++) {
     for (let c = 0; c < 8; c++) {
       const t = TILES.find(x => x[1] === c && x[2] === r);
       if (!t) { box.append(el("div", {"aria-hidden": "true"})); continue; }
       const cc = t[0], v = valsByCc[cc];
       const lvl = v != null && v > 0 ? Math.min(4, Math.max(1, Math.ceil((v / maxMap) * 4))) : (v === 0 ? 1 : 0);
-      const disp = v == null ? "" : (mapNorm === "r01" ? fmtNum(v, v >= 10 ? 1 : 2) : fmtCompact(v));
+      const disp = v == null ? "" : (mapNorm === "abs" && mapCode !== "FWSI" ? fmtCompact(v) : fmtNum(v, v >= 10 ? 1 : 2));
       const b = el("button", {
         type: "button",
         class: `tile h${lvl}` + (cc === "FI" ? " fi" : "") + (v == null ? " empty" : ""),
-        title: `${countryName(cc)} (${st.ovYear}): ${v == null ? "ei dataa" : fmtNum(v) + normLabel(mapNorm)}`,
+        title: `${countryName(cc)} (${wInfo.label}): ${v == null ? "ei dataa" : fmtNum(v) + mapUnit}`,
         style: lvl ? `background:var(--heat${lvl})` : "",
         onclick: () => {
           if (cc === "FI") { goTab("suomi"); return; }
@@ -903,13 +1335,280 @@ async function renderOverview() {
       box.append(b);
     }
   }
-  const mm = indMeta(mapCode);
-  $("mapSub").textContent = `${mapCode} · ${st.ovYear}${normLabel(mapNorm)}` + (mm ? "" : "");
+  $("mapSub").textContent = `${mapCode} · ${wInfo.label}${mapUnit}`;
 
   // Onnettomuustrendi
-  $("ovTrendTitle").textContent = isEu ? "Merkittävät onnettomuudet tyypeittäin (Eurooppa)" : "Merkittävät onnettomuudet tyypeittäin (Suomi)";
+  $("ovTrendTitle").textContent = `Merkittävät onnettomuudet tyypeittäin (${scopeLbl})`;
   $("ovTrendScope").textContent = `${IDX.years[0]}–${IDX.years[IDX.years.length - 1]}`;
-  renderStackedAccidents($("ovTrend"), $("ovTrendLegend"), isEu ? "EU" : "FI");
+  renderStackedAccidents($("ovTrend"), $("ovTrendLegend"), scope);
+}
+
+/* Yleiskuvan ERA 2026 -teemakaaviot */
+function renderOverviewTheme(scope, yi, win, wInfo, scopeLbl) {
+  const grid = $("ovThemeGrid");
+  grid.textContent = "";
+  const yrs = IDX.years;
+  const sm = st.ovSmooth;
+  const smTxt = sm > 1 ? ` · ${sm} v. liukuva ka.` : "";
+
+  const makePanel = (title, eyebrow, note) => {
+    const body = el("div"), leg = el("div", {class: "legend"});
+    const p = el("div", {class: "panel"},
+      el("header", {}, el("h2", {}, title), el("span", {class: "eyebrow"}, eyebrow)),
+      body, leg,
+      note ? el("p", {class: "chart-note"}, note) : null
+    );
+    grid.append(p);
+    return [body, leg];
+  };
+
+  if (st.ovTheme === "outcomes") {
+    // ERA A-3: Pääturvallisuustulokset
+    const [b1, l1] = makePanel(
+      `Pääturvallisuustulokset (${scopeLbl})`,
+      `ERA A-3 · ${yrs[0]}–${yrs[yrs.length - 1]}`,
+      "Kuolleet (TK00) ja vakavasti loukkaantuneet (TS00) pinottuina pylväinä, merkittävät onnettomuudet (N00) viivana."
+    );
+    renderComboBarLineSvg(b1, l1, yrs, [
+      {label: "Kuolleet (TK00)", color: "var(--c2)", vals: yrs.map((_, i) => scopeYearVal("TK00", scope, i, "abs"))},
+      {label: "Vakavasti loukkaantuneet (TS00)", color: "var(--c4)", vals: yrs.map((_, i) => scopeYearVal("TS00", scope, i, "abs"))}
+    ], [
+      {label: "Merkittävät onnettomuudet (N00)", color: "var(--c1)", vals: yrs.map((_, i) => scopeYearVal("N00", scope, i, "abs"))}
+    ], {aria: "Pääturvallisuustulokset vuosittain"});
+
+    // ERA A-7 + A-8: Suhteelliset trendit
+    const [b2, l2] = makePanel(
+      `Onnettomuus-, kuolleisuus- ja FWSI-trendit (${scopeLbl})`,
+      `ERA A-7 & A-8${smTxt}`,
+      "Onnettomuudet, kuolleet ja FWSI per milj. junakm; matkustajakuolemat per mrd. henkilökm."
+    );
+    renderLineSvg(b2, l2, yrs, [
+      {label: "Onnettomuudet / milj. junakm", color: "var(--c1)", vals: yrs.map((_, i) => scopeAgg("N00", scope, i, sm, "r01"))},
+      {label: "FWSI / milj. junakm", color: "var(--c5)", dashed: true, vals: yrs.map((_, i) => fwsiAt(scope, i, sm))},
+      {label: "Kuolleet / milj. junakm", color: "var(--c2)", vals: yrs.map((_, i) => scopeAgg("TK00", scope, i, sm, "r01"))},
+      {label: "Matkustajakuolemat / mrd. hkm", color: "var(--c4)", vals: yrs.map((_, i) => scopeAgg("PK00", scope, i, sm, "r02"))}
+    ], {height: 230});
+
+    // ERA A-17: Sisäiset vs. ulkoiset onnettomuudet
+    const [b3, l3] = makePanel(
+      `Sisäiset vs. ulkoiset merkittävät onnettomuudet (${scopeLbl})`,
+      `ERA A-17${smTxt}`,
+      "Ulkoiset: tasoristeykset (N03) + henkilöonnettomuudet (N04). Sisäiset: törmäykset (N01), suistumiset (N02), tulipalot (N05) ja muut (N06)."
+    );
+    const sumScopeCodes = (codes, endYi, w) => {
+      const {idxs} = windowIndices(endYi, w);
+      let tot = 0, n = 0;
+      for (const i of idxs) {
+        let s = 0, has = false;
+        for (const c of codes) { const v = scopeYearVal(c, scope, i, "abs"); if (v != null) { s += v; has = true; } }
+        if (has) { tot += s; n++; }
+      }
+      return n ? tot / n : null;
+    };
+    renderLineSvg(b3, l3, yrs, [
+      {label: "Ulkoiset (N03 + N04)", color: "var(--c2)", bold: true, vals: yrs.map((_, i) => sumScopeCodes(["N03","N04"], i, sm))},
+      {label: "Sisäiset (N01 + N02 + N05 + N06)", color: "var(--c1)", bold: true, vals: yrs.map((_, i) => sumScopeCodes(["N01","N02","N05","N06"], i, sm))}
+    ], {height: 220});
+
+    // ERA A-19: Uhrit ryhmittäin valitulla jaksolla
+    const [b4] = makePanel(
+      `Kuolleet ja loukkaantuneet uhriryhmittäin (${scopeLbl})`,
+      `ERA A-19 · ${wInfo.label}`,
+      "Kuolleet ja vakavasti loukkaantuneet ilman itsemurhia (keskiarvo / v. monivuotisella jaksolla)."
+    );
+    const vGroups = [
+      ["Luvattomat radalla", "UK00", "US00"],
+      ["Tasoristeyskäyttäjät", "LK00", "LS00"],
+      ["Henkilöstö", "SK00", "SS00"],
+      ["Matkustajat", "PK00", "PS00"],
+      ["Muut henkilöt", "OK00", "OS00"]
+    ].map(([lbl, kC, sC]) => ({
+      lbl,
+      k: scopeAgg(kC, scope, yi, win, "abs") || 0,
+      s: scopeAgg(sC, scope, yi, win, "abs") || 0
+    }));
+    const maxVg = Math.max(1, ...vGroups.map(g => g.k + g.s));
+    const attr = el("div", {class: "attr"});
+    vGroups.forEach(g => {
+      const tot = g.k + g.s;
+      const pk = (g.k / maxVg) * 100, ps = (g.s / maxVg) * 100;
+      attr.append(el("div", {class: "attr-row", title: `${g.lbl}: ${fmtNum(g.k, win===1?0:1)} kuollutta, ${fmtNum(g.s, win===1?0:1)} vakavasti loukkaantunutta`},
+        el("span", {}, g.lbl),
+        el("div", {class: "bar-seg"},
+          el("i", {style: `width:${pk.toFixed(1)}%;background:var(--c2)`}),
+          el("i", {style: `width:${ps.toFixed(1)}%;background:var(--c4)`})
+        ),
+        el("span", {class: "mono"}, `${fmtNum(g.k, win===1?0:1)} / ${fmtNum(g.s, win===1?0:1)}`)
+      ));
+    });
+    b4.append(attr, el("div", {class: "legend"},
+      el("span", {}, el("i", {class: "swatch", style: "background:var(--c2)"}), "Kuolleet"),
+      el("span", {}, el("i", {class: "swatch", style: "background:var(--c4)"}), "Vakavasti loukkaantuneet")
+    ));
+  } else if (st.ovTheme === "people") {
+    // ERA A-25: Henkilöstön kuolemat ja vakavat loukkaantumiset
+    const [b1, l1] = makePanel(
+      `Henkilöstön kuolemat ja vakavat loukkaantumiset (${scopeLbl})`,
+      `ERA A-25 · SK00 & SS00`,
+      "Rautatiehenkilöstön ja urakoitsijoiden kuolemat ja vakavat loukkaantumiset vuosittain."
+    );
+    renderStackedBarsSvg(b1, l1, yrs, [
+      {label: "Kuolleet (SK00)", color: "var(--c2)", vals: yrs.map((_, i) => scopeYearVal("SK00", scope, i, "abs"))},
+      {label: "Vakavasti loukkaantuneet (SS00)", color: "var(--c4)", vals: yrs.map((_, i) => scopeYearVal("SS00", scope, i, "abs"))}
+    ], {aria: "Henkilöstön kuolemat ja vakavat loukkaantumiset"});
+
+    // Matkustajien kuolemat ja vakavat loukkaantumiset
+    const [b2, l2] = makePanel(
+      `Matkustajien kuolemat ja vakavat loukkaantumiset (${scopeLbl})`,
+      `PK00 & PS00`,
+      "Matkustajien kuolemat ja vakavat loukkaantumiset vuosittain. Yksittäiset suuronnettomuudet näkyvät piikkeinä."
+    );
+    renderStackedBarsSvg(b2, l2, yrs, [
+      {label: "Kuolleet (PK00)", color: "var(--c1)", vals: yrs.map((_, i) => scopeYearVal("PK00", scope, i, "abs"))},
+      {label: "Vakavasti loukkaantuneet (PS00)", color: "var(--c3)", vals: yrs.map((_, i) => scopeYearVal("PS00", scope, i, "abs"))}
+    ], {aria: "Matkustajien kuolemat ja vakavat loukkaantumiset"});
+
+    // ERA A-26: Matkustaja- ja henkilöstökuolleisuus (kaksiakselinen, oletuksena 3 v. liukuva jos sm==1 -> näytä käyttäjän sm tai 3)
+    const rateWin = sm === 1 ? 3 : sm;
+    const [b3, l3] = makePanel(
+      `Matkustaja- ja henkilöstökuolleisuus (${scopeLbl})`,
+      `ERA A-26 · ${rateWin} v. liukuva ka.`,
+      "Vasen akseli: matkustajakuolemat / mrd. henkilökm. Oikea akseli: henkilöstökuolemat / mrd. junakm."
+    );
+    renderDualAxisLineSvg(b3, l3, yrs,
+      {label: "Matkustajat / mrd. hkm", color: "var(--c1)", unit: " / mrd. hkm", vals: yrs.map((_, i) => scopeAgg("PK00", scope, i, rateWin, "r02"))},
+      {label: "Henkilöstö / mrd. junakm", color: "var(--c2)", unit: " / mrd. junakm", vals: yrs.map((_, i) => scopeAgg("SK00", scope, i, rateWin, "r01b"))}
+    );
+
+    // Matkustajien ja henkilöstön vakavien loukkaantumisten taso
+    const [b4, l4] = makePanel(
+      `Matkustajien ja henkilöstön vakavat loukkaantumiset (${scopeLbl})`,
+      `Suhteellinen taso · ${rateWin} v. liukuva ka.`,
+      "Vasen akseli: matkustajien vakavat loukkaantumiset / mrd. henkilökm. Oikea akseli: henkilöstön vakavat loukkaantumiset / mrd. junakm."
+    );
+    renderDualAxisLineSvg(b4, l4, yrs,
+      {label: "Matkustajat / mrd. hkm", color: "var(--c3)", unit: " / mrd. hkm", vals: yrs.map((_, i) => scopeAgg("PS00", scope, i, rateWin, "r02"))},
+      {label: "Henkilöstö / mrd. junakm", color: "var(--c4)", unit: " / mrd. junakm", vals: yrs.map((_, i) => scopeAgg("SS00", scope, i, rateWin, "r01b"))}
+    );
+  } else if (st.ovTheme === "lc") {
+    // ERA A-27: Tasoristeysonnettomuudet ja uhrit
+    const [b1, l1] = makePanel(
+      `Tasoristeysonnettomuudet ja uhrit (${scopeLbl})`,
+      `ERA A-27 · N03, TK03 & TS03`,
+      "Kuolleet ja vakavasti loukkaantuneet pylväinä, tasoristeysonnettomuudet viivana."
+    );
+    renderComboBarLineSvg(b1, l1, yrs, [
+      {label: "Kuolleet (TK03)", color: "var(--c2)", vals: yrs.map((_, i) => scopeYearVal("TK03", scope, i, "abs"))},
+      {label: "Vakavasti loukkaantuneet (TS03)", color: "var(--c4)", vals: yrs.map((_, i) => scopeYearVal("TS03", scope, i, "abs"))}
+    ], [
+      {label: "Tasoristeysonnettomuudet (N03)", color: "var(--c1)", vals: yrs.map((_, i) => scopeYearVal("N03", scope, i, "abs"))}
+    ]);
+
+    // ERA A-37: Tasoristeykset suojaustyypeittäin
+    const [b2, l2] = makePanel(
+      `Tasoristeykset suojaustyypeittäin (${scopeLbl})`,
+      `ERA A-37 · T14, T07, T081, T10, T15`,
+      "Passiiviset (vartioimattomat) vs. aktiiviset tasoristeykset suojausluokittain."
+    );
+    renderStackedBarsSvg(b2, l2, yrs, [
+      {label: "Passiiviset (T14)", color: "var(--c2)", vals: yrs.map((_, i) => scopeYearVal("T14", scope, i, "abs"))},
+      {label: "Automaattinen varoitus (T07)", color: "var(--c4)", vals: yrs.map((_, i) => scopeYearVal("T07", scope, i, "abs"))},
+      {label: "Automaattinen puomi/suojaus (T081/T08/T09)", color: "var(--c1)", vals: yrs.map((_, i) => (scopeYearVal("T081", scope, i, "abs") || 0) + (scopeYearVal("T08", scope, i, "abs") || 0) + (scopeYearVal("T09", scope, i, "abs") || 0))},
+      {label: "Rata- ja tiesuojattu (T10)", color: "var(--ok)", vals: yrs.map((_, i) => scopeYearVal("T10", scope, i, "abs"))},
+      {label: "Manuaalinen (T15)", color: "var(--c5)", vals: yrs.map((_, i) => scopeYearVal("T15", scope, i, "abs"))}
+    ]);
+
+    // ERA A-21: Itsemurhat ja luvattomien kuolemat
+    const [b3, l3] = makePanel(
+      `Itsemurhat ja luvattomien kuolemat (${scopeLbl})`,
+      `ERA A-21 · N07 & UK00${smTxt}`,
+      "Itsemurhat (N07) raportoidaan erillään merkittävistä onnettomuuksista; luvattomat (UK00) sisältyvät onnettomuuskuolemiin."
+    );
+    renderLineSvg(b3, l3, yrs, [
+      {label: "Itsemurhat (N07)", color: "var(--c4)", bold: true, vals: yrs.map((_, i) => scopeAgg("N07", scope, i, sm, "abs"))},
+      {label: "Luvattomat radalla (UK00)", color: "var(--c2)", bold: true, vals: yrs.map((_, i) => scopeAgg("UK00", scope, i, sm, "abs"))}
+    ], {height: 220});
+
+    // ERA A-18: Vaarallisten aineiden (TDG) onnettomuudet
+    const [b4, l4] = makePanel(
+      `Vaarallisten aineiden (TDG) onnettomuudet (${scopeLbl})`,
+      `ERA A-18 · N19 & N20`,
+      "Onnettomuudet, joissa mukana vaarallisia aineita kuljettava yksikkö (päästöllä / ilman päästöä)."
+    );
+    renderStackedBarsSvg(b4, l4, yrs, [
+      {label: "Ainepäästöllä (N20)", color: "var(--c2)", vals: yrs.map((_, i) => scopeYearVal("N20", scope, i, "abs"))},
+      {label: "Ilman päästöä (N19)", color: "var(--c1)", vals: yrs.map((_, i) => scopeYearVal("N19", scope, i, "abs"))}
+    ]);
+  } else if (st.ovTheme === "costs") {
+    // ERA A-2: Taloudelliset kustannukset maittain
+    const [b1] = makePanel(
+      `Onnettomuuksien kustannukset maittain (milj. €)`,
+      `ERA A-2 · ${wInfo.label}`,
+      "Kuolemat (C01), vakavat loukkaantumiset (C02), aineelliset vahingot (C13), myöhästymiset (C14) ja ympäristö (C17)."
+    );
+    const cRows = IDX.countries.map(c => {
+      const c1 = (aggVal("C01", c.code, yi, win, "abs") || 0) / 1e6;
+      const c2 = (aggVal("C02", c.code, yi, win, "abs") || 0) / 1e6;
+      const c3 = (aggVal("C13", c.code, yi, win, "abs") || 0) / 1e6;
+      const c4 = (aggVal("C14", c.code, yi, win, "abs") || 0) / 1e6;
+      const c5 = (aggVal("C17", c.code, yi, win, "abs") || 0) / 1e6;
+      const tot = c1 + c2 + c3 + c4 + c5;
+      return {cc: c.code, name: c.name, segs: [c1, c2, c3, c4, c5], tot};
+    }).filter(r => r.tot > 0).sort((a, b) => b.tot - a.tot).slice(0, 16);
+    const maxC = Math.max(1, ...cRows.map(r => r.tot));
+    const cCols = ["var(--c2)","var(--c4)","var(--c5)","var(--c1)","var(--ok)"];
+    const cAttr = el("div", {class: "attr"});
+    cRows.forEach(r => {
+      cAttr.append(el("div", {class: "attr-row" + (r.cc === "FI" ? " fi" : ""), title: `${r.name}: ${fmtNum(r.tot, 1)} M€`},
+        el("span", {}, `${r.cc} · ${r.name}`),
+        el("div", {class: "bar-seg"}, r.segs.map((v, j) => v > 0 ? el("i", {style: `width:${((v / maxC) * 100).toFixed(1)}%;background:${cCols[j]}`}) : null)),
+        el("span", {class: "mono"}, `${fmtNum(r.tot, 1)} M€`)
+      ));
+    });
+    b1.append(cAttr, el("div", {class: "legend"},
+      ...[["Kuolemat",cCols[0]],["Loukkaantumiset",cCols[1]],["Aineelliset",cCols[2]],["Myöhästymiset",cCols[3]],["Ympäristö",cCols[4]]]
+        .map(([lbl, col]) => el("span", {}, el("i", {class: "swatch", style: `background:${col}`}), lbl))
+    ));
+
+    // ERA A-35: Kulunvalvontajärjestelmät (TPS) tasoittain
+    const [b2] = makePanel(
+      `Kulunvalvontajärjestelmien (TPS / ATP) kattavuus (%)`,
+      `ERA A-35 · ${st.ovYear}`,
+      "TP01 (varoitus), TP02 (varoitus + pysäytys), TP03 (nopeusvalvonta). Jos maa ei ole eritellyt tasoja (esim. FI), näytetään kokonais-ATP (T01)."
+    );
+    const tRows = IDX.countries.map(c => {
+      const p1 = rawVal("TP01", c.code, yi) || 0;
+      const p2 = rawVal("TP02", c.code, yi) || 0;
+      const p3 = rawVal("TP03", c.code, yi) || 0;
+      const t01 = rawVal("T01", c.code, yi);
+      const sumP = p1 + p2 + p3;
+      const useFallback = sumP < 1 && t01 != null && t01 > 0;
+      const tot = useFallback ? t01 : Math.min(100, sumP);
+      return {cc: c.code, name: c.name, p1, p2, p3, t01: useFallback ? t01 : 0, tot};
+    }).filter(r => r.tot > 0).sort((a, b) => b.tot - a.tot).slice(0, 18);
+    const tAttr = el("div", {class: "attr"});
+    tRows.forEach(r => {
+      tAttr.append(el("div", {class: "attr-row" + (r.cc === "FI" ? " fi" : ""), title: `${r.name}: ${fmtNum(r.tot, 1)} %`},
+        el("span", {}, `${r.cc} · ${r.name}`),
+        el("div", {class: "bar-seg"},
+          r.t01 > 0
+            ? el("i", {style: `width:${Math.min(100, r.t01).toFixed(1)}%;background:var(--c1)`})
+            : [
+                r.p3 > 0 ? el("i", {style: `width:${Math.min(100, r.p3).toFixed(1)}%;background:var(--ok)`}) : null,
+                r.p2 > 0 ? el("i", {style: `width:${Math.min(100, r.p2).toFixed(1)}%;background:var(--c3)`}) : null,
+                r.p1 > 0 ? el("i", {style: `width:${Math.min(100, r.p1).toFixed(1)}%;background:var(--c4)`}) : null
+              ]
+        ),
+        el("span", {class: "mono"}, `${fmtNum(r.tot, 1)} %`)
+      ));
+    });
+    b2.append(tAttr, el("div", {class: "legend"},
+      el("span", {}, el("i", {class: "swatch", style: "background:var(--ok)"}), "TP03 Nopeusvalvonta"),
+      el("span", {}, el("i", {class: "swatch", style: "background:var(--c3)"}), "TP02 Automaattinen pysäytys"),
+      el("span", {}, el("i", {class: "swatch", style: "background:var(--c4)"}), "TP01 Varoitus"),
+      el("span", {}, el("i", {class: "swatch", style: "background:var(--c1)"}), "Kokonais-ATP (T01)")
+    ));
+  }
 }
 
 /* 2. INDIKAATTORISELAIN */
@@ -959,10 +1658,13 @@ async function renderExplorer() {
   IDX.years.forEach((yr, i) => { if (yr >= y0 && yr <= y1) { yIdxs.push(i); yearsSlice.push(yr); } });
 
   // 1) Ranking bar chart
+  const lastYi = yIdxs[yIdxs.length - 1];
+  const winMap = {avg3: 3, avg5: 5, avg10: 10};
   const rankRows = IDX.countries.map(c => {
     const vals = yIdxs.map(yi => normVal(meta.code, c.code, yi, effNorm)).filter(v => v != null);
     let score = null;
-    if (st.exRankMode === "last") score = normVal(meta.code, c.code, yIdxs[yIdxs.length - 1], effNorm);
+    if (st.exRankMode === "last") score = normVal(meta.code, c.code, lastYi, effNorm);
+    else if (winMap[st.exRankMode]) score = aggVal(meta.code, c.code, lastYi, winMap[st.exRankMode], effNorm);
     else if (st.exRankMode === "avg" && vals.length) score = vals.reduce((a, b) => a + b, 0) / vals.length;
     else if (st.exRankMode === "sum" && vals.length) score = vals.reduce((a, b) => a + b, 0);
     return {cc: c.code, name: c.name, val: score};
@@ -971,7 +1673,10 @@ async function renderExplorer() {
   const maxR = Math.max(1e-6, ...rankRows.map(r => Math.abs(r.val)));
   const medR = median(rankRows.map(r => r.val));
   const rk = $("exRank"); rk.textContent = "";
-  const modeTxt = {last: `vuosi ${y1}`, avg: `ka. ${y0}–${y1}`, sum: `summa ${y0}–${y1}`}[st.exRankMode];
+  const wMode = winMap[st.exRankMode];
+  const modeTxt = wMode
+    ? windowIndices(lastYi, wMode).label
+    : {last: `vuosi ${y1}`, avg: `ka. ${y0}–${y1}`, sum: `summa ${y0}–${y1}`}[st.exRankMode];
   $("exRankTitle").textContent = `${meta.code} maittain`;
   $("exRankSub").textContent = `${modeTxt}${normLabel(effNorm)}` + (medR != null ? ` · mediaani ${fmtNum(medR)}` : "");
 
@@ -1013,23 +1718,24 @@ async function renderExplorer() {
     }, el("i", {style: `background:${LINE_COLORS[i % LINE_COLORS.length]}`}), `${cc} ✕`));
   });
 
+  const exSm = st.exSmooth;
   const series = st.exCountries.map((cc, i) => ({
     label: `${cc} (${countryName(cc)})`,
     color: cc === "FI" ? "var(--fi)" : LINE_COLORS[i % LINE_COLORS.length],
     bold: cc === "FI",
-    vals: yIdxs.map(yi => normVal(meta.code, cc, yi, effNorm)),
-    flags: st.exFlags ? yIdxs.map(yi => flagOf(meta.code, cc, yi)) : null
+    vals: yIdxs.map(yi => aggVal(meta.code, cc, yi, exSm, effNorm)),
+    flags: st.exFlags && exSm === 1 ? yIdxs.map(yi => flagOf(meta.code, cc, yi)) : null
   }));
   // Lisää Euroopan mediaani vertailuviivaksi
   series.push({
     label: "Euroopan mediaani",
     color: "var(--muted)",
     dashed: true,
-    vals: yIdxs.map(yi => median(IDX.countries.map(c => normVal(meta.code, c.code, yi, effNorm))))
+    vals: yIdxs.map(yi => median(IDX.countries.map(c => aggVal(meta.code, c.code, yi, exSm, effNorm))))
   });
 
   $("exLineTitle").textContent = `Aikasarja · ${meta.code}`;
-  $("exLineSub").textContent = `${meta.label}${normLabel(effNorm)}`;
+  $("exLineSub").textContent = `${meta.label}${normLabel(effNorm)}${exSm > 1 ? ` · ${exSm} v. liukuva ka.` : ""}`;
   renderLineSvg($("exLine"), $("exLineLegend"), yearsSlice, series, {unitSuffix: normLabel(effNorm)});
 
   // 3) Matrix table + CSV/TSV export
@@ -1110,11 +1816,16 @@ async function renderExplorer() {
 
 /* 3. MAAVERTAILU */
 async function renderCompare() {
-  await ensureTablesForCodes(["N00","N03","TK00","TS00","I00","T01","T02","R01","C00"]);
+  await ensureTablesForCodes([
+    "N00","N03","N07","TK00","PK00","SK00","UK00","TS00","PS00","SS00",
+    "I00","T01","T02","R01","R02","C00","C10"
+  ]);
   const pr = $("cmpPresets"); pr.textContent = "";
   PRESET_GROUPS.forEach(([lbl, ccs]) => {
     pr.append(el("button", {class: "chip", type: "button", onclick: () => { st.cmpCountries = ccs.slice(); renderCompare(); }}, lbl));
   });
+  renderWinChips($("cmpWin"), st.cmpWin, w => { st.cmpWin = w; renderCompare(); });
+
   const ccBox = $("cmpCountries"); ccBox.textContent = "";
   IDX.countries.forEach(c => {
     const on = st.cmpCountries.includes(c.code);
@@ -1130,18 +1841,42 @@ async function renderCompare() {
   });
 
   const yi = yearIdx(st.cmpYear);
-  $("cmpTableSub").textContent = `Vuosi ${st.cmpYear} · ${st.cmpCountries.map(countryName).join(", ")}`;
+  const win = st.cmpWin;
+  const sm = st.cmpSmooth;
+  const wInfo = windowIndices(yi, win);
+  const smTxt = sm > 1 ? ` · ${sm} v. liukuva ka.` : "";
+
+  $("cmpTableSub").textContent = `${wInfo.label} · ${st.cmpCountries.map(countryName).join(", ")}`;
+  const suicTrespRate = cc => {
+    const {idxs} = windowIndices(yi, win);
+    let num = 0, den = 0;
+    for (const i of idxs) {
+      const n7 = rawVal("N07", cc, i), uk = rawVal("UK00", cc, i), r1 = rawVal("R01", cc, i);
+      if ((n7 != null || uk != null) && r1 != null && r1 > 0) { num += (n7 || 0) + (uk || 0); den += r1; }
+    }
+    return den > 0 ? num / den : null;
+  };
   const metrics = [
-    ["Merkittävät onnettomuudet (N00)", cc => rawVal("N00", cc, yi)],
-    ["Onnettomuudet / milj. junakm", cc => normVal("N00", cc, yi, "r01")],
-    ["Kuolleet yhteensä (TK00)", cc => rawVal("TK00", cc, yi)],
-    ["Kuolleet / milj. junakm", cc => normVal("TK00", cc, yi, "r01")],
-    ["Vakavasti loukkaantuneet (TS00)", cc => rawVal("TS00", cc, yi)],
-    ["Tasoristeysonnettomuudet (N03)", cc => rawVal("N03", cc, yi)],
-    ["Ennakkotapaukset (I00)", cc => rawVal("I00", cc, yi)],
-    ["ATP-kattavuus radoilla % (T01)", cc => rawVal("T01", cc, yi)],
-    ["Junakilometrit milj. (R01)", cc => rawVal("R01", cc, yi)],
-    ["Taloudellinen vaikutus € (C00)", cc => rawVal("C00", cc, yi)]
+    ["Merkittävät onnettomuudet (N00 / v.)", cc => aggVal("N00", cc, yi, win, "abs")],
+    ["Onnettomuudet / milj. junakm", cc => aggVal("N00", cc, yi, win, "r01")],
+    ["Kuolleet yhteensä (TK00 / v.)", cc => aggVal("TK00", cc, yi, win, "abs")],
+    ["Kuolleet / milj. junakm (ERA A-9)", cc => aggVal("TK00", cc, yi, win, "r01")],
+    ["FWSI / milj. junakm (ERA A-8)", cc => fwsiAt(cc, yi, win)],
+    ["Vakavasti loukkaantuneet (TS00 / v.)", cc => aggVal("TS00", cc, yi, win, "abs")],
+    ["Matkustajakuolemat (PK00, jakso yht.)", cc => aggSum("PK00", cc, yi, win)],
+    ["Matkustajakuolemat / mrd. hkm (ERA A-10)", cc => aggVal("PK00", cc, yi, win, "r02")],
+    ["Matkustajien loukkaantumiset (PS00, jakso yht.)", cc => aggSum("PS00", cc, yi, win)],
+    ["Matkustajien loukkaantumiset / mrd. hkm", cc => aggVal("PS00", cc, yi, win, "r02")],
+    ["Henkilöstökuolemat (SK00, jakso yht.)", cc => aggSum("SK00", cc, yi, win)],
+    ["Henkilöstökuolemat / mrd. junakm (ERA A-26)", cc => aggVal("SK00", cc, yi, win, "r01b")],
+    ["Henkilöstön loukkaantumiset (SS00, jakso yht.)", cc => aggSum("SS00", cc, yi, win)],
+    ["Henkilöstön loukkaantumiset / mrd. junakm", cc => aggVal("SS00", cc, yi, win, "r01b")],
+    ["Tasoristeysonnettomuudet / milj. junakm (ERA A-28)", cc => aggVal("N03", cc, yi, win, "r01")],
+    ["Itsemurhat + luvattomat / milj. junakm (ERA A-22)", suicTrespRate],
+    ["Ennakkotapaukset (I00 / v.)", cc => aggVal("I00", cc, yi, win, "abs")],
+    ["ATP-kattavuus radoilla % (T01)", cc => aggVal("T01", cc, yi, win, "abs")],
+    ["Junakilometrit milj. / v. (R01)", cc => aggVal("R01", cc, yi, win, "abs")],
+    ["Taloudellinen vaikutus € / v. (C10)", cc => costAgg(cc, yi, win)]
   ];
   const tbl = $("cmpTable"); tbl.textContent = "";
   const hr = el("tr", {}, el("th", {}, "Mittari"), ...st.cmpCountries.map(cc => el("th", {}, `${cc} · ${countryName(cc)}`)));
@@ -1156,81 +1891,228 @@ async function renderCompare() {
     label: cc,
     color: cc === "FI" ? "var(--fi)" : LINE_COLORS[i % LINE_COLORS.length],
     bold: cc === "FI",
-    vals: IDX.years.map((_, yIdx) => normVal(code, cc, yIdx, norm))
+    vals: IDX.years.map((_, yIdx) => aggVal(code, cc, yIdx, sm, norm))
   }));
-  renderLineSvg($("cmpChart1"), $("cmpLeg1"), IDX.years, mkSeries("N00", "r01"), {height: 200, unitSuffix: " / milj. junakm"});
-  renderLineSvg($("cmpChart2"), $("cmpLeg2"), IDX.years, mkSeries("TK00", "r01"), {height: 200, unitSuffix: " / milj. junakm"});
-  renderLineSvg($("cmpChart3"), $("cmpLeg3"), IDX.years, mkSeries("I00", "r01"), {height: 200, unitSuffix: " / milj. junakm"});
-  renderLineSvg($("cmpChart4"), $("cmpLeg4"), IDX.years, mkSeries("T01", "abs"), {height: 200, unitSuffix: " %"});
+  const mkFwsiSeries = () => st.cmpCountries.map((cc, i) => ({
+    label: cc,
+    color: cc === "FI" ? "var(--fi)" : LINE_COLORS[i % LINE_COLORS.length],
+    bold: cc === "FI",
+    vals: IDX.years.map((_, yIdx) => fwsiAt(cc, yIdx, sm))
+  }));
+
+  $("cmpSub1").textContent = `N00 / R01${smTxt}`;
+  $("cmpSub2").textContent = `TK00 / R01${smTxt}`;
+  $("cmpSub3").textContent = `I00 / R01${smTxt}`;
+  $("cmpSub4").textContent = `T01${smTxt}`;
+  $("cmpSub5").textContent = `PK00 / R02 · ERA A-10${smTxt}`;
+  $("cmpSub6").textContent = `PS00 / R02${smTxt}`;
+  $("cmpSub7").textContent = `SK00 / R01 · ERA A-26${smTxt}`;
+  $("cmpSub8").textContent = `SS00 / R01${smTxt}`;
+  $("cmpSub9").textContent = `N03 / R01 · ERA A-28${smTxt}`;
+  $("cmpSub10").textContent = `(TK00 + 0,1·TS00) / R01 · ERA A-8${smTxt}`;
+
+  renderLineSvg($("cmpChart1"), $("cmpLeg1"), IDX.years, mkSeries("N00", "r01"), {height: 195, unitSuffix: " / milj. junakm"});
+  renderLineSvg($("cmpChart2"), $("cmpLeg2"), IDX.years, mkSeries("TK00", "r01"), {height: 195, unitSuffix: " / milj. junakm"});
+  renderLineSvg($("cmpChart5"), $("cmpLeg5"), IDX.years, mkSeries("PK00", "r02"), {height: 195, unitSuffix: " / mrd. hkm"});
+  renderLineSvg($("cmpChart6"), $("cmpLeg6"), IDX.years, mkSeries("PS00", "r02"), {height: 195, unitSuffix: " / mrd. hkm"});
+  renderLineSvg($("cmpChart7"), $("cmpLeg7"), IDX.years, mkSeries("SK00", "r01b"), {height: 195, unitSuffix: " / mrd. junakm"});
+  renderLineSvg($("cmpChart8"), $("cmpLeg8"), IDX.years, mkSeries("SS00", "r01b"), {height: 195, unitSuffix: " / mrd. junakm"});
+  renderLineSvg($("cmpChart9"), $("cmpLeg9"), IDX.years, mkSeries("N03", "r01"), {height: 195, unitSuffix: " / milj. junakm"});
+  renderLineSvg($("cmpChart3"), $("cmpLeg3"), IDX.years, mkSeries("I00", "r01"), {height: 195, unitSuffix: " / milj. junakm"});
+  renderLineSvg($("cmpChart10"), $("cmpLeg10"), IDX.years, mkFwsiSeries(), {height: 195, unitSuffix: " / milj. junakm"});
+  renderLineSvg($("cmpChart4"), $("cmpLeg4"), IDX.years, mkSeries("T01", "abs"), {height: 195, unitSuffix: " %"});
+
+  // Kaikkien 29 maan ERA-ranking
+  const mKey = st.cmpRankMetric;
+  const calcRank = target => {
+    if (mKey === "fat_rate") return scopeAgg("TK00", target, yi, win, "r01");
+    if (mKey === "pass_fat") return scopeAgg("PK00", target, yi, win, "r02");
+    if (mKey === "pass_inj") return scopeAgg("PS00", target, yi, win, "r02");
+    if (mKey === "staff_fat") return scopeAgg("SK00", target, yi, win, "r01b");
+    if (mKey === "staff_inj") return scopeAgg("SS00", target, yi, win, "r01b");
+    if (mKey === "fwsi") return fwsiAt(target, yi, win);
+    if (mKey === "lc_rate") return scopeAgg("N03", target, yi, win, "r01");
+    if (mKey === "prec_ratio") {
+      const i0 = scopeAgg("I00", target, yi, win, "abs"), n0 = scopeAgg("N00", target, yi, win, "abs");
+      return i0 != null && n0 != null && n0 > 0 ? i0 / n0 : null;
+    }
+    if (mKey === "costs") {
+      if (target === "EU27") {
+        let s = 0, n = 0;
+        scopeCountries("EU27").forEach(cc => { const v = costAgg(cc, yi, win); if (v != null) { s += v; n++; } });
+        return n ? s / 1e6 : null;
+      }
+      const v = costAgg(target, yi, win);
+      return v != null ? v / 1e6 : null;
+    }
+    return null;
+  };
+  const rankMeta = {
+    fat_rate: ["Kaikki kuolleet / milj. junakm (ERA A-9)", " / milj. junakm", 3],
+    pass_fat: ["Matkustajakuolemat / mrd. henkilökm (ERA A-10)", " / mrd. hkm", 3],
+    pass_inj: ["Matkustajien vakavat loukkaantumiset / mrd. hkm", " / mrd. hkm", 2],
+    staff_fat: ["Henkilöstökuolemat / mrd. junakm (ERA A-26)", " / mrd. junakm", 2],
+    staff_inj: ["Henkilöstön vakavat loukkaantumiset / mrd. junakm", " / mrd. junakm", 2],
+    fwsi: ["FWSI / milj. junakm (ERA A-8)", " / milj. junakm", 3],
+    lc_rate: ["Tasoristeysonnettomuudet / milj. junakm (ERA A-28)", " / milj. junakm", 3],
+    prec_ratio: ["Ennakkotapaukset / onnettomuus -suhde (ERA A-30)", "×", 1],
+    costs: ["Onnettomuuksien kustannukset, milj. € / v. (ERA A-2)", " M€", 1]
+  }[mKey];
+
+  const rows = IDX.countries.map(c => ({cc: c.code, name: c.name, val: calcRank(c.code)})).filter(r => r.val != null);
+  const euVal = mKey === "costs" ? null : calcRank("EU27");
+  if (euVal != null) rows.push({cc: "EU27", name: "EU-27 (painotettu)", val: euVal, isEu: true});
+  rows.sort((a, b) => b.val - a.val);
+
+  const maxV = Math.max(1e-6, ...rows.map(r => r.val));
+  $("cmpRankTitle").textContent = rankMeta[0];
+  $("cmpRankSub").textContent = `${wInfo.label}${euVal != null ? ` · EU-27: ${fmtNum(euVal, rankMeta[2])}${rankMeta[1]}` : ""}`;
+  const rk = $("cmpRank"); rk.textContent = "";
+  rows.forEach(r => {
+    const pct = Math.max(0, Math.min(100, (r.val / maxV) * 100));
+    const cls = "attr-row" + (r.isEu ? " eu" : " click") + (r.cc === "FI" ? " fi" : "");
+    rk.append(el(r.isEu ? "div" : "button", {
+      type: r.isEu ? null : "button",
+      class: cls,
+      title: `${r.name}: ${fmtNum(r.val, rankMeta[2])}${rankMeta[1]}`,
+      onclick: r.isEu ? null : () => {
+        if (st.cmpCountries.includes(r.cc) && st.cmpCountries.length > 1) st.cmpCountries = st.cmpCountries.filter(x => x !== r.cc);
+        else if (!st.cmpCountries.includes(r.cc)) st.cmpCountries = [...st.cmpCountries.slice(0, 5), r.cc];
+        renderCompare();
+      }
+    },
+      el("span", {}, r.isEu ? r.name : `${r.cc} · ${r.name}`),
+      el("div", {class: "bar"}, el("i", {style: `width:${pct.toFixed(1)}%;background:${r.cc === "FI" ? "var(--fi)" : (r.isEu ? "var(--muted)" : "var(--accent)")}`})),
+      el("span", {class: "mono"}, `${fmtNum(r.val, rankMeta[2])}`)
+    ));
+  });
 }
 
 /* 4. SUOMI */
 async function renderFinland() {
   await ensureTablesForCodes([
-    "N00","N01","N02","N03","N04","N05","N06",
-    "TK00","PK00","SK00","LK00","UK00","OK00",
-    "TS00","PS00","SS00","LS00","US00","OS00",
+    "N00","N01","N02","N03","N04","N05","N06","N07",
+    "TK00","PK00","SK00","LK00","UK00","OK00","TK03",
+    "TS00","PS00","SS00","LS00","US00","OS00","TS03",
     "I00","I01","I02","I03","I04","I05","I06",
-    "T01","T02","T03","T06","R01"
+    "T01","T02","T03","T06","R01","R02"
   ]);
-  const lastY = IDX.years[IDX.years.length - 1];
-  const yi = IDX.years.length - 1;
-  const fiRate = normVal("N00", "FI", yi, "r01");
-  const euMed = median(IDX.countries.map(c => normVal("N00", c.code, yi, "r01")));
-  const nordics = ["SE","NO","DK"].map(cc => normVal("N00", cc, yi, "r01")).filter(v => v != null);
-  const nordAvg = nordics.length ? nordics.reduce((a, b) => a + b, 0) / nordics.length : null;
+  const yi = yearIdx(st.fiYear);
+  const win = st.fiWin;
+  const sm = st.fiSmooth;
+  const wInfo = windowIndices(yi, win);
+  const yrs = IDX.years;
+  const dec0 = win === 1 ? 0 : 1;
 
-  $("fiTitle").textContent = `Suomi ${lastY}: ${fmtNum(rawVal("N00","FI",yi), 0)} merkittävää onnettomuutta`;
+  renderWinChips($("fiWin"), st.fiWin, w => { st.fiWin = w; renderFinland(); });
+
+  const fiRate = aggVal("N00", "FI", yi, win, "r01");
+  const euRate = scopeAgg("N00", "EU27", yi, win, "r01");
+  const nordics = ["SE","NO","DK"].map(cc => aggVal("N00", cc, yi, win, "r01")).filter(v => v != null);
+  const nordAvg = nordics.length ? nordics.reduce((a, b) => a + b, 0) / nordics.length : null;
+  const fiFwsi = fwsiAt("FI", yi, win);
+  const fiPkRate = aggVal("PK00", "FI", yi, win, "r02");
+  const fiSkRate = aggVal("SK00", "FI", yi, win, "r01b");
+
+  $("fiEyebrow").textContent = `Suomi · FI · ${wInfo.label}`;
+  $("fiTitle").textContent = win === 1
+    ? `Suomi ${st.fiYear}: ${fmtNum(rawVal("N00","FI",yi), 0)} merkittävää onnettomuutta`
+    : `Suomi ${wInfo.label}: ${fmtNum(aggVal("N00","FI",yi,win,"abs"), 1)} onnettomuutta / v.`;
   $("fiText").className = "";
   $("fiText").textContent =
-    `Suomen suhteellinen onnettomuustaso vuonna ${lastY} oli ${fmtNum(fiRate, 3)} / milj. junakm ` +
-    `(Euroopan mediaani ${fmtNum(euMed, 3)}, muiden Pohjoismaiden keskiarvo ${fmtNum(nordAvg, 3)}). ` +
-    `Liikennesuorite oli ${fmtNum(rawVal("R01","FI",yi), 1)} milj. junakilometriä.`;
+    `Suomen suhteellinen onnettomuustaso (${wInfo.label}) oli ${fmtNum(fiRate, 3)} / milj. junakm ` +
+    `(EU-27 ${fmtNum(euRate, 3)}, muiden Pohjoismaiden keskiarvo ${fmtNum(nordAvg, 3)}). ` +
+    `FWSI-aste oli ${fmtNum(fiFwsi, 3)} / milj. junakm ja liikennesuorite ${fmtNum(aggVal("R01","FI",yi,win,"abs"), 1)} milj. junakm / v.`;
 
   const fk = $("fiKpis"); fk.textContent = "";
+  const fiPkSum = aggSum("PK00", "FI", yi, win), fiPsSum = aggSum("PS00", "FI", yi, win);
+  const fiSkSum = aggSum("SK00", "FI", yi, win), fiSsSum = aggSum("SS00", "FI", yi, win);
   [
-    ["Merkittävät onnettomuudet", rawVal("N00","FI",yi), `${fmtNum(fiRate, 3)} / milj. junakm`],
-    ["Kuolleet (TK00)", rawVal("TK00","FI",yi), `${fmtNum(normVal("TK00","FI",yi,"r01"), 3)} / milj. junakm`],
-    ["Vakavasti loukkaantuneet", rawVal("TS00","FI",yi), `${fmtNum(normVal("TS00","FI",yi,"r01"), 3)} / milj. junakm`],
-    ["ATP-kattavuus radoilla", rawVal("T01","FI",yi), "Table 5 · T01 (%)"]
+    ["Merkittävät onnettomuudet", fmtNum(aggVal("N00","FI",yi,win,"abs"), dec0), `${fmtNum(fiRate, 3)} / milj. junakm`],
+    ["Kuolleet (TK00)", fmtNum(aggVal("TK00","FI",yi,win,"abs"), dec0), `${fmtNum(aggVal("TK00","FI",yi,win,"r01"), 3)} / milj. junakm`],
+    ["Vakavasti loukkaantuneet", fmtNum(aggVal("TS00","FI",yi,win,"abs"), dec0), `FWSI ${fmtNum(fiFwsi, 3)} / milj. junakm`],
+    ["Matkustajat (kuol. / loukk.)", `${fmtNum(fiPkSum, 0)} / ${fmtNum(fiPsSum, 0)}`, `${win > 1 ? `${win} v. yht. · ` : ""}${fmtNum(fiPkRate, 3)} kuol. / mrd. hkm`],
+    ["Henkilöstö (kuol. / loukk.)", `${fmtNum(fiSkSum, 0)} / ${fmtNum(fiSsSum, 0)}`, `${win > 1 ? `${win} v. yht. · ` : ""}${fmtNum(fiSkRate, 2)} kuol. / mrd. junakm`],
+    ["ATP-kattavuus radoilla", `${fmtNum(aggVal("T01","FI",yi,win,"abs"), 1)} %`, "Table 5 · T01 (%)"]
   ].forEach(([lbl, val, sub]) => {
     fk.append(el("div", {class: "kpi"},
-      el("b", {}, lbl.includes("ATP") ? `${fmtNum(val, 1)} %` : fmtNum(val, 0)),
+      el("b", {}, val),
       el("span", {}, lbl),
       el("span", {class: "delta"}, sub)
     ));
   });
 
-  // Trend: FI vs Nordics avg vs EU median
+  // Henkilöstön ja matkustajien kuolemat ja vakavat loukkaantumiset (FI)
+  renderStackedBarsSvg($("fiStaff"), $("fiStaffLeg"), yrs, [
+    {label: "Henkilöstö kuolleet (SK00)", color: "var(--c2)", vals: yrs.map((_, i) => rawVal("SK00","FI",i) || 0)},
+    {label: "Henkilöstö vakavasti loukk. (SS00)", color: "var(--c4)", vals: yrs.map((_, i) => rawVal("SS00","FI",i) || 0)}
+  ], {minMax: 4, aria: "Suomen rautatiehenkilöstön kuolemat ja vakavat loukkaantumiset"});
+
+  renderStackedBarsSvg($("fiPass"), $("fiPassLeg"), yrs, [
+    {label: "Matkustajat kuolleet (PK00)", color: "var(--c1)", vals: yrs.map((_, i) => rawVal("PK00","FI",i) || 0)},
+    {label: "Matkustajat vakavasti loukk. (PS00)", color: "var(--c3)", vals: yrs.map((_, i) => rawVal("PS00","FI",i) || 0)}
+  ], {minMax: 4, aria: "Suomen matkustajien kuolemat ja vakavat loukkaantumiset"});
+
+  // Pääturvallisuustulokset (FI, ERA A-3)
+  renderComboBarLineSvg($("fiOutcomes"), $("fiOutcomesLeg"), yrs, [
+    {label: "Kuolleet (TK00)", color: "var(--c2)", vals: yrs.map((_, i) => rawVal("TK00","FI",i))},
+    {label: "Vakavasti loukkaantuneet (TS00)", color: "var(--c4)", vals: yrs.map((_, i) => rawVal("TS00","FI",i))}
+  ], [
+    {label: "Merkittävät onnettomuudet (N00)", color: "var(--fi)", vals: yrs.map((_, i) => rawVal("N00","FI",i))}
+  ]);
+
+  // Sisäiset vs. ulkoiset (FI, ERA A-17)
+  const fiGroupSeries = codes => yrs.map((_, i) => {
+    const {idxs} = windowIndices(i, sm);
+    let tot = 0, n = 0;
+    for (const k of idxs) {
+      const v = sumCodesAt(codes, "FI", k);
+      if (v != null) { tot += v; n++; }
+    }
+    return n ? tot / n : null;
+  });
+  renderLineSvg($("fiIntExt"), $("fiIntExtLeg"), yrs, [
+    {label: "Ulkoiset (tasoristeykset + henkilö)", color: "var(--c2)", bold: true, vals: fiGroupSeries(["N03","N04"])},
+    {label: "Sisäiset (törmäys, suistuminen, palo, muu)", color: "var(--fi)", bold: true, vals: fiGroupSeries(["N01","N02","N05","N06"])}
+  ], {height: 225});
+
+  // Trend: FI vs Nordics avg vs EU-27
+  $("fiTrendSub").textContent = `Merkittävät onnettomuudet / milj. junakm${sm > 1 ? ` · ${sm} v. liukuva ka.` : ""}`;
   const fiSeries = [
-    {label: "Suomi (FI)", color: "var(--fi)", bold: true, vals: IDX.years.map((_, i) => normVal("N00","FI",i,"r01"))},
-    {label: "Muut Pohjoismaat (SE/NO/DK ka.)", color: "var(--c3)", vals: IDX.years.map((_, i) => {
-      const a = ["SE","NO","DK"].map(cc => normVal("N00",cc,i,"r01")).filter(v => v != null);
+    {label: "Suomi (FI)", color: "var(--fi)", bold: true, vals: yrs.map((_, i) => aggVal("N00","FI",i,sm,"r01"))},
+    {label: "Muut Pohjoismaat (SE/NO/DK ka.)", color: "var(--c3)", vals: yrs.map((_, i) => {
+      const a = ["SE","NO","DK"].map(cc => aggVal("N00",cc,i,sm,"r01")).filter(v => v != null);
       return a.length ? a.reduce((x,y) => x+y, 0) / a.length : null;
     })},
-    {label: "Euroopan mediaani", color: "var(--muted)", dashed: true, vals: IDX.years.map((_, i) => median(IDX.countries.map(c => normVal("N00",c.code,i,"r01"))))}
+    {label: "EU-27 (painotettu)", color: "var(--muted)", dashed: true, vals: yrs.map((_, i) => scopeAgg("N00","EU27",i,sm,"r01"))}
   ];
-  renderLineSvg($("fiTrend"), $("fiTrendLeg"), IDX.years, fiSeries, {unitSuffix: " / milj. junakm"});
+  renderLineSvg($("fiTrend"), $("fiTrendLeg"), yrs, fiSeries, {unitSuffix: " / milj. junakm"});
   renderStackedAccidents($("fiTypes"), $("fiTypesLeg"), "FI");
 
-  // Victims 5-year sum (more stable for single country)
-  const yStart = Math.max(0, yi - 4);
-  const sum5 = code => {
-    let s = 0, n = 0;
-    for (let k = yStart; k <= yi; k++) { const v = rawVal(code, "FI", k); if (v != null) { s += v; n++; } }
-    return n ? s : null;
-  };
-  $("fiVictimSub").textContent = `${IDX.years[yStart]}–${lastY} yhteensä (5 v.)`;
+  // Tasoristeysonnettomuudet ja uhrit (FI, ERA A-27) + Itsemurhat & luvattomat (FI, ERA A-21)
+  renderComboBarLineSvg($("fiLc"), $("fiLcLeg"), yrs, [
+    {label: "Kuolleet (TK03)", color: "var(--c2)", vals: yrs.map((_, i) => rawVal("TK03","FI",i))},
+    {label: "Vakavasti loukk. (TS03)", color: "var(--c4)", vals: yrs.map((_, i) => rawVal("TS03","FI",i))}
+  ], [
+    {label: "Tasoristeysonnettomuudet (N03)", color: "var(--fi)", vals: yrs.map((_, i) => rawVal("N03","FI",i))}
+  ]);
+  renderLineSvg($("fiSuic"), $("fiSuicLeg"), yrs, [
+    {label: "Itsemurhat (N07)", color: "var(--c4)", bold: true, vals: yrs.map((_, i) => aggVal("N07","FI",i,sm,"abs"))},
+    {label: "Luvattomat radalla (UK00)", color: "var(--c2)", bold: true, vals: yrs.map((_, i) => aggVal("UK00","FI",i,sm,"abs"))}
+  ], {height: 225});
+
+  // Victims over selected window (default 5y if 1y? No, obey fiWin directly so 1y/3y/5y/10y works consistently!)
+  $("fiVictimSub").textContent = win === 1 ? `Vuosi ${st.fiYear}` : `${wInfo.y0}–${wInfo.y1} yhteensä (${wInfo.idxs.length} v.)`;
   const vBox = $("fiVictims"); vBox.textContent = "";
   const vRows = [
-    ["Tasoristeyskäyttäjät (kuolleet)", sum5("LK00"), "var(--c2)"],
-    ["Tasoristeyskäyttäjät (loukk.)", sum5("LS00"), "var(--c4)"],
-    ["Luvattomat radalla (kuolleet)", sum5("UK00"), "var(--c2)"],
-    ["Luvattomat radalla (loukk.)", sum5("US00"), "var(--c4)"],
-    ["Matkustajat (kuolleet)", sum5("PK00"), "var(--c1)"],
-    ["Matkustajat (loukk.)", sum5("PS00"), "var(--c3)"],
-    ["Henkilöstö (kuolleet)", sum5("SK00"), "var(--c5)"],
-    ["Henkilöstö (loukk.)", sum5("SS00"), "var(--c6)"]
+    ["Tasoristeyskäyttäjät (kuolleet)", aggSum("LK00","FI",yi,win), "var(--c2)"],
+    ["Tasoristeyskäyttäjät (loukk.)", aggSum("LS00","FI",yi,win), "var(--c4)"],
+    ["Luvattomat radalla (kuolleet)", aggSum("UK00","FI",yi,win), "var(--c2)"],
+    ["Luvattomat radalla (loukk.)", aggSum("US00","FI",yi,win), "var(--c4)"],
+    ["Matkustajat (kuolleet)", aggSum("PK00","FI",yi,win), "var(--c1)"],
+    ["Matkustajat (loukk.)", aggSum("PS00","FI",yi,win), "var(--c3)"],
+    ["Henkilöstö (kuolleet)", aggSum("SK00","FI",yi,win), "var(--c5)"],
+    ["Henkilöstö (loukk.)", aggSum("SS00","FI",yi,win), "var(--c6)"]
   ];
   const maxV = Math.max(1, ...vRows.map(r => r[1] || 0));
   vRows.forEach(([lbl, val, col]) => {
@@ -1241,75 +2123,113 @@ async function renderFinland() {
     ));
   });
 
-  $("fiTechSub").textContent = `Vuosi ${lastY}`;
+  $("fiTechSub").textContent = wInfo.label;
   const tBox = $("fiTech"); tBox.textContent = "";
   const tRows = [
-    ["Kiskonmurtumat (I01)", rawVal("I01","FI",yi), "var(--c1)"],
-    ["Raiteen nurjahdukset (I02)", rawVal("I02","FI",yi), "var(--c4)"],
-    ["Opastinviat (I03)", rawVal("I03","FI",yi), "var(--c5)"],
-    ["Opastimen ohitukset SPAD (I04)", rawVal("I04","FI",yi), "var(--c2)"],
-    ["Pyörä- ja akselimurtumat (I05+I06)", (rawVal("I05","FI",yi)||0) + (rawVal("I06","FI",yi)||0), "var(--c3)"],
-    ["Tasoristeykset yhteensä (T03)", rawVal("T03","FI",yi), "var(--off)"],
-    ["Aktiiviset tasoristeykset (T06)", rawVal("T06","FI",yi), "var(--ok)"]
+    ["Kiskonmurtumat (I01)", aggVal("I01","FI",yi,win,"abs"), "var(--c1)"],
+    ["Raiteen nurjahdukset (I02)", aggVal("I02","FI",yi,win,"abs"), "var(--c4)"],
+    ["Opastinviat (I03)", aggVal("I03","FI",yi,win,"abs"), "var(--c5)"],
+    ["Opastimen ohitukset SPAD (I04)", aggVal("I04","FI",yi,win,"abs"), "var(--c2)"],
+    ["Pyörä- ja akselimurtumat (I05+I06)", (aggVal("I05","FI",yi,win,"abs")||0) + (aggVal("I06","FI",yi,win,"abs")||0), "var(--c3)"],
+    ["Tasoristeykset yhteensä (T03)", aggVal("T03","FI",yi,win,"abs"), "var(--off)"],
+    ["Aktiiviset tasoristeykset (T06)", aggVal("T06","FI",yi,win,"abs"), "var(--ok)"]
   ];
   const maxT = Math.max(1, ...tRows.slice(0, 5).map(r => r[1] || 0));
+  const t03Val = aggVal("T03","FI",yi,win,"abs") || 1;
   tRows.forEach(([lbl, val, col], idx) => {
-    const denom = idx < 5 ? maxT : Math.max(1, rawVal("T03","FI",yi) || 1);
+    const denom = idx < 5 ? maxT : Math.max(1, t03Val);
     tBox.append(el("div", {class: "attr-row"},
       el("span", {}, lbl),
       el("div", {class: "bar"}, el("i", {style: `width:${Math.min(100, ((val || 0) / denom) * 100)}%;background:${col}`})),
-      el("span", {class: "mono"}, fmtNum(val, 0))
+      el("span", {class: "mono"}, fmtNum(val, dec0))
     ));
   });
 }
 
 /* 5. KORRELAATIOT (HAJONTAKAAVIO) */
 const SC_PRESETS = [
-  ["ATP-kattavuus vs. onnettomuusriski", "T01", "N00", "r01"],
-  ["Liikennesuorite vs. kuolleet", "R01", "TK00", "abs"],
-  ["Tasoristeykset vs. tasoristeysonnettomuudet", "T03", "N03", "abs"],
-  ["Ennakkotapaukset vs. onnettomuudet", "I00", "N00", "r01"]
+  ["ERA A-38: Passiiviset tasoristeykset vs. onnettomuudet", "N031", "T14", "abs", 3, "std"],
+  ["ERA A-22: Itsemurhat + luvattomat (/junakm vs. /ratakm)", "N07", "UK00", "r08", 3, "a22"],
+  ["ATP-kattavuus vs. onnettomuusriski", "T01", "N00", "r01", 3, "std"],
+  ["Liikennesuorite vs. kuolleet", "R01", "TK00", "abs", 1, "std"],
+  ["Ennakkotapaukset vs. onnettomuudet", "I00", "N00", "r01", 5, "std"]
 ];
 
 async function renderScatter() {
-  await ensureTablesForCodes([st.scX, st.scY, "R01"]);
+  await ensureTablesForCodes([st.scX, st.scY, "N031", "T14", "N07", "UK00", "R01", "R08"]);
   const pr = $("scPresets"); pr.textContent = "";
-  SC_PRESETS.forEach(([lbl, xC, yC, nY]) => {
+  SC_PRESETS.forEach(([lbl, xC, yC, nY, defWin, mode]) => {
+    const active = mode === "a22" ? st.scMode === "a22" : (st.scMode === "std" && st.scX === xC && st.scY === yC && st.scNormY === nY);
     pr.append(el("button", {
       class: "chip", type: "button",
-      "aria-pressed": String(st.scX === xC && st.scY === yC && st.scNormY === nY),
+      "aria-pressed": String(active),
       onclick: () => {
-        st.scX = xC; st.scY = yC; st.scNormY = nY;
+        st.scMode = mode; st.scX = xC; st.scY = yC; st.scNormY = nY; st.scWin = defWin;
         $("scX").value = xC; $("scY").value = yC; $("scNormY").value = nY;
         renderScatter();
       }
     }, lbl));
   });
+  renderWinChips($("scWin"), st.scWin, w => { st.scWin = w; renderScatter(); });
 
   const yi = yearIdx(st.scYear);
-  const pts = IDX.countries.map(c => ({
-    cc: c.code, name: c.name,
-    x: rawVal(st.scX, c.code, yi),
-    y: normVal(st.scY, c.code, yi, st.scNormY)
-  })).filter(p => p.x != null && p.y != null);
+  const win = st.scWin;
+  const wInfo = windowIndices(yi, win);
+
+  let pts = [], xAxisLbl = "", yAxisLbl = "", titleTxt = "";
+  if (st.scMode === "a22") {
+    const {idxs} = wInfo;
+    pts = IDX.countries.map(c => {
+      let nSum = 0, r1Sum = 0, r8Sum = 0;
+      for (const i of idxs) {
+        const n7 = rawVal("N07", c.code, i), uk = rawVal("UK00", c.code, i);
+        const r1 = rawVal("R01", c.code, i), r8 = rawVal("R08", c.code, i);
+        if ((n7 != null || uk != null) && r1 > 0 && r8 > 0) {
+          nSum += (n7 || 0) + (uk || 0);
+          r1Sum += r1;
+          r8Sum += r8;
+        }
+      }
+      return {cc: c.code, name: c.name, x: r1Sum > 0 ? nSum / r1Sum : null, y: r8Sum > 0 ? nSum / r8Sum : null};
+    }).filter(p => p.x != null && p.y != null);
+    xAxisLbl = "Itsemurhat + luvattomat / milj. junakm";
+    yAxisLbl = "Itsemurhat + luvattomat / ratakm";
+    titleTxt = `ERA A-22: Itsemurhat ja luvattomien kuolemat (${wInfo.label})`;
+  } else {
+    pts = IDX.countries.map(c => ({
+      cc: c.code, name: c.name,
+      x: aggVal(st.scX, c.code, yi, win, "abs"),
+      y: aggVal(st.scY, c.code, yi, win, st.scNormY)
+    })).filter(p => p.x != null && p.y != null);
+    const mx = indMeta(st.scX);
+    const xLbl = mx ? (mx.label.length > 62 ? mx.label.slice(0, 60).replace(/\s+\S*$/, "") + "…" : mx.label) : "";
+    xAxisLbl = `${st.scX}: ${xLbl}`;
+    yAxisLbl = `${st.scY}${normLabel(st.scNormY)}`;
+    titleTxt = `${st.scX} vs. ${st.scY}${normLabel(st.scNormY)} (${wInfo.label})`;
+  }
 
   const box = $("scPlot"); box.textContent = "";
-  const mx = indMeta(st.scX), my = indMeta(st.scY);
-  $("scTitle").textContent = `${st.scX} vs. ${st.scY}${normLabel(st.scNormY)} (${st.scYear})`;
+  $("scTitle").textContent = titleTxt;
 
-  // Pearson r
+  // Pearson r, R^2 ja lineaarinen regressio
   let rTxt = `${pts.length} maata`;
+  let slope = null, intercept = null;
   if (pts.length >= 3) {
     const meanX = pts.reduce((a, p) => a + p.x, 0) / pts.length;
     const meanY = pts.reduce((a, p) => a + p.y, 0) / pts.length;
     let num = 0, dx2 = 0, dy2 = 0;
     pts.forEach(p => { const dx = p.x - meanX, dy = p.y - meanY; num += dx * dy; dx2 += dx * dx; dy2 += dy * dy; });
-    if (dx2 > 0 && dy2 > 0) rTxt += ` · Pearson r = ${fmtNum(num / Math.sqrt(dx2 * dy2), 2)}`;
+    if (dx2 > 0 && dy2 > 0) {
+      const r = num / Math.sqrt(dx2 * dy2);
+      slope = num / dx2;
+      intercept = meanY - slope * meanX;
+      rTxt += ` · Pearson r = ${fmtNum(r, 2)} · R² = ${fmtNum(r * r, 2)}`;
+    }
   }
   $("scStats").textContent = rTxt;
 
   if (pts.length < 2) {
-    box.append(el("div", {class: "empty-state"}, "Liian vähän maita, joilla on arvo molemmille muuttujille valittuna vuonna."));
+    box.append(el("div", {class: "empty-state"}, "Liian vähän maita, joilla on arvo molemmille muuttujille valitulla jaksolla."));
     return;
   }
 
@@ -1331,16 +2251,26 @@ async function renderScatter() {
       svgEl("text", {x: sx(vx), y: H - pb + 14, "text-anchor": "middle"}, fmtCompact(vx))
     );
   }
-  const xLbl = mx ? (mx.label.length > 62 ? mx.label.slice(0, 60).replace(/\s+\S*$/, "") + "…" : mx.label) : "";
   svg.append(
-    svgEl("text", {x: pl + iw / 2, y: H - 6, "text-anchor": "middle", style: "fill:var(--ink)"}, `${st.scX}: ${xLbl}`),
-    svgEl("text", {x: 14, y: ptM + ih / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${ptM + ih / 2})`, style: "fill:var(--ink)"}, `${st.scY}${normLabel(st.scNormY)}`)
+    svgEl("text", {x: pl + iw / 2, y: H - 6, "text-anchor": "middle", style: "fill:var(--ink)"}, xAxisLbl),
+    svgEl("text", {x: 14, y: ptM + ih / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${ptM + ih / 2})`, style: "fill:var(--ink)"}, yAxisLbl)
   );
+
+  // Trendisuora (rajattuna kaavioalueelle)
+  if (slope != null && intercept != null) {
+    const y0 = Math.max(minY, Math.min(maxY, slope * minX + intercept));
+    const y1 = Math.max(minY, Math.min(maxY, slope * maxX + intercept));
+    svg.append(svgEl("line", {
+      x1: sx(minX).toFixed(1), y1: sy(y0).toFixed(1),
+      x2: sx(maxX).toFixed(1), y2: sy(y1).toFixed(1),
+      stroke: "var(--muted)", "stroke-width": 1.4, "stroke-dasharray": "5 4"
+    }));
+  }
 
   pts.forEach(p => {
     const isFi = p.cc === "FI";
     const cx = sx(p.x), cy = sy(p.y);
-    const tip = `${p.name} (${st.scYear})\n${st.scX}: ${fmtNum(p.x)}\n${st.scY}${normLabel(st.scNormY)}: ${fmtNum(p.y)}`;
+    const tip = `${p.name} (${wInfo.label})\nX: ${fmtNum(p.x)}\nY: ${fmtNum(p.y)}`;
     svg.append(
       svgEl("circle", {
         cx: cx.toFixed(1), cy: cy.toFixed(1), r: isFi ? 6.5 : 4.5,
@@ -1413,6 +2343,7 @@ function initControls() {
   st.exY0 = years[0];
   st.exY1 = lastY;
   st.cmpYear = lastY;
+  st.fiYear = lastY;
   st.scYear = lastY;
 
   const fillYears = (sel, val, rev = true) => {
@@ -1424,12 +2355,16 @@ function initControls() {
   fillYears($("exY0"), years[0], false);
   fillYears($("exY1"), lastY, true);
   fillYears($("cmpYear"), lastY, true);
+  fillYears($("fiYear"), lastY, true);
   fillYears($("scYear"), lastY, true);
 
   // Kartan pikaindikaattorit
   const mapOpts = [
     ["N00","Merkittävät onnettomuudet (N00)"],
     ["TK00","Kuolleet (TK00)"],
+    ["FWSI","FWSI / milj. junakm (ERA A-8)"],
+    ["PK00","Matkustajakuolemat (PK00)"],
+    ["SK00","Henkilöstökuolemat (SK00)"],
     ["TS00","Vakavasti loukkaantuneet (TS00)"],
     ["N03","Tasoristeysonnettomuudet (N03)"],
     ["I00","Ennakkotapaukset (I00)"],
@@ -1441,7 +2376,7 @@ function initControls() {
 
   // Hajontakaavion valitsimet
   const scOpts = IDX.indicators.filter(ind =>
-    ["N00","N01","N02","N03","N04","N07","TK00","TS00","I00","I01","I04","C00","T01","T02","T03","T06","R01","R02","R03","R07"].includes(ind.code)
+    ["N00","N01","N02","N03","N031","N04","N07","TK00","PK00","SK00","UK00","TS00","I00","I01","I04","C10","T01","T02","T03","T06","T14","R01","R02","R03","R07","R08"].includes(ind.code)
   );
   [$("scX"), $("scY")].forEach(sel => {
     sel.textContent = "";
@@ -1455,7 +2390,14 @@ function initControls() {
 
   // Event listeners
   $("ovYear").addEventListener("change", e => { st.ovYear = +e.target.value; renderOverview(); });
-  $("mapInd").addEventListener("change", e => { st.mapInd = e.target.value; if (st.mapInd === "T01") { st.mapNorm = "abs"; $("mapNorm").value = "abs"; } renderOverview(); });
+  $("ovSmooth").addEventListener("change", e => { st.ovSmooth = +e.target.value; renderOverview(); });
+  $("mapInd").addEventListener("change", e => {
+    st.mapInd = e.target.value;
+    if (st.mapInd === "T01") { st.mapNorm = "abs"; $("mapNorm").value = "abs"; }
+    else if (st.mapInd === "PK00") { st.mapNorm = "r02"; $("mapNorm").value = "r02"; }
+    else if (st.mapInd === "FWSI") { st.mapNorm = "r01"; $("mapNorm").value = "r01"; }
+    renderOverview();
+  });
   $("mapNorm").addEventListener("change", e => { st.mapNorm = e.target.value; renderOverview(); });
 
   $("exSearch").addEventListener("input", e => { st.exSearch = e.target.value; renderExplorer(); });
@@ -1465,20 +2407,37 @@ function initControls() {
   $("exY1").addEventListener("change", e => { st.exY1 = +e.target.value; renderExplorer(); });
   $("exFlags").addEventListener("change", e => { st.exFlags = e.target.checked; renderExplorer(); });
   $("exRankMode").addEventListener("change", e => { st.exRankMode = e.target.value; renderExplorer(); });
+  $("exSmooth").addEventListener("change", e => { st.exSmooth = +e.target.value; renderExplorer(); });
   $("exReset").addEventListener("click", () => {
     st.exTable = "t0"; st.exSearch = ""; $("exSearch").value = "";
     st.exInd = "N00"; st.exNorm = "abs"; $("exNorm").value = "abs";
     st.exY0 = years[0]; st.exY1 = lastY; $("exY0").value = String(years[0]); $("exY1").value = String(lastY);
     st.exFlags = true; $("exFlags").checked = true;
+    st.exRankMode = "last"; $("exRankMode").value = "last";
+    st.exSmooth = 1; $("exSmooth").value = "1";
     st.exCountries = ["FI","SE","NO","DK","DE"];
     renderExplorer();
   });
 
   $("cmpYear").addEventListener("change", e => { st.cmpYear = +e.target.value; renderCompare(); });
+  $("cmpSmooth").addEventListener("change", e => { st.cmpSmooth = +e.target.value; renderCompare(); });
+  $("cmpRankMetric").addEventListener("change", e => {
+    st.cmpRankMetric = e.target.value;
+    // Ehdotetaan ERA:n raportin mukaista keskiarvojaksoa, jos käyttäjä on 1 v. tilassa
+    if (st.cmpWin === 1) {
+      if (st.cmpRankMetric === "pass_fat" || st.cmpRankMetric === "pass_inj") st.cmpWin = 10;
+      else if (st.cmpRankMetric === "lc_rate" || st.cmpRankMetric === "prec_ratio") st.cmpWin = 5;
+      else if (st.cmpRankMetric === "fat_rate" || st.cmpRankMetric === "staff_fat") st.cmpWin = 3;
+    }
+    renderCompare();
+  });
 
-  $("scX").addEventListener("change", e => { st.scX = e.target.value; renderScatter(); });
-  $("scY").addEventListener("change", e => { st.scY = e.target.value; renderScatter(); });
-  $("scNormY").addEventListener("change", e => { st.scNormY = e.target.value; renderScatter(); });
+  $("fiYear").addEventListener("change", e => { st.fiYear = +e.target.value; renderFinland(); });
+  $("fiSmooth").addEventListener("change", e => { st.fiSmooth = +e.target.value; renderFinland(); });
+
+  $("scX").addEventListener("change", e => { st.scMode = "std"; st.scX = e.target.value; renderScatter(); });
+  $("scY").addEventListener("change", e => { st.scMode = "std"; st.scY = e.target.value; renderScatter(); });
+  $("scNormY").addEventListener("change", e => { st.scMode = "std"; st.scNormY = e.target.value; renderScatter(); });
   $("scYear").addEventListener("change", e => { st.scYear = +e.target.value; renderScatter(); });
   $("scPrev").addEventListener("click", () => {
     const i = yearIdx(st.scYear);
