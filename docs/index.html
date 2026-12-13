@@ -553,9 +553,14 @@ footer{font-size:12px;color:var(--muted)}
   <div class="tabpanel" id="tab-lahteet" role="tabpanel" aria-labelledby="tabbtn-lahteet" hidden>
     <section class="panel" aria-label="Tietolähteet ja menetelmät">
       <header><h2>Tietolähteet ja menetelmät</h2><span class="eyebrow">ERA Common Safety Indicators</span></header>
-      <p style="margin-top:0;max-width:80ch">Data haetaan automaattisesti Euroopan unionin rautatieviraston (ERA) viralliselta Common Safety Indicators -sivulta kerran viikossa maanantaisin klo 07.00. Kansalliset turvallisuusviranomaiset (Suomessa Traficom) raportoivat CSI-tiedot vuosittain direktiivin (EU) 2016/798 mukaisesti.</p>
+      <p style="margin-top:0;max-width:80ch">Sivusto esittää Euroopan unionin rautatieviraston (ERA) julkaisemia Common Safety Indicators (CSI) -tilastoja. Kansalliset turvallisuusviranomaiset (Suomessa Liikenne- ja viestintävirasto Traficom) raportoivat CSI-tiedot vuosittain rautatieturvallisuusdirektiivin (EU) 2016/798 mukaisesti.</p>
       <ul id="srcLinks" style="padding-left:18px;margin:8px 0 14px"></ul>
       <p class="caveat" id="note2006"></p>
+      <div class="src-sub">
+        <h3 style="margin-bottom:8px">Tekijänoikeus, uudelleenkäyttö ja vastuuvapaus</h3>
+        <p style="margin:0 0 8px;max-width:80ch">Tilastoaineiston lähde ja tekijänoikeus: <strong>© European Union Agency for Railways (ERA)</strong>, Common Safety Indicators (CSI). ERA:n julkaisemien aineistojen uudelleenkäyttö on sallittua, kun lähde mainitaan.</p>
+        <p style="margin:0;max-width:80ch" class="muted">SafetyPulse on itsenäinen, epävirallinen visualisointi- ja analyysityökalu, eikä se ole ERA:n tai Traficomin ylläpitämä. Sivuston johdetut tunnusluvut (liukuvat keskiarvot, suoritepainotetut EU-27-yhdistelmät, FWSI ja korrelaatiot) on laskettu ERA:n julkaisemasta CSI-aineistosta, ja teemakohtaiset vertailukaaviot (esim. ERA A-3, A-8, A-10) mukailevat ERA:n <em>Report on Railway Safety and Interoperability in the EU</em> -raportin esitystapaa. Tarkista sitovat viralliset luvut aina ERA:n alkuperäisestä julkaisusta.</p>
+      </div>
       <div class="src-sub">
         <h3 style="margin-bottom:8px">Poikkeamaluokitukset (ERA-värikoodit)</h3>
         <div class="legend" id="srcFlags" style="margin-top:0"></div>
@@ -574,7 +579,7 @@ footer{font-size:12px;color:var(--muted)}
     </section>
   </div>
 
-  <footer>SafetyPulse · Lähde: European Union Agency for Railways (ERA), Common Safety Indicators. Tarkista sitovat viralliset luvut aina ERA:n alkuperäisestä julkaisusta.</footer>
+  <footer>SafetyPulse · Epävirallinen visualisointi · Lähde: © <a href="https://www.era.europa.eu/domains/accident-incident/common-safety-indicators-csis" target="_blank" rel="noopener noreferrer">European Union Agency for Railways (ERA), Common Safety Indicators</a> · <button class="reset" id="footerSourcesBtn" type="button">Lähteet ja menetelmät</button>. Tarkista sitovat viralliset luvut aina ERA:n alkuperäisestä julkaisusta.</footer>
 </div>
 
 <script>
@@ -961,6 +966,13 @@ function goTab(name) {
 }
 function initTabs() {
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
+  const footerSrc = $("footerSourcesBtn");
+  if (footerSrc) {
+    footerSrc.addEventListener("click", () => {
+      goTab("lahteet");
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+  }
   const tabs = document.querySelector(".tabs");
   const updH = () => document.documentElement.style.setProperty("--tabs-h", tabs.offsetHeight + "px");
   updH();
@@ -2326,7 +2338,7 @@ function renderSources() {
     const yrs = STATUS.years || [];
     const span = yrs.length ? `${yrs[0]}–${yrs[yrs.length - 1]}` : "–";
     const notes = [`${STATUS.countryCount || 0} maata, vuodet ${span}`];
-    if (last && !last.ok && (last.reason || last.summary)) notes.push(last.reason || last.summary);
+    if (last && !last.ok) notes.push("Tarkistus epäonnistui");
     const labelNode = STATUS.sourcePage
       ? el("a", {href: STATUS.sourcePage, target: "_blank", rel: "noopener noreferrer"}, "ERA Common Safety Indicators (.xlsx)")
       : "ERA Common Safety Indicators (.xlsx)";
@@ -2343,22 +2355,23 @@ function renderSources() {
     stTbl.append(el("tbody", {}, el("tr", {}, el("td", {class: "muted"}, "Ei tilatietoja vielä."))));
   }
 
-  $("runsCount").textContent = `tarkistus kerran viikossa maanantaisin · ${runs.length} viimeisintä ajoa`;
+  $("runsCount").textContent = runs.length ? `${runs.length} viimeisintä päivitystarkistusta` : "";
   const tbl = $("runsTable"); tbl.textContent = "";
   tbl.append(el("thead", {}, el("tr", {},
-    ...["Ajo", "Tila", "ERA-päivitys", "Muutos", "Huomiot"].map(h => el("th", {scope: "col"}, h))
+    ...["Tarkistettu", "Tila", "ERA-päivitys", "Muutos", "Huomiot"].map(h => el("th", {scope: "col"}, h))
   )));
   const tb = el("tbody");
   if (!runs.length) {
-    tb.append(el("tr", {}, el("td", {colSpan: 5, class: "muted"}, "Ei vielä kirjattuja tarkistusajoja.")));
+    tb.append(el("tr", {}, el("td", {colSpan: 5, class: "muted"}, "Ei vielä kirjattuja päivitystarkistuksia.")));
   } else {
     runs.forEach(r => {
+      const note = r.changed && r.summary ? r.summary : (r.ok ? "Ei muutoksia aineistossa" : "Tarkistus epäonnistui");
       tb.append(el("tr", {},
         el("td", {class: "mono"}, fmtDateTimeFi(r.ts)),
-        el("td", {}, r.ok ? el("span", {class: "ok"}, `OK (${r.statusCode || 200})`) : el("span", {class: "bad"}, "Virhe")),
+        el("td", {}, r.ok ? el("span", {class: "ok"}, "OK") : el("span", {class: "bad"}, "Virhe")),
         el("td", {class: "mono"}, fmtDateFi(r.eraLastUpdate)),
         el("td", {}, r.changed ? "Päivitetty" : "Ennallaan"),
-        el("td", {}, r.summary || r.reason || "")
+        el("td", {}, note)
       ));
     });
   }
