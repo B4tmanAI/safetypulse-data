@@ -1,0 +1,30 @@
+{
+  "domain": [
+    {
+      "id": "era_inv",
+      "domain": "era.europa.eu",
+      "query": "accident investigation report {vuosi}"
+    },
+    {
+      "id": "ciaf",
+      "domain": "transportes.gob.es",
+      "query": "CIAF informe final accidente ferroviario {vuosi}"
+    },
+    {
+      "id": "ovv",
+      "domain": "onderzoeksraad.nl",
+      "query": "rail train accident investigation {vuosi}"
+    },
+    {
+      "id": "sust",
+      "domain": "sust.admin.ch",
+      "query": "Eisenbahn Schlussbericht {vuosi}"
+    }
+  ],
+  "search": [
+    "train collision OR train derailment Europe {kk}",
+    "juna törmäsi OR juna suistui Eurooppa OR Suomi {kk}",
+    "railway accident fatalities OR injured Europe {kk}",
+    "rail accident investigation final report Europe {kk}"
+  ]
+}

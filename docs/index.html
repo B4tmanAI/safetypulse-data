@@ -177,6 +177,23 @@ table.logtbl{border-collapse:collapse;font-size:12px;width:100%;min-width:640px}
 .logtbl tbody th{font-weight:500;white-space:nowrap}
 .logtbl td.num{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
 .src-sub{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--edge)}
+.kpis.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:920px){.kpis.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+table.inc-tbl{min-width:940px}
+.inc-tbl thead th.sort{cursor:pointer;user-select:none}
+.inc-tbl thead th.sort:hover{color:var(--ink)}
+.inc-title{font-weight:650;margin-bottom:3px}
+.inc-desc{color:var(--muted);font-size:12px;line-height:1.45;white-space:normal;max-width:340px}
+.inc-causes{margin:4px 0 0;padding-left:16px;font-size:12px;line-height:1.4;white-space:normal;max-width:270px}
+.inc-causes li{margin-bottom:2px}
+.inc-links{display:flex;flex-direction:column;gap:4px;font-size:12px;white-space:normal;min-width:170px}
+.inc-links a{word-break:break-word}
+.inc-meta{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px}
+.sev-fatal{color:var(--bad)}
+.sev-major{color:var(--warn)}
+.st-report{color:var(--ok)}
+.st-prelim{color:var(--accent)}
+.st-open{color:var(--muted)}
 footer{font-size:12px;color:var(--muted)}
 @media (max-width:640px){
   body{padding-block:14px 40px}.wrap,.tabpanel{gap:16px}.panel{padding:14px 16px}.kpis{gap:8px}
@@ -202,6 +219,7 @@ footer{font-size:12px;color:var(--muted)}
 
   <nav class="tabs" role="tablist" aria-label="Näkymät">
     <button class="tab" role="tab" id="tabbtn-yleiskuva" data-tab="yleiskuva" aria-controls="tab-yleiskuva" type="button">Yleiskuva</button>
+    <button class="tab" role="tab" id="tabbtn-onnettomuudet" data-tab="onnettomuudet" aria-controls="tab-onnettomuudet" type="button">Onnettomuudet<span class="n" id="n-onnettomuudet"></span></button>
     <button class="tab" role="tab" id="tabbtn-selain" data-tab="selain" aria-controls="tab-selain" type="button">Indikaattoriselain<span class="n" id="n-selain"></span></button>
     <button class="tab" role="tab" id="tabbtn-vertailu" data-tab="vertailu" aria-controls="tab-vertailu" type="button">Maavertailu</button>
     <button class="tab" role="tab" id="tabbtn-suomi" data-tab="suomi" aria-controls="tab-suomi" type="button">Suomi</button>
@@ -610,6 +628,49 @@ footer{font-size:12px;color:var(--muted)}
       <header><h2>Aineiston tiedot</h2><span class="eyebrow" id="srcScope"></span></header>
       <div class="scroll"><table class="logtbl" id="srcTable"></table></div>
     </section>
+
+    <section class="panel" aria-label="Onnettomuus- ja tutkintaraporttiseuranta">
+      <header><h2>Merkittävien onnettomuuksien ja tutkintaraporttien seuranta</h2><span class="eyebrow" id="incSrcScope"></span></header>
+      <p style="margin-top:0"><strong>Onnettomuudet</strong>-välilehti kokoaa merkittävimmät eurooppalaiset rautatieonnettomuudet sekä kansallisten tutkintaviranomaisten (NIB) ja ERA:n <a href="https://www.era.europa.eu/era-folder/accident-investigation" target="_blank" rel="noopener noreferrer">Rail Accident Investigation</a> -portaalin julkaisemat tutkintaraportit keskeisine syineen. Tietoja päivitetään viikoittain, ja ne täydentävät vuosittaisia ERA CSI -tilastoja.</p>
+      <p class="chart-note" style="margin-bottom:12px">Keskeiset syyt kirjataan ainoastaan tutkintaviranomaisen alustavan tiedotteen tai loppuraportin perusteella — uutisvaiheessa olevien onnettomuuksien syyt täydentyvät vasta tutkinnan edetessä.</p>
+      <div class="scroll"><table class="logtbl" id="incSrcTable"></table></div>
+    </section>
+  </div>
+
+  <!-- 7. ONNETTOMUUDET -->
+  <div class="tabpanel" id="tab-onnettomuudet" role="tabpanel" aria-labelledby="tabbtn-onnettomuudet" hidden>
+    <section class="kpis four" id="incKpis" aria-live="polite"></section>
+
+    <section class="panel filters" aria-label="Onnettomuuksien suodattimet">
+      <div class="controls">
+        <label class="sel" for="incCountry">Maa <select id="incCountry"></select></label>
+        <label class="sel" for="incInvStatus">Tutkinnan tila
+          <select id="incInvStatus">
+            <option value="all">Kaikki</option>
+            <option value="report">Loppuraportti julkaistu</option>
+            <option value="open">Tutkinta kesken / alkuvaihe</option>
+          </select>
+        </label>
+        <label class="sel" for="incSearch">Haku <input type="search" id="incSearch" placeholder="Paikka, kuvaus, syy, viranomainen…"></label>
+        <button class="btn" id="incCsvBtn" type="button">Lataa CSV</button>
+        <button class="reset" id="incReset" type="button">Tyhjennä</button>
+      </div>
+      <div class="chips" id="incCatChips" role="group" aria-label="Onnettomuustyyppi" style="margin-top:10px"></div>
+    </section>
+
+    <section class="panel" aria-label="Merkittävimmät rautatieonnettomuudet ja tutkintaraportit">
+      <header>
+        <div>
+          <h2>Merkittävimmät onnettomuudet ja tutkintaraportit</h2>
+          <p class="chart-note" id="incTableSub" style="margin-top:2px"></p>
+        </div>
+        <span class="eyebrow" id="incUpdatedChip"></span>
+      </header>
+      <div class="scroll">
+        <table class="logtbl inc-tbl" id="incTable"></table>
+      </div>
+      <p class="empty-state" id="incEmpty" hidden>Valituilla suodattimilla ei löytynyt onnettomuuksia.</p>
+    </section>
   </div>
 
   <footer>SafetyPulse · Epävirallinen visualisointi · Lähde: © <a href="https://www.era.europa.eu/domains/accident-incident/common-safety-indicators-csis" target="_blank" rel="noopener noreferrer">European Union Agency for Railways (ERA), Common Safety Indicators</a> · <button class="reset" id="footerSourcesBtn" type="button">Lähteet ja menetelmät</button>. Tarkista sitovat viralliset luvut aina ERA:n alkuperäisestä julkaisusta.</footer>
@@ -687,9 +748,15 @@ const OV_THEMES = [
 ];
 
 const cache = {};
-let IDX = null, STATUS = null;
+let IDX = null, STATUS = null, INCIDENTS = null;
 const st = {
   tab: "yleiskuva",
+  incCountry: "ALL",
+  incCategory: "ALL",
+  incInvStatus: "all",
+  incSearch: "",
+  incSortCol: "date",
+  incSortDir: -1,
   ovScope: "EU27",
   ovYear: null,
   ovWin: 1,
@@ -2423,11 +2490,303 @@ function renderSources() {
   } else {
     stTbl.append(el("tbody", {}, el("tr", {}, el("td", {class: "muted"}, "Ei tietoja saatavilla."))));
   }
+
+  // Onnettomuus- ja tutkintaraporttiseurannan lähteet
+  const incScope = $("incSrcScope");
+  if (incScope) {
+    incScope.textContent = INCIDENTS && INCIDENTS.updatedAt
+      ? `Päivitetty ${fmtDateFi(INCIDENTS.updatedAt)}`
+      : "Viikoittainen seuranta";
+  }
+  const incTbl = $("incSrcTable");
+  if (incTbl) {
+    incTbl.textContent = "";
+    const srcs = (INCIDENTS && INCIDENTS.sources) || [];
+    if (!srcs.length) {
+      incTbl.append(el("tbody", {}, el("tr", {}, el("td", {class: "muted"}, "Lähteitä ei vielä alustettu."))));
+    } else {
+      incTbl.append(el("thead", {}, el("tr", {},
+        ...["Viranomainen / lähde", "Maa", "Tapa", "Tarkistettu", "Uusin havainto"].map(h => el("th", {scope: "col"}, h))
+      )));
+      const tb = el("tbody");
+      srcs.forEach(s => {
+        const nameNode = s.url
+          ? el("a", {href: s.url, target: "_blank", rel: "noopener noreferrer"}, s.name)
+          : s.name;
+        const ccLabel = s.country === "EU" ? "EU" : (s.country ? `${countryName(s.country)} (${s.country})` : "–");
+        const mLabel = s.method === "feed" ? "Syöte" : s.method === "page" ? "Sivu" : "Haku";
+        tb.append(el("tr", {},
+          el("th", {scope: "row"}, nameNode),
+          el("td", {}, ccLabel),
+          el("td", {}, mLabel),
+          el("td", {class: "mono"}, fmtDateFi(s.lastChecked)),
+          el("td", {class: "mono"}, fmtDateFi(s.newestSeen))
+        ));
+      });
+      incTbl.append(tb);
+    }
+  }
+}
+
+/* 7. ONNETTOMUUDET */
+function filteredIncidents() {
+  const items = (INCIDENTS && INCIDENTS.items) || [];
+  const q = st.incSearch.trim().toLowerCase();
+  const out = items.filter(it => {
+    if (st.incCountry === "FI_ONLY" && !it.finland && it.country !== "FI") return false;
+    else if (st.incCountry !== "ALL" && st.incCountry !== "FI_ONLY" && it.country !== st.incCountry) return false;
+    if (st.incCategory !== "ALL" && it.category !== st.incCategory) return false;
+    const inv = it.investigation || {};
+    const hasReport = inv.status === "report" || Boolean(inv.reportUrl);
+    if (st.incInvStatus === "report" && !hasReport) return false;
+    if (st.incInvStatus === "open" && hasReport) return false;
+    if (q) {
+      const hay = [
+        it.title, it.summary, it.location, it.country, countryName(it.country),
+        it.casualtyNote, inv.body, inv.reportTitle,
+        ...(it.causes || [])
+      ].filter(Boolean).join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const dir = st.incSortDir;
+  out.sort((a, b) => {
+    if (st.incSortCol === "country") {
+      return dir * countryName(a.country).localeCompare(countryName(b.country), "fi");
+    }
+    if (st.incSortCol === "casualties") {
+      const sa = (a.fatalities || 0) * 1000 + (a.injuries || 0) + (a.severity === "fatal" ? 500 : 0);
+      const sb = (b.fatalities || 0) * 1000 + (b.injuries || 0) + (b.severity === "fatal" ? 500 : 0);
+      return dir * (sa - sb);
+    }
+    return dir * String(a.date || "").localeCompare(String(b.date || ""));
+  });
+  return out;
+}
+
+function fmtCasualties(it) {
+  const parts = [];
+  if (it.fatalities != null && it.fatalities > 0) parts.push(`${it.fatalities} kuollut${it.fatalities === 1 ? "" : "ta"}`);
+  if (it.injuries != null && it.injuries > 0) parts.push(`${it.injuries} loukkaantunut${it.injuries === 1 ? "" : "ta"}`);
+  if (!parts.length && it.casualtyNote) return it.casualtyNote;
+  if (parts.length && it.casualtyNote && !it.casualtyNote.toLowerCase().includes(parts[0].toLowerCase())) {
+    return `${parts.join(", ")} (${it.casualtyNote})`;
+  }
+  return parts.length ? parts.join(", ") : "Ei vahvistettu";
+}
+
+function exportIncidentsCsv() {
+  const rows = filteredIncidents();
+  const cats = (INCIDENTS && INCIDENTS.categories) || {};
+  const invSt = (INCIDENTS && INCIDENTS.investigationStatuses) || {};
+  const esc = v => {
+    let s = String(v == null ? "" : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  const header = ["Päivä","Maa","Paikka","Tyyppi","Vakavuus","Otsikko","Kuvaus","Kuolleet","Loukkaantuneet","Uhrihuomio","Keskeiset syyt","Tutkintaviranomainen","Tutkinnan tila","Raportti-URL","Lähteet"];
+  const lines = [header.map(esc).join(";")];
+  rows.forEach(it => {
+    const inv = it.investigation || {};
+    lines.push([
+      it.date,
+      it.country === "EU" ? "EU" : `${countryName(it.country)} (${it.country})`,
+      it.location,
+      (cats[it.category] && cats[it.category].label) || it.category,
+      (INCIDENTS && INCIDENTS.severities && INCIDENTS.severities[it.severity]) || it.severity,
+      it.title,
+      it.summary,
+      it.fatalities == null ? "" : it.fatalities,
+      it.injuries == null ? "" : it.injuries,
+      it.casualtyNote || "",
+      (it.causes || []).join(" | "),
+      inv.body || "",
+      invSt[inv.status] || inv.status || "",
+      inv.reportUrl || inv.eraUrl || "",
+      (it.sources || []).map(s => s.u).join(" ")
+    ].map(esc).join(";"));
+  });
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {type: "text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `safetypulse-onnettomuudet-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function renderIncidents() {
+  const allItems = (INCIDENTS && INCIDENTS.items) || [];
+  const cats = (INCIDENTS && INCIDENTS.categories) || {};
+  const causeSt = (INCIDENTS && INCIDENTS.causeStatuses) || {};
+  const invSt = (INCIDENTS && INCIDENTS.investigationStatuses) || {};
+
+  // KPI-kortit
+  const kpis = $("incKpis");
+  kpis.textContent = "";
+  const repCount = allItems.filter(it => it.investigation && (it.investigation.status === "report" || it.investigation.reportUrl)).length;
+  const fiCount = allItems.filter(it => it.finland || it.country === "FI").length;
+  const fatalCount = allItems.filter(it => it.severity === "fatal" || (it.fatalities || 0) > 0).length;
+  [
+    [String(allItems.length), "Merkittävää onnettomuutta", "Kirjatut tapaukset Euroopassa"],
+    [String(repCount), "Tutkintaraporttia", "ERA / NIB -loppuraportti linkitetty"],
+    [String(fatalCount), "Kuolemaan johtanutta", "Vahvistettuja kuolonuhreja"],
+    [String(fiCount), "Suomi-kytkös", "Suomessa tai suomalainen toimija"]
+  ].forEach(([val, lbl, sub]) => {
+    kpis.append(el("div", {class: "kpi"}, el("b", {}, val), el("span", {}, lbl), el("div", {class: "delta"}, sub)));
+  });
+
+  // Maavalitsin (päivitetään säilyttäen valinta)
+  const selC = $("incCountry");
+  selC.textContent = "";
+  selC.append(el("option", {value: "ALL"}, "Kaikki maat"));
+  selC.append(el("option", {value: "FI_ONLY"}, "Suomi / Suomi-kytkös"));
+  const presentCC = [...new Set(allItems.map(it => it.country).filter(Boolean))].sort((a, b) =>
+    countryName(a).localeCompare(countryName(b), "fi")
+  );
+  presentCC.forEach(cc => {
+    selC.append(el("option", {value: cc}, cc === "EU" ? "EU (yleinen)" : `${countryName(cc)} (${cc})`));
+  });
+  selC.value = [...selC.options].some(o => o.value === st.incCountry) ? st.incCountry : "ALL";
+
+  // Luokkachipit
+  const chipBox = $("incCatChips");
+  chipBox.textContent = "";
+  const addChip = (key, label) => {
+    chipBox.append(el("button", {
+      type: "button",
+      class: "chip",
+      "aria-pressed": String(st.incCategory === key),
+      onclick: () => { st.incCategory = key; renderIncidents(); }
+    }, label));
+  };
+  addChip("ALL", "Kaikki tyypit");
+  Object.entries(cats).forEach(([k, info]) => addChip(k, info.label || k));
+
+  const rows = filteredIncidents();
+  $("incTableSub").textContent = `Näytetään ${rows.length} / ${allItems.length} kirjatusta onnettomuudesta. Lähde: ERA Accident Investigation, kansalliset tutkintaviranomaiset (NIB) ja luotettavat uutislähteet.`;
+  $("incUpdatedChip").textContent = INCIDENTS && INCIDENTS.updatedAt ? `Päivitetty ${fmtDateFi(INCIDENTS.updatedAt)}` : "";
+
+  const tbl = $("incTable");
+  tbl.textContent = "";
+  const emptyEl = $("incEmpty");
+  if (!rows.length) {
+    emptyEl.hidden = false;
+    return;
+  }
+  emptyEl.hidden = true;
+
+  const sortArrow = col => st.incSortCol === col ? (st.incSortDir < 0 ? " ↓" : " ↑") : "";
+  const toggleSort = col => {
+    if (st.incSortCol === col) st.incSortDir *= -1;
+    else { st.incSortCol = col; st.incSortDir = col === "country" ? 1 : -1; }
+    renderIncidents();
+  };
+
+  tbl.append(el("thead", {}, el("tr", {},
+    el("th", {scope: "col", class: "sort", onclick: () => toggleSort("date")}, "Päivä" + sortArrow("date")),
+    el("th", {scope: "col", class: "sort", onclick: () => toggleSort("country")}, "Maa & paikka" + sortArrow("country")),
+    el("th", {scope: "col"}, "Tyyppi"),
+    el("th", {scope: "col"}, "Onnettomuus & kuvaus"),
+    el("th", {scope: "col", class: "sort", onclick: () => toggleSort("casualties")}, "Uhrit" + sortArrow("casualties")),
+    el("th", {scope: "col"}, "Keskeiset syyt"),
+    el("th", {scope: "col"}, "Tutkinta, raportti & lähteet")
+  )));
+
+  const tb = el("tbody");
+  rows.forEach(it => {
+    const inv = it.investigation || {};
+    const catLbl = (cats[it.category] && cats[it.category].label) || it.category;
+    const sevCls = it.severity === "fatal" ? "sev-fatal" : "sev-major";
+    const sevLbl = (INCIDENTS && INCIDENTS.severities && INCIDENTS.severities[it.severity]) || it.severity;
+
+    // Maa & paikka + linkki Maavertailuun jos ERA-maa
+    const ccCell = el("td", {},
+      el("div", {},
+        el("span", {class: "pill mono"}, it.country),
+        " ",
+        el("strong", {}, it.country === "EU" ? "EU" : countryName(it.country))
+      ),
+      el("div", {class: "muted", style: "font-size:12px;margin-top:2px;white-space:normal"}, it.location || "")
+    );
+
+    // Tyyppi + vakavuus
+    const typeCell = el("td", {},
+      el("div", {}, el("span", {class: "pill"}, catLbl)),
+      el("div", {class: "inc-meta"}, el("span", {class: `pill ${sevCls}`}, sevLbl))
+    );
+
+    // Otsikko + kuvaus
+    const descCell = el("td", {},
+      el("div", {class: "inc-title"}, it.title),
+      el("div", {class: "inc-desc"}, it.summary)
+    );
+
+    // Uhrit
+    const casCell = el("td", {style: "white-space:normal;min-width:120px"}, fmtCasualties(it));
+
+    // Keskeiset syyt
+    const csCls = it.causeStatus === "confirmed" ? "st-report" : it.causeStatus === "preliminary" ? "st-prelim" : "st-open";
+    const csLbl = causeSt[it.causeStatus] || it.causeStatus || "Tutkinta kesken";
+    const causesNode = (it.causes && it.causes.length)
+      ? el("ul", {class: "inc-causes"}, ...it.causes.map(c => el("li", {}, c)))
+      : el("div", {class: "muted", style: "font-size:12px;margin-top:4px"}, "Syyt tarkentuvat tutkinnassa.");
+    const causesCell = el("td", {},
+      el("span", {class: `pill ${csCls}`}, csLbl),
+      causesNode
+    );
+
+    // Tutkinta, raportti ja lähteet
+    const linksBox = el("div", {class: "inc-links"});
+    const invStatusLbl = invSt[inv.status] || inv.status || "";
+    const invCls = inv.status === "report" ? "st-report" : inv.status === "preliminary" ? "st-prelim" : "st-open";
+    if (inv.body || invStatusLbl) {
+      linksBox.append(el("div", {},
+        inv.body ? el("strong", {}, inv.body + " · ") : null,
+        el("span", {class: invCls}, invStatusLbl)
+      ));
+    }
+    if (inv.reportUrl) {
+      linksBox.append(el("a", {href: inv.reportUrl, target: "_blank", rel: "noopener noreferrer", style: "font-weight:600"},
+        `Tutkintaraportti${inv.reportTitle ? ": " + inv.reportTitle : ""}`
+      ));
+    }
+    if (inv.eraUrl) {
+      linksBox.append(el("a", {href: inv.eraUrl, target: "_blank", rel: "noopener noreferrer"}, "ERA Accident Investigation"));
+    }
+    (it.sources || []).forEach(s => {
+      linksBox.append(el("a", {href: s.u, target: "_blank", rel: "noopener noreferrer"}, s.t));
+    });
+    if (IDX && IDX.countryMap && IDX.countryMap[it.country]) {
+      linksBox.append(el("div", {style: "margin-top:2px"},
+        el("button", {
+          type: "button",
+          class: "reset",
+          onclick: () => {
+            if (!st.cmpCountries.includes(it.country)) st.cmpCountries = [it.country, ...st.cmpCountries.slice(0, 4)];
+            goTab("vertailu");
+          }
+        }, `Avaa ${countryName(it.country)} ERA-tilastoissa →`)
+      ));
+    }
+
+    tb.append(el("tr", {class: (it.finland || it.country === "FI") ? "fi" : ""},
+      el("th", {scope: "row", class: "mono"}, fmtDateFi(it.date)),
+      ccCell,
+      typeCell,
+      descCell,
+      casCell,
+      causesCell,
+      el("td", {}, linksBox)
+    ));
+  });
+  tbl.append(tb);
 }
 
 async function renderActiveTab() {
   if (!IDX) return;
   if (st.tab === "yleiskuva") await renderOverview();
+  else if (st.tab === "onnettomuudet") renderIncidents();
   else if (st.tab === "selain") await renderExplorer();
   else if (st.tab === "vertailu") await renderCompare();
   else if (st.tab === "suomi") await renderFinland();
@@ -2486,6 +2845,20 @@ function initControls() {
   $("scNormY").value = st.scNormY;
 
   $("n-selain").textContent = String(IDX.indicators.length);
+  $("n-onnettomuudet").textContent = INCIDENTS && INCIDENTS.incidentCount ? String(INCIDENTS.incidentCount) : "";
+
+  $("incCountry").addEventListener("change", e => { st.incCountry = e.target.value; renderIncidents(); });
+  $("incInvStatus").addEventListener("change", e => { st.incInvStatus = e.target.value; renderIncidents(); });
+  $("incSearch").addEventListener("input", e => { st.incSearch = e.target.value; renderIncidents(); });
+  $("incCsvBtn").addEventListener("click", exportIncidentsCsv);
+  $("incReset").addEventListener("click", () => {
+    st.incCountry = "ALL"; $("incCountry").value = "ALL";
+    st.incCategory = "ALL";
+    st.incInvStatus = "all"; $("incInvStatus").value = "all";
+    st.incSearch = ""; $("incSearch").value = "";
+    st.incSortCol = "date"; st.incSortDir = -1;
+    renderIncidents();
+  });
 
   // Event listeners
   $("ovYear").addEventListener("change", e => { st.ovYear = +e.target.value; renderOverview(); });
@@ -2552,14 +2925,16 @@ async function boot() {
   initTheme();
   initTabs();
   try {
-    const [idx, status] = await Promise.all([
+    const [idx, status, incidents] = await Promise.all([
       fetchJson("data/index.json"),
-      fetchJson("data/status.json")
+      fetchJson("data/status.json"),
+      fetchJson("data/incidents.json").catch(() => null)
     ]);
     idx.countryMap = Object.fromEntries(idx.countries.map(c => [c.code, c.name]));
     idx.indMap = Object.fromEntries(idx.indicators.map(i => [i.code, i]));
     IDX = idx;
     STATUS = status;
+    INCIDENTS = incidents;
     renderStatus();
     initControls();
     goTab("yleiskuva");

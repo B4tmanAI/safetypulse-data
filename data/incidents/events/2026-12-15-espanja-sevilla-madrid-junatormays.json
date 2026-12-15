@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "published": "2026-12-15",
+  "country": "ES",
+  "location": "Sevilla–Madrid-rataosa",
+  "category": "collision",
+  "severity": "major",
+  "fatalities": null,
+  "injuries": null,
+  "casualtyNote": "Useita loukkaantuneita",
+  "title": "Kaksi junaa törmäsi Sevillan ja Madridin välillä",
+  "summary": "Kaksi junaa törmäsi Espanjassa Sevillan ja Madridin välisellä rataosuudella. Onnettomuudessa loukkaantui useita ihmisiä.",
+  "causes": [],
+  "causeStatus": "under_investigation",
+  "investigation": {
+    "body": "CIAF",
+    "status": "initial",
+    "reportUrl": null,
+    "reportTitle": null,
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "Yle: Kaksi junaa törmäsivät Sevillan ja Madridin välillä – useita loukkaantuneita",
+      "u": "https://yle.fi/a/74-20253761",
+      "d": "2026-12-15"
+    }
+  ],
+  "origin": "manuaalinen",
+  "updatedAt": "2026-12-15T19:55:00+02:00"
+}
