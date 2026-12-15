@@ -1,0 +1,42 @@
+{
+  "date": "2020-08-12",
+  "published": "2020-08-12",
+  "country": "UK",
+  "location": "Carmont, Stonehaven (Skotlanti)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 3,
+  "injuries": 6,
+  "casualtyNote": "3 kuollutta (kuljettaja, konduktööri ja 1 matkustaja), 6 loukkaantunutta",
+  "title": "Matkustajajuna suistui rankkasateen huuhtomaan soraan Carmontissa",
+  "summary": "ScotRailin pikajuna suistui raiteilta Carmontissa lähellä Stonehavenia ajettuaan rankkasateen radalle huuhtomaan sora- ja kivimassaan ja törmäsi sillan kaiteeseen. Kolme ihmistä kuoli ja kuusi loukkaantui.",
+  "causes": [
+    "Väärin rakennettu ja puutteellisesti ylläpidetty kuivatusoja huuhtoi soraa radalle rankkasateessa",
+    "Äärisäätilanteiden riskinhallinta ja liikenteenohjauksen päätöksenteko eivät pysäyttäneet junaa ajoissa"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "RAIB",
+    "status": "report",
+    "reportUrl": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch",
+    "reportTitle": "RAIB Report 02/2022 (Carmont)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "RAIB – Report 02/2022: Derailment of a passenger train at Carmont",
+      "u": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch",
+      "d": "2022-03-10"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (RAIB Report 02/2022)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

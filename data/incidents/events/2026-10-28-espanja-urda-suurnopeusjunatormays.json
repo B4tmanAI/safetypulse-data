@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-28",
+  "published": "2026-10-28",
+  "country": "ES",
+  "location": "Urda, Toledo (Madrid–Sevilla-suurnopeusrata)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 69,
+  "injuries": 200,
+  "casualtyNote": "Vähintään 69 kuollutta, yli 200 loukkaantunutta",
+  "title": "Renfe AVE -suurnopeusjuna ajoi Iryo-junan perään Urdassa",
+  "summary": "Renfen AVE-suurnopeusjuna törmäsi pysähtyneen Iryo-suurnopeusjunan perään Madrid–Sevilla-radalla lähellä Urdaa. Onnettomuudessa kuoli vähintään 69 ihmistä ja yli 200 loukkaantui.",
+  "causes": [
+    "Alustavien tietojen mukaan vanhan LZB-kulunvalvontajärjestelmän häiriö",
+    "Liikenteenohjaus antoi kulkuluvan varatulle suojaosuudelle (alustava arvio)"
+  ],
+  "causeStatus": "preliminary",
+  "investigation": {
+    "body": "CIAF",
+    "status": "ongoing",
+    "reportUrl": "https://www.transportes.gob.es/organos-colegiados/ciaf",
+    "reportTitle": "CIAF – Urda (tutkinta käynnissä)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "CIAF – Espanjan rautatieonnettomuuksien tutkintakomissio",
+      "u": "https://www.transportes.gob.es/organos-colegiados/ciaf",
+      "d": "2026-10-29"
+    },
+    {
+      "t": "RTVE – Urdan junaonnettomuuden uutisointi",
+      "u": "https://www.rtve.es/",
+      "d": "2026-10-29"
+    },
+    {
+      "t": "Yle: Kaksi junaa törmäsivät Sevillan ja Madridin välillä (ensiuutinen)",
+      "u": "https://yle.fi/a/74-20253761",
+      "d": "2026-10-28"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": null,
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Uhrimäärä vahvistettu (vähintään 69 kuollutta, yli 200 loukkaantunutta); CIAF-tutkinta käynnissä"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

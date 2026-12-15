@@ -1,0 +1,42 @@
+{
+  "date": "2021-10-31",
+  "published": "2021-10-31",
+  "country": "UK",
+  "location": "Salisbury Tunnel Junction (Wiltshire)",
+  "category": "collision",
+  "severity": "major",
+  "fatalities": 0,
+  "injuries": 14,
+  "casualtyNote": "14 loukkaantunutta",
+  "title": "Kaksi matkustajajunaa törmäsi ja suistui Fishertonin tunnelissa",
+  "summary": "South Western Railwayn matkustajajuna ohitti seis-opasteen ja törmäsi Great Western Railwayn matkustajajunan kylkeen Salisbury Tunnel Junctionissa, jolloin molemmat junat suistuivat tunneliin. 14 ihmistä loukkaantui.",
+  "causes": [
+    "Puiden lehtien aiheuttama erittäin alhainen kitka kiskon ja pyörän välillä esti pysähtymisen",
+    "Puutteet alhaisen kitkan riskinhallinnassa, kasvillisuuden torjunnassa ja lukkiutumisenestossa (WSP)"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "RAIB",
+    "status": "report",
+    "reportUrl": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch",
+    "reportTitle": "RAIB Report 12/2023 (Salisbury)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "RAIB – Report 12/2023: Collision between passenger trains at Salisbury Tunnel Junction",
+      "u": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch",
+      "d": "2023-10-25"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (RAIB Report 12/2023)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

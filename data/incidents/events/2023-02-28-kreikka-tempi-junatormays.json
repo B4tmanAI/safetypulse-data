@@ -1,0 +1,43 @@
+{
+  "date": "2023-02-28",
+  "published": "2023-03-01",
+  "country": "EL",
+  "location": "Tempi (Ateena–Thessaloniki-päärata)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 57,
+  "injuries": 85,
+  "casualtyNote": "57 kuollutta, yli 80 loukkaantunutta",
+  "title": "Matkustajajuna ja tavarajuna törmäsivät nokikkain Tempissä",
+  "summary": "Ateenasta Thessalonikiin matkannut InterCity 62 -matkustajajuna törmäsi nokikkain vastaantulleeseen tavarajunaan Tempin laaksossa. Törmäyksessä ja sitä seuranneessa tulipalossa kuoli 57 ihmistä ja yli 80 loukkaantui.",
+  "causes": [
+    "Larissan asemapäällikkö reititti matkustajajunan manuaalisesti (vaihde 118) samalle raiteelle tavarajunan kanssa",
+    "Etäohjaus-, opastin- ja kulunvalvontajärjestelmät eivät olleet toiminnassa rataosuudella",
+    "Pitkäaikainen alirahoitus, henkilöstöpula ja puutteellinen koulutus"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "EODASAAM",
+    "status": "report",
+    "reportUrl": "https://www.era.europa.eu/era-folder/accident-investigation",
+    "reportTitle": "EODASAAM (HARSIA) – Tempi Final Report (02/2025)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "ERA – Rail Accident Investigation (EODASAAM-loppuraportti)",
+      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
+      "d": "2025-02-27"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (EODASAAM-loppuraportti 02/2025)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

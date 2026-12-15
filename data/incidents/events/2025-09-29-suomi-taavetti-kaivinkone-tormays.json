@@ -1,0 +1,42 @@
+{
+  "date": "2025-09-29",
+  "published": "2025-09-29",
+  "country": "FI",
+  "location": "Taavetti–Kaitjärvi (Luumäki)",
+  "category": "collision",
+  "severity": "major",
+  "fatalities": 0,
+  "injuries": 1,
+  "casualtyNote": "Kaivinkoneen kuljettaja loukkaantui",
+  "title": "Tavarajuna törmäsi ratatyömaan kaivinkoneeseen Taavetissa",
+  "summary": "Imatralta Kouvolaan 67 km/h nopeudella ajanut tavarajuna (T2346) törmäsi viereisellä raiteella työskennelleen ja junan eteen kääntyneen kaivinkoneen takakulmaan. Kaivinkoneen kuljettaja loukkaantui ja rata vaurioitui.",
+  "causes": [
+    "Työmaan melu esti turvamiesten antamien äänimerkkien kuulumisen kaivinkoneen ohjaamoon",
+    "Puutteet ratatyömaan turvamiesmenettelyssä, ohjeistuksessa ja vuoronvaihtokäytännöissä"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "OTKES",
+    "status": "report",
+    "reportUrl": "https://turvallisuustutkinta.fi/fi/index/tutkintaselostukset/raideliikenne.html",
+    "reportTitle": "OTKES – Taavetti–Kaitjärvi (2025)",
+    "eraUrl": null
+  },
+  "finland": true,
+  "sources": [
+    {
+      "t": "OTKES – Raideliikenteen tutkintaselostukset ja selvitykset (Taavetti 29.9.2025)",
+      "u": "https://turvallisuustutkinta.fi/fi/index/tutkintaselostukset/raideliikenne.html",
+      "d": "2025-10-15"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (OTKESin selvitys)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

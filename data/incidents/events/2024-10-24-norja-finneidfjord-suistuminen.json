@@ -1,0 +1,42 @@
+{
+  "date": "2024-10-24",
+  "published": "2024-10-24",
+  "country": "NO",
+  "location": "Finneidfjord (Nordlandsbanen)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 1,
+  "injuries": 5,
+  "casualtyNote": "Veturinkuljettaja kuoli, 5 matkustajaa loukkaantui lievästi",
+  "title": "Matkustajajuna suistui kivivyöryyn Nordlandsbanenilla",
+  "summary": "Mo i Ranasta Bjerkaan matkannut matkustajajuna (471) ajoi rankkasateiden irrottamaan kivivyöryyn Finneidfjordissa, jolloin veturi ja kaksi vaunua suistuivat penkereeltä kohti E6-tietä. Veturinkuljettaja kuoli ja viisi matkustajaa loukkaantui.",
+  "causes": [
+    "Rankkasateet laukaisivat jyrkän kallionrinteen sortuman suoraan radalle",
+    "Vuonna 2018 tehdyt kallionvarmistustyöt olivat puutteellisia eivätkä vastanneet Eurokode 7 -standardia, mikä loi virheellisen turvallisuudentunteen"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "Statens havarikommisjon",
+    "status": "report",
+    "reportUrl": "https://havarikommisjonen.no/Jernbane/Avgitte-rapporter",
+    "reportTitle": "SHK – Finneidfjord / Nordlandsbanen (05/2026)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "Statens havarikommisjon – Finneidfjordin tutkintaraportti",
+      "u": "https://havarikommisjonen.no/Jernbane/Avgitte-rapporter",
+      "d": "2026-05-01"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (Statens havarikommisjon -loppuraportti 05/2026)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

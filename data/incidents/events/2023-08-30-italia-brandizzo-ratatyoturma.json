@@ -1,0 +1,47 @@
+{
+  "date": "2023-08-30",
+  "published": "2023-08-31",
+  "country": "IT",
+  "location": "Brandizzo (Torino–Milano-rata)",
+  "category": "persons",
+  "severity": "fatal",
+  "fatalities": 5,
+  "injuries": 0,
+  "casualtyNote": "5 ratatyöntekijää kuoli",
+  "title": "Juna törmäsi ratatyöryhmään Brandizzossa",
+  "summary": "Siirtoajossa ollut juna törmäsi suurella nopeudella yöllisissä ratatöissä olleeseen työryhmään Brandizzon aseman lähellä. Viisi ratatyöntekijää kuoli.",
+  "causes": [
+    "Ratatyöt aloitettiin ilman virallista liikenteenkatkaisulupaa (interruzione della circolazione)",
+    "Vakavat puutteet työmaan turvallisuusmenettelyissä ja viestinnässä liikenteenohjauksen kanssa"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "DiGIFeMa",
+    "status": "report",
+    "reportUrl": "https://www.era.europa.eu/era-folder/accident-investigation",
+    "reportTitle": "DiGIFeMa – Brandizzo (2024)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "ERA – Rail Accident Investigation (DiGIFeMa-raportti)",
+      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
+      "d": "2024-09-01"
+    },
+    {
+      "t": "ANSFISA – Ratatöiden turvallisuusohjeet",
+      "u": "https://www.ansfisa.gov.it/",
+      "d": "2024-09-01"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (DiGIFeMa-raportti)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

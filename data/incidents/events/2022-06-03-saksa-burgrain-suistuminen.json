@@ -1,0 +1,47 @@
+{
+  "date": "2022-06-03",
+  "published": "2022-06-03",
+  "country": "DE",
+  "location": "Burgrain, Garmisch-Partenkirchen (Baijeri)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 5,
+  "injuries": 70,
+  "casualtyNote": "5 kuollutta, yli 70 loukkaantunutta",
+  "title": "Aluejuna suistui raiteilta Burgrainissa",
+  "summary": "Kaksikerroksinen aluejuna suistui raiteilta Burgrainissa lähellä Garmisch-Partenkirchenia ja useita vaunuja kaatui penkereelle. Viisi ihmistä kuoli ja kymmeniä loukkaantui.",
+  "causes": [
+    "Valmistusvikaiset ja ennenaikaisesti rapautuneet betonipölkyt (Betonschwellen) pettivät junan alla",
+    "Vaurioituneiden pölkkyjen laajuutta ei havaittu ajoissa radan kunnossapitotarkastuksissa"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "BEU",
+    "status": "report",
+    "reportUrl": "https://www.eisenbahn-unfalluntersuchung.de/DE/Untersuchungen/Untersuchungsberichte/untersuchungsberichte_node.html",
+    "reportTitle": "BEU Untersuchungsbericht – Burgrain (06/2025)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BEU – Tutkintaraportit (Burgrain 03.06.2022)",
+      "u": "https://www.eisenbahn-unfalluntersuchung.de/DE/Untersuchungen/Untersuchungsberichte/untersuchungsberichte_node.html",
+      "d": "2025-06-03"
+    },
+    {
+      "t": "ERA – Rail Accident Investigation",
+      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
+      "d": "2025-06-03"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (BEU-loppuraportti 3.6.2025)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

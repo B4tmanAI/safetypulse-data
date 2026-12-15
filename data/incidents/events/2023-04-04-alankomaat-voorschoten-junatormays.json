@@ -1,0 +1,47 @@
+{
+  "date": "2023-04-04",
+  "published": "2023-04-04",
+  "country": "NL",
+  "location": "Voorschoten (Leiden–Haag-rataosa)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 1,
+  "injuries": 30,
+  "casualtyNote": "1 kuollut (ratatyökoneen kuljettaja), 30 loukkaantunutta",
+  "title": "Matkustajajuna ja tavarajuna törmäsivät ratatyökoneeseen Voorschotenissa",
+  "summary": "Yöllisten ratatöiden aikana ensin tavarajuna ja sitten matkustajajuna törmäsivät raiteella olleeseen nosturiautoon Voorschotenissa. Nosturin kuljettaja kuoli ja 30 ihmistä loukkaantui.",
+  "causes": [
+    "Ratatyön turvallisuusjärjestelyt pettivät, kun viereinen raide pidettiin auki liikenteelle töiden aikana",
+    "Rautatiesektorin ja hallinnon liiallinen painotus radan käytettävyyteen ratatyöntekijöiden turvallisuuden kustannuksella"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "OVV",
+    "status": "report",
+    "reportUrl": "https://onderzoeksraad.nl/en/",
+    "reportTitle": "Onderzoeksraad voor Veiligheid – Voorschoten (05/2024)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "Onderzoeksraad voor Veiligheid (OVV) – Voorschoten-loppuraportti",
+      "u": "https://onderzoeksraad.nl/en/",
+      "d": "2024-05-15"
+    },
+    {
+      "t": "ERA – Rail Accident Investigation",
+      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
+      "d": "2024-05-15"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (OVV-loppuraportti 15.5.2024)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

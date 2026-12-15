@@ -643,6 +643,7 @@ footer{font-size:12px;color:var(--muted)}
 
     <section class="panel filters" aria-label="Onnettomuuksien suodattimet">
       <div class="controls">
+        <label class="sel" for="incYear">Vuosi <select id="incYear"></select></label>
         <label class="sel" for="incCountry">Maa <select id="incCountry"></select></label>
         <label class="sel" for="incInvStatus">Tutkinnan tila
           <select id="incInvStatus">
@@ -751,6 +752,7 @@ const cache = {};
 let IDX = null, STATUS = null, INCIDENTS = null;
 const st = {
   tab: "yleiskuva",
+  incYear: "ALL",
   incCountry: "ALL",
   incCategory: "ALL",
   incInvStatus: "all",
@@ -2533,6 +2535,7 @@ function filteredIncidents() {
   const items = (INCIDENTS && INCIDENTS.items) || [];
   const q = st.incSearch.trim().toLowerCase();
   const out = items.filter(it => {
+    if (st.incYear !== "ALL" && !String(it.date || "").startsWith(st.incYear)) return false;
     if (st.incCountry === "FI_ONLY" && !it.finland && it.country !== "FI") return false;
     else if (st.incCountry !== "ALL" && st.incCountry !== "FI_ONLY" && it.country !== st.incCountry) return false;
     if (st.incCategory !== "ALL" && it.category !== st.incCategory) return false;
@@ -2555,25 +2558,20 @@ function filteredIncidents() {
     if (st.incSortCol === "country") {
       return dir * countryName(a.country).localeCompare(countryName(b.country), "fi");
     }
-    if (st.incSortCol === "casualties") {
-      const sa = (a.fatalities || 0) * 1000 + (a.injuries || 0) + (a.severity === "fatal" ? 500 : 0);
-      const sb = (b.fatalities || 0) * 1000 + (b.injuries || 0) + (b.severity === "fatal" ? 500 : 0);
-      return dir * (sa - sb);
+    if (st.incSortCol === "fatalities") {
+      return dir * ((a.fatalities ?? -1) - (b.fatalities ?? -1));
+    }
+    if (st.incSortCol === "injuries") {
+      return dir * ((a.injuries ?? -1) - (b.injuries ?? -1));
     }
     return dir * String(a.date || "").localeCompare(String(b.date || ""));
   });
   return out;
 }
 
-function fmtCasualties(it) {
-  const parts = [];
-  if (it.fatalities != null && it.fatalities > 0) parts.push(`${it.fatalities} kuollut${it.fatalities === 1 ? "" : "ta"}`);
-  if (it.injuries != null && it.injuries > 0) parts.push(`${it.injuries} loukkaantunut${it.injuries === 1 ? "" : "ta"}`);
-  if (!parts.length && it.casualtyNote) return it.casualtyNote;
-  if (parts.length && it.casualtyNote && !it.casualtyNote.toLowerCase().includes(parts[0].toLowerCase())) {
-    return `${parts.join(", ")} (${it.casualtyNote})`;
-  }
-  return parts.length ? parts.join(", ") : "Ei vahvistettu";
+function fmtCountCell(val, fallback) {
+  if (val != null && Number.isFinite(val)) return fmtNum(val, 0);
+  return fallback || "–";
 }
 
 function exportIncidentsCsv() {
@@ -2636,6 +2634,14 @@ function renderIncidents() {
     kpis.append(el("div", {class: "kpi"}, el("b", {}, val), el("span", {}, lbl), el("div", {class: "delta"}, sub)));
   });
 
+  // Vuosivalitsin (päivitetään säilyttäen valinta)
+  const selY = $("incYear");
+  selY.textContent = "";
+  selY.append(el("option", {value: "ALL"}, "Kaikki vuodet"));
+  const presentY = [...new Set(allItems.map(it => String(it.date || "").slice(0, 4)).filter(y => /^\d{4}$/.test(y)))].sort().reverse();
+  presentY.forEach(y => selY.append(el("option", {value: y}, y)));
+  selY.value = [...selY.options].some(o => o.value === st.incYear) ? st.incYear : "ALL";
+
   // Maavalitsin (päivitetään säilyttäen valinta)
   const selC = $("incCountry");
   selC.textContent = "";
@@ -2688,7 +2694,8 @@ function renderIncidents() {
     el("th", {scope: "col", class: "sort", onclick: () => toggleSort("country")}, "Maa & paikka" + sortArrow("country")),
     el("th", {scope: "col"}, "Tyyppi"),
     el("th", {scope: "col"}, "Onnettomuus & kuvaus"),
-    el("th", {scope: "col", class: "sort", onclick: () => toggleSort("casualties")}, "Uhrit" + sortArrow("casualties")),
+    el("th", {scope: "col", class: "sort", style: "text-align:right", onclick: () => toggleSort("fatalities")}, "Kuolleet" + sortArrow("fatalities")),
+    el("th", {scope: "col", class: "sort", style: "text-align:right", onclick: () => toggleSort("injuries")}, "Loukkaantuneet" + sortArrow("injuries")),
     el("th", {scope: "col"}, "Keskeiset syyt"),
     el("th", {scope: "col"}, "Tutkinta, raportti & lähteet")
   )));
@@ -2722,8 +2729,15 @@ function renderIncidents() {
       el("div", {class: "inc-desc"}, it.summary)
     );
 
-    // Uhrit
-    const casCell = el("td", {style: "white-space:normal;min-width:120px"}, fmtCasualties(it));
+    // Kuolleet & loukkaantuneet erikseen
+    const fatCell = el("td", {
+      class: `num${(it.fatalities || 0) > 0 ? " bad" : ""}`,
+      title: it.casualtyNote || ""
+    }, fmtCountCell(it.fatalities));
+    const injCell = el("td", {
+      class: "num",
+      title: it.casualtyNote || ""
+    }, fmtCountCell(it.injuries));
 
     // Keskeiset syyt
     const csCls = it.causeStatus === "confirmed" ? "st-report" : it.causeStatus === "preliminary" ? "st-prelim" : "st-open";
@@ -2757,6 +2771,14 @@ function renderIncidents() {
     (it.sources || []).forEach(s => {
       linksBox.append(el("a", {href: s.u, target: "_blank", rel: "noopener noreferrer"}, s.t));
     });
+    if (Array.isArray(it.updates) && it.updates.length) {
+      const lastU = it.updates[it.updates.length - 1];
+      if (lastU && lastU.note) {
+        linksBox.append(el("div", {class: "muted", style: "font-size:11px;margin-top:2px"},
+          `Päivitetty ${fmtDateFi(lastU.d)}: ${lastU.note}`
+        ));
+      }
+    }
     if (IDX && IDX.countryMap && IDX.countryMap[it.country]) {
       linksBox.append(el("div", {style: "margin-top:2px"},
         el("button", {
@@ -2775,7 +2797,8 @@ function renderIncidents() {
       ccCell,
       typeCell,
       descCell,
-      casCell,
+      fatCell,
+      injCell,
       causesCell,
       el("td", {}, linksBox)
     ));
@@ -2847,11 +2870,13 @@ function initControls() {
   $("n-selain").textContent = String(IDX.indicators.length);
   $("n-onnettomuudet").textContent = INCIDENTS && INCIDENTS.incidentCount ? String(INCIDENTS.incidentCount) : "";
 
+  $("incYear").addEventListener("change", e => { st.incYear = e.target.value; renderIncidents(); });
   $("incCountry").addEventListener("change", e => { st.incCountry = e.target.value; renderIncidents(); });
   $("incInvStatus").addEventListener("change", e => { st.incInvStatus = e.target.value; renderIncidents(); });
   $("incSearch").addEventListener("input", e => { st.incSearch = e.target.value; renderIncidents(); });
   $("incCsvBtn").addEventListener("click", exportIncidentsCsv);
   $("incReset").addEventListener("click", () => {
+    st.incYear = "ALL"; $("incYear").value = "ALL";
     st.incCountry = "ALL"; $("incCountry").value = "ALL";
     st.incCategory = "ALL";
     st.incInvStatus = "all"; $("incInvStatus").value = "all";

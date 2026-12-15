@@ -1,0 +1,42 @@
+{
+  "date": "2023-08-10",
+  "published": "2023-08-10",
+  "country": "CH",
+  "location": "Gotthardin pohjatunneli (Ticino)",
+  "category": "derailment",
+  "severity": "major",
+  "fatalities": 0,
+  "injuries": 0,
+  "casualtyNote": "Ei henkilövahinkoja; erittäin suuret rata- ja tunnelivahingot (kuukausien sulku)",
+  "title": "Tavarajuna suistui Gotthardin pohjatunnelissa",
+  "summary": "Tavarajunan vaunuja suistui raiteilta maailman pisimmässä rautatietunnelissa aiheuttaen mittavat vahingot radalle ja turvaovelle. Henkilövahinkoja ei tullut, mutta tunneli oli pitkään suljettuna.",
+  "causes": [
+    "11. vaunun pyöränkehän murtuma (Radscheibenbruch) lämpökuormituksen seurauksena",
+    "LL-jarruantureihin (LL-Bremssohlen) liittyvä ylikuumenemis- ja väsymisriski"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "SUST",
+    "status": "report",
+    "reportUrl": "https://www.sust.admin.ch/",
+    "reportTitle": "SUST Schlussbericht – Gotthard-Basistunnel (2025)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "SUST – Loppuraportti (Gotthardin pohjatunneli 10.8.2023)",
+      "u": "https://www.sust.admin.ch/",
+      "d": "2025-06-01"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (SUST-loppuraportti 2025)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

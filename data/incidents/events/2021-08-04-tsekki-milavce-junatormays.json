@@ -1,0 +1,47 @@
+{
+  "date": "2021-08-04",
+  "published": "2021-08-04",
+  "country": "CZ",
+  "location": "Milavče (Plzeňin alue)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 3,
+  "injuries": 67,
+  "casualtyNote": "3 kuollutta (molemmat kuljettajat ja 1 matkustaja), 67 loukkaantunutta",
+  "title": "Pikajuna ja paikallisjuna törmäsivät nokikkain Milavčessa",
+  "summary": "Münchenistä Prahaan matkannut kansainvälinen pikajuna (Západní expres) törmäsi nokikkain alueelliseen matkustajajunaan Milavčessa. Kolme ihmistä kuoli ja 67 loukkaantui.",
+  "causes": [
+    "Pikajunan kuljettaja ohitti seis-opasteen (SPAD)",
+    "Rataosuudelta puuttui automaattinen kulunvalvonta (ETCS/ATP), joka olisi pysäyttänyt junan"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "Drážní inspekce",
+    "status": "report",
+    "reportUrl": "https://www.di.gov.cz/",
+    "reportTitle": "Drážní inspekce – Milavče (03/2022)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "Drážní inspekce – Milavčen loppuraportti",
+      "u": "https://www.di.gov.cz/",
+      "d": "2022-03-01"
+    },
+    {
+      "t": "ERA – Rail Accident Investigation",
+      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
+      "d": "2022-03-01"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (Drážní inspekce -loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

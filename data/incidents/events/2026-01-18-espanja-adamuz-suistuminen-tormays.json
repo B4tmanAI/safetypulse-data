@@ -1,0 +1,42 @@
+{
+  "date": "2026-01-18",
+  "published": "2026-01-18",
+  "country": "ES",
+  "location": "Adamuz, Córdoba (Madrid–Sevilla-suurnopeusrata)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 46,
+  "injuries": 292,
+  "casualtyNote": "46 kuollutta, 292 loukkaantunutta",
+  "title": "Iryo-suurnopeusjuna suistui ja törmäsi Renfe Alvia -junaan Adamuzissa",
+  "summary": "Iryon suurnopeusjuna suistui raiteilta suoralla rataosuudella lähellä Adamuzia, minkä jälkeen vastakkaiseen suuntaan kulkenut Renfen Alvia-juna törmäsi suistuneeseen kalustoon. Onnettomuudessa kuoli 46 ihmistä ja 292 loukkaantui.",
+  "causes": [
+    "Alustavien teknisten selvitysten mukaan kiskon hitsausliitoksen murtuma aiheutti radan katkeamisen",
+    "Puutteet radantarkastuskäytännöissä ja raidevirtapiirien hälytysrajoissa (alustava arvio)"
+  ],
+  "causeStatus": "preliminary",
+  "investigation": {
+    "body": "CIAF",
+    "status": "preliminary",
+    "reportUrl": "https://www.transportes.gob.es/organos-colegiados/ciaf",
+    "reportTitle": "CIAF – Adamuz (alustava tutkinta)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "CIAF – Espanjan rautatieonnettomuuksien tutkintakomissio",
+      "u": "https://www.transportes.gob.es/organos-colegiados/ciaf",
+      "d": "2026-01-19"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": null,
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (alustavat havainnot, loppuraportti odotetaan)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

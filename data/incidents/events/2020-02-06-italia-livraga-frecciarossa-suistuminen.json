@@ -1,0 +1,47 @@
+{
+  "date": "2020-02-06",
+  "published": "2020-02-06",
+  "country": "IT",
+  "location": "Livraga (Milano–Bologna-suurnopeusrata)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 2,
+  "injuries": 31,
+  "casualtyNote": "2 kuljettajaa kuoli, 31 matkustajaa loukkaantui",
+  "title": "Frecciarossa-suurnopeusjuna suistui raiteilta Livragassa",
+  "summary": "Trenitalian Frecciarossa 1000 -suurnopeusjuna (9595) suistui raiteilta suurella nopeudella Livragan vaihdealueella Milano–Bologna-radalla. Onnettomuudessa kuoli kaksi veturinkuljettajaa ja 31 ihmistä loukkaantui.",
+  "causes": [
+    "Huoltotyössä väärin koottu ja kytketty vaihdemoottori käänsi vaihteen väärään asentoon",
+    "Turvakriittisen huoltotyön jälkeiset tarkastus- ja koestusmenettelyt olivat puutteelliset"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "DiGIFeMa",
+    "status": "report",
+    "reportUrl": "https://www.era.europa.eu/era-folder/accident-investigation",
+    "reportTitle": "DiGIFeMa – Livraga 06/02/2020",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "ERA – Rail Accident Investigation (DiGIFeMa-raportti)",
+      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
+      "d": "2021-02-06"
+    },
+    {
+      "t": "ANSFISA – Turvallisuusohjeet Livragan tutkinnan perusteella",
+      "u": "https://www.ansfisa.gov.it/",
+      "d": "2021-02-06"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-15",
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (DiGIFeMa-loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2024-06-05",
+  "published": "2024-06-06",
+  "country": "CZ",
+  "location": "Pardubice (päärautatieasema)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 4,
+  "injuries": 27,
+  "casualtyNote": "4 kuollutta, 27 loukkaantunutta",
+  "title": "Yöjuna ja tavarajuna törmäsivät Pardubicessa",
+  "summary": "RegioJetin yöpikajuna (Ex 1021) ja tavarajuna törmäsivät Pardubicen päärautatieasemalla. Neljä matkustajaa kuoli ja 27 ihmistä loukkaantui.",
+  "causes": [
+    "Pikajuna ohitti seis-opasteen (SPAD)",
+    "Aseman kansallinen kulunvalvonta oli poistettu käytöstä modernisoinnin vuoksi eikä ETCS ollut vielä toiminnassa"
+  ],
+  "causeStatus": "preliminary",
+  "investigation": {
+    "body": "Drážní inspekce",
+    "status": "preliminary",
+    "reportUrl": "https://www.di.gov.cz/",
+    "reportTitle": "Drážní inspekce – Pardubice (tutkinta kesken)",
+    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "Drážní inspekce – Pardubicen onnettomuustutkinta",
+      "u": "https://www.di.gov.cz/",
+      "d": "2024-06-06"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": null,
+  "updates": [
+    {
+      "d": "2026-12-15",
+      "note": "Pohja-aineiston kirjaus (alustavat havainnot, loppuraporttia odotetaan)"
+    }
+  ],
+  "updatedAt": "2026-12-15T20:05:00+02:00"
+}
