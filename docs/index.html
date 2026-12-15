@@ -2625,10 +2625,11 @@ function renderIncidents() {
   const repCount = allItems.filter(it => it.investigation && (it.investigation.status === "report" || it.investigation.reportUrl)).length;
   const fiCount = allItems.filter(it => it.finland || it.country === "FI").length;
   const fatalCount = allItems.filter(it => it.severity === "fatal" || (it.fatalities || 0) > 0).length;
+  const totalFatalities = allItems.reduce((sum, it) => sum + (Number.isFinite(it.fatalities) ? it.fatalities : 0), 0);
   [
     [String(allItems.length), "Merkittävää onnettomuutta", "Kirjatut tapaukset Euroopassa"],
     [String(repCount), "Tutkintaraporttia", "ERA / NIB -loppuraportti linkitetty"],
-    [String(fatalCount), "Kuolemaan johtanutta", "Vahvistettuja kuolonuhreja"],
+    [fmtNum(totalFatalities, 0), "Kuolonuhria yhteensä", `${fatalCount} ${fatalCount === 1 ? "kuolemaan johtanut tapaus" : "kuolemaan johtanutta tapausta"}`],
     [String(fiCount), "Suomi-kytkös", "Suomessa tai suomalainen toimija"]
   ].forEach(([val, lbl, sub]) => {
     kpis.append(el("div", {class: "kpi"}, el("b", {}, val), el("span", {}, lbl), el("div", {class: "delta"}, sub)));
@@ -2693,9 +2694,9 @@ function renderIncidents() {
     el("th", {scope: "col", class: "sort", onclick: () => toggleSort("date")}, "Päivä" + sortArrow("date")),
     el("th", {scope: "col", class: "sort", onclick: () => toggleSort("country")}, "Maa & paikka" + sortArrow("country")),
     el("th", {scope: "col"}, "Tyyppi"),
-    el("th", {scope: "col"}, "Onnettomuus & kuvaus"),
     el("th", {scope: "col", class: "sort", style: "text-align:right", onclick: () => toggleSort("fatalities")}, "Kuolleet" + sortArrow("fatalities")),
     el("th", {scope: "col", class: "sort", style: "text-align:right", onclick: () => toggleSort("injuries")}, "Loukkaantuneet" + sortArrow("injuries")),
+    el("th", {scope: "col"}, "Onnettomuus & kuvaus"),
     el("th", {scope: "col"}, "Keskeiset syyt"),
     el("th", {scope: "col"}, "Tutkinta, raportti & lähteet")
   )));
@@ -2796,9 +2797,9 @@ function renderIncidents() {
       el("th", {scope: "row", class: "mono"}, fmtDateFi(it.date)),
       ccCell,
       typeCell,
-      descCell,
       fatCell,
       injCell,
+      descCell,
       causesCell,
       el("td", {}, linksBox)
     ));
