@@ -18,15 +18,15 @@
   "investigation": {
     "body": "RAIB",
     "status": "report",
-    "reportUrl": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch",
+    "reportUrl": "https://www.gov.uk/raib-reports/report-02-slash-2022-derailment-of-a-passenger-train-at-carmont",
     "reportTitle": "RAIB Report 02/2022 (Carmont)",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
       "t": "RAIB – Report 02/2022: Derailment of a passenger train at Carmont",
-      "u": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch",
+      "u": "https://www.gov.uk/raib-reports/report-02-slash-2022-derailment-of-a-passenger-train-at-carmont",
       "d": "2022-03-10"
     }
   ],
@@ -38,5 +38,5 @@
       "note": "Pohja-aineiston kirjaus (RAIB Report 02/2022)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

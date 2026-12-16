@@ -18,16 +18,16 @@
   "investigation": {
     "body": "OTKES",
     "status": "report",
-    "reportUrl": "https://turvallisuustutkinta.fi/fi/index/tutkintaselostukset/raideliikenne.html",
-    "reportTitle": "OTKES – Taavetti–Kaitjärvi (2025)",
+    "reportUrl": "https://www.turvallisuustutkinta.fi/turvallisuustutkinnat/selvitykset/ratatoissa-olleen-kaivinkoneen-kaantyminen-junan-eteen-taavetissa-29-9-2025/",
+    "reportTitle": "OTKES – Selvitys: Taavetti 29.9.2025",
     "eraUrl": null
   },
   "finland": true,
   "sources": [
     {
-      "t": "OTKES – Raideliikenteen tutkintaselostukset ja selvitykset (Taavetti 29.9.2025)",
-      "u": "https://turvallisuustutkinta.fi/fi/index/tutkintaselostukset/raideliikenne.html",
-      "d": "2025-10-15"
+      "t": "OTKES – Ratatöissä olleen kaivinkoneen kääntyminen junan eteen Taavetissa 29.9.2025",
+      "u": "https://www.turvallisuustutkinta.fi/turvallisuustutkinnat/selvitykset/ratatoissa-olleen-kaivinkoneen-kaantyminen-junan-eteen-taavetissa-29-9-2025/",
+      "d": "2025-11-11"
     }
   ],
   "origin": "manuaalinen",
@@ -38,5 +38,5 @@
       "note": "Pohja-aineiston kirjaus (OTKESin selvitys)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

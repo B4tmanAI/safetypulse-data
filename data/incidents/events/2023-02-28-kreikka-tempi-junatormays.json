@@ -19,15 +19,15 @@
   "investigation": {
     "body": "EODASAAM",
     "status": "report",
-    "reportUrl": "https://www.era.europa.eu/era-folder/accident-investigation",
-    "reportTitle": "EODASAAM (HARSIA) – Tempi Final Report (02/2025)",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "reportUrl": "https://www.harsia.gr/index.php/2025/02/25/prosechos-to-porisma-gia-ta-tempi-stis-27-2-2025/",
+    "reportTitle": "EODASAAM (HARSIA) – Tempi Final Report RL01-2025",
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
-      "t": "ERA – Rail Accident Investigation (EODASAAM-loppuraportti)",
-      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
+      "t": "EODASAAM (HARSIA) – Tempi Final Report RL01-2025 (EN/EL)",
+      "u": "https://www.harsia.gr/index.php/2025/02/25/prosechos-to-porisma-gia-ta-tempi-stis-27-2-2025/",
       "d": "2025-02-27"
     }
   ],
@@ -39,5 +39,5 @@
       "note": "Pohja-aineiston kirjaus (EODASAAM-loppuraportti 02/2025)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

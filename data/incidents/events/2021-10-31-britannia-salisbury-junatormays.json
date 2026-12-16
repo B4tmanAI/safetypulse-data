@@ -18,15 +18,15 @@
   "investigation": {
     "body": "RAIB",
     "status": "report",
-    "reportUrl": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch",
+    "reportUrl": "https://www.gov.uk/raib-reports/report-12-slash-2023-collision-between-passenger-trains-at-salisbury-tunnel-junction",
     "reportTitle": "RAIB Report 12/2023 (Salisbury)",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
       "t": "RAIB – Report 12/2023: Collision between passenger trains at Salisbury Tunnel Junction",
-      "u": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch",
+      "u": "https://www.gov.uk/raib-reports/report-12-slash-2023-collision-between-passenger-trains-at-salisbury-tunnel-junction",
       "d": "2023-10-25"
     }
   ],
@@ -38,5 +38,5 @@
       "note": "Pohja-aineiston kirjaus (RAIB Report 12/2023)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

@@ -18,20 +18,15 @@
   "investigation": {
     "body": "Drážní inspekce",
     "status": "report",
-    "reportUrl": "https://www.di.gov.cz/",
-    "reportTitle": "Drážní inspekce – Milavče (03/2022)",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "reportUrl": "https://di.gov.cz/mimoradne-udalosti/setrene-mimoradne-udalosti-a-zaverecne-zpravy/vyhybna-radonice",
+    "reportTitle": "Drážní inspekce – Výhybna Radonice / Milavče (03/2022)",
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
-      "t": "Drážní inspekce – Milavčen loppuraportti",
-      "u": "https://www.di.gov.cz/",
-      "d": "2022-03-01"
-    },
-    {
-      "t": "ERA – Rail Accident Investigation",
-      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
+      "t": "Drážní inspekce – Závěrečná zpráva: Výhybna Radonice (Milavče 4.8.2021)",
+      "u": "https://di.gov.cz/mimoradne-udalosti/setrene-mimoradne-udalosti-a-zaverecne-zpravy/vyhybna-radonice",
       "d": "2022-03-01"
     }
   ],
@@ -43,5 +38,5 @@
       "note": "Pohja-aineiston kirjaus (Drážní inspekce -loppuraportti)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

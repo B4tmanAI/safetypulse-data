@@ -18,15 +18,15 @@
   "investigation": {
     "body": "SUST",
     "status": "report",
-    "reportUrl": "https://www.sust.admin.ch/",
-    "reportTitle": "SUST Schlussbericht – Gotthard-Basistunnel (2025)",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "reportUrl": "https://www.sust-stsb.admin.ch/media/publications/rail-navigation/reports/BS_20230810_02/539-de.pdf",
+    "reportTitle": "SUST Schlussbericht 2023081002 – Gotthard-Basistunnel (PDF)",
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
-      "t": "SUST – Loppuraportti (Gotthardin pohjatunneli 10.8.2023)",
-      "u": "https://www.sust.admin.ch/",
+      "t": "SUST – Schlussbericht 2023081002: Entgleisung im Gotthard-Basistunnel (PDF)",
+      "u": "https://www.sust-stsb.admin.ch/media/publications/rail-navigation/reports/BS_20230810_02/539-de.pdf",
       "d": "2025-06-01"
     }
   ],
@@ -38,5 +38,5 @@
       "note": "Pohja-aineiston kirjaus (SUST-loppuraportti 2025)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

@@ -18,16 +18,16 @@
   "investigation": {
     "body": "RAIB",
     "status": "report",
-    "reportUrl": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch",
+    "reportUrl": "https://www.gov.uk/raib-reports/report-08-slash-2026-collision-between-two-passenger-trains-near-talerddig",
     "reportTitle": "RAIB Report 08/2026 (Talerddig)",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
-      "t": "RAIB – Report 08/2026: Collision between passenger trains near Talerddig",
-      "u": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch",
-      "d": "2026-06-01"
+      "t": "RAIB – Report 08/2026: Collision between two passenger trains near Talerddig",
+      "u": "https://www.gov.uk/raib-reports/report-08-slash-2026-collision-between-two-passenger-trains-near-talerddig",
+      "d": "2026-06-18"
     }
   ],
   "origin": "manuaalinen",
@@ -38,5 +38,5 @@
       "note": "Pohja-aineiston kirjaus (RAIB Report 08/2026)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

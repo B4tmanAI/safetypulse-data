@@ -18,20 +18,15 @@
   "investigation": {
     "body": "DiGIFeMa",
     "status": "report",
-    "reportUrl": "https://www.era.europa.eu/era-folder/accident-investigation",
+    "reportUrl": null,
     "reportTitle": "DiGIFeMa – Livraga 06/02/2020",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
       "t": "ERA – Rail Accident Investigation (DiGIFeMa-raportti)",
       "u": "https://www.era.europa.eu/era-folder/accident-investigation",
-      "d": "2021-02-06"
-    },
-    {
-      "t": "ANSFISA – Turvallisuusohjeet Livragan tutkinnan perusteella",
-      "u": "https://www.ansfisa.gov.it/",
       "d": "2021-02-06"
     }
   ],
@@ -43,5 +38,5 @@
       "note": "Pohja-aineiston kirjaus (DiGIFeMa-loppuraportti)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

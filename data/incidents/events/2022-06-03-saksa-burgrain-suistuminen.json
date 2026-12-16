@@ -18,20 +18,20 @@
   "investigation": {
     "body": "BEU",
     "status": "report",
-    "reportUrl": "https://www.eisenbahn-unfalluntersuchung.de/DE/Untersuchungen/Untersuchungsberichte/untersuchungsberichte_node.html",
+    "reportUrl": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Downloads/BEU/Untersuchungsberichte/2022/231_Garmisch-Partenkirchen-_-Farchant.html",
     "reportTitle": "BEU Untersuchungsbericht – Burgrain (06/2025)",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
-      "t": "BEU – Tutkintaraportit (Burgrain 03.06.2022)",
-      "u": "https://www.eisenbahn-unfalluntersuchung.de/DE/Untersuchungen/Untersuchungsberichte/untersuchungsberichte_node.html",
+      "t": "BEU – Untersuchungsbericht: Garmisch-Partenkirchen – Farchant (03.06.2022)",
+      "u": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Downloads/BEU/Untersuchungsberichte/2022/231_Garmisch-Partenkirchen-_-Farchant.html",
       "d": "2025-06-03"
     },
     {
-      "t": "ERA – Rail Accident Investigation",
-      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
+      "t": "BEU – Fachmitteilung 015/2025 (Burgrain)",
+      "u": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Fachmitteilungen/BEU/2025/015_2025_Garmisch-Partenkirchen_-_Farchant.html",
       "d": "2025-06-03"
     }
   ],
@@ -43,5 +43,5 @@
       "note": "Pohja-aineiston kirjaus (BEU-loppuraportti 3.6.2025)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

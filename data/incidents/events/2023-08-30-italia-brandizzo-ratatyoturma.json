@@ -18,20 +18,20 @@
   "investigation": {
     "body": "DiGIFeMa",
     "status": "report",
-    "reportUrl": "https://www.era.europa.eu/era-folder/accident-investigation",
+    "reportUrl": null,
     "reportTitle": "DiGIFeMa – Brandizzo (2024)",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
-      "t": "ERA – Rail Accident Investigation (DiGIFeMa-raportti)",
-      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
-      "d": "2024-09-01"
+      "t": "MIT – Treni: tragedia sulla linea ferroviaria Torino–Milano",
+      "u": "https://www.mit.gov.it/comunicazione/news/treni-tragedia-sulla-linea-ferroviaria-torino-milano-il-cordoglio-del-ministro",
+      "d": "2023-08-31"
     },
     {
-      "t": "ANSFISA – Ratatöiden turvallisuusohjeet",
-      "u": "https://www.ansfisa.gov.it/",
+      "t": "ERA – Rail Accident Investigation (DiGIFeMa-raportti)",
+      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
       "d": "2024-09-01"
     }
   ],
@@ -43,5 +43,5 @@
       "note": "Pohja-aineiston kirjaus (DiGIFeMa-raportti)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

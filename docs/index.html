@@ -2540,7 +2540,7 @@ function filteredIncidents() {
     else if (st.incCountry !== "ALL" && st.incCountry !== "FI_ONLY" && it.country !== st.incCountry) return false;
     if (st.incCategory !== "ALL" && it.category !== st.incCategory) return false;
     const inv = it.investigation || {};
-    const hasReport = inv.status === "report" || Boolean(inv.reportUrl);
+    const hasReport = inv.status === "report";
     if (st.incInvStatus === "report" && !hasReport) return false;
     if (st.incInvStatus === "open" && hasReport) return false;
     if (q) {
@@ -2622,7 +2622,7 @@ function renderIncidents() {
   // KPI-kortit
   const kpis = $("incKpis");
   kpis.textContent = "";
-  const repCount = allItems.filter(it => it.investigation && (it.investigation.status === "report" || it.investigation.reportUrl)).length;
+  const repCount = allItems.filter(it => it.investigation && it.investigation.status === "report").length;
   const fiCount = allItems.filter(it => it.finland || it.country === "FI").length;
   const fatalCount = allItems.filter(it => it.severity === "fatal" || (it.fatalities || 0) > 0).length;
   const totalFatalities = allItems.reduce((sum, it) => sum + (Number.isFinite(it.fatalities) ? it.fatalities : 0), 0);
@@ -2762,8 +2762,13 @@ function renderIncidents() {
       ));
     }
     if (inv.reportUrl) {
+      const linkPrefix = inv.status === "report"
+        ? "Tutkintaraportti"
+        : inv.status === "preliminary"
+          ? "Alustava raportti / tutkintasivu"
+          : "Tutkintasivu";
       linksBox.append(el("a", {href: inv.reportUrl, target: "_blank", rel: "noopener noreferrer", style: "font-weight:600"},
-        `Tutkintaraportti${inv.reportTitle ? ": " + inv.reportTitle : ""}`
+        `${linkPrefix}${inv.reportTitle ? ": " + inv.reportTitle : ""}`
       ));
     }
     if (inv.eraUrl) {

@@ -18,16 +18,21 @@
   "investigation": {
     "body": "Statens havarikommisjon",
     "status": "report",
-    "reportUrl": "https://havarikommisjonen.no/Jernbane/Avgitte-rapporter",
-    "reportTitle": "SHK – Finneidfjord / Nordlandsbanen (05/2026)",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "reportUrl": "https://havarikommisjonen.no/Bane/Bane/Avgitte-rapporter/2026-01",
+    "reportTitle": "Statens havarikommisjon – BANE 2026/01 (Finneidfjord)",
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
-      "t": "Statens havarikommisjon – Finneidfjordin tutkintaraportti",
-      "u": "https://havarikommisjonen.no/Jernbane/Avgitte-rapporter",
-      "d": "2026-05-01"
+      "t": "Statens havarikommisjon – Rapport BANE 2026/01 (Finneidfjord)",
+      "u": "https://havarikommisjonen.no/Bane/Bane/Avgitte-rapporter/2026-01",
+      "d": "2026-05-27"
+    },
+    {
+      "t": "Statens havarikommisjon – Hovedfunn: Jernbaneulykken ved Finneidfjord",
+      "u": "https://havarikommisjonen.no/Om-oss/Nyhetsarkiv/Jernbaneulykken-ved-Finneidfjord-hovedfunn-fra-Statens-havarikommisjon",
+      "d": "2026-05-27"
     }
   ],
   "origin": "manuaalinen",
@@ -38,5 +43,5 @@
       "note": "Pohja-aineiston kirjaus (Statens havarikommisjon -loppuraportti 05/2026)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }

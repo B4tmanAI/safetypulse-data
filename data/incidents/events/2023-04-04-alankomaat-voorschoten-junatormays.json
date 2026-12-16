@@ -18,20 +18,15 @@
   "investigation": {
     "body": "OVV",
     "status": "report",
-    "reportUrl": "https://onderzoeksraad.nl/en/",
+    "reportUrl": "https://onderzoeksraad.nl/en/onderzoek/collisions-and-derailment-voorschoten/",
     "reportTitle": "Onderzoeksraad voor Veiligheid – Voorschoten (05/2024)",
-    "eraUrl": "https://www.era.europa.eu/era-folder/accident-investigation"
+    "eraUrl": null
   },
   "finland": false,
   "sources": [
     {
-      "t": "Onderzoeksraad voor Veiligheid (OVV) – Voorschoten-loppuraportti",
-      "u": "https://onderzoeksraad.nl/en/",
-      "d": "2024-05-15"
-    },
-    {
-      "t": "ERA – Rail Accident Investigation",
-      "u": "https://www.era.europa.eu/era-folder/accident-investigation",
+      "t": "Onderzoeksraad voor Veiligheid – Collisions and derailment Voorschoten",
+      "u": "https://onderzoeksraad.nl/en/onderzoek/collisions-and-derailment-voorschoten/",
       "d": "2024-05-15"
     }
   ],
@@ -43,5 +38,5 @@
       "note": "Pohja-aineiston kirjaus (OVV-loppuraportti 15.5.2024)"
     }
   ],
-  "updatedAt": "2026-12-15T20:05:00+02:00"
+  "updatedAt": "2026-12-16T17:32:00+02:00"
 }
