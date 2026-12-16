@@ -1,10 +1,8 @@
-# Julkinen repo: vain data/, docs/, README.md ja .claude/settings.json
+# Julkinen repo: vain data/, docs/ ja README.md
 *
 !.gitignore
 !.gitattributes
 !README.md
-!.claude/
-!.claude/settings.json
 !data/
 !data/**
 !docs/
