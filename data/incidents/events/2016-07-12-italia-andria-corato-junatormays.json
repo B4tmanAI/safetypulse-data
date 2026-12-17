@@ -1,0 +1,48 @@
+{
+  "date": "2016-07-12",
+  "published": "2016-07-12",
+  "country": "IT",
+  "location": "Andria–Corato, Apulia",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 23,
+  "injuries": 50,
+  "casualtyNote": "23 kuollutta, 50 loukkaantunutta",
+  "title": "Kaksi aluejunaa törmäsi nokikkain Andrian ja Coraton välillä",
+  "summary": "Kaksi Ferrotramviarian matkustajajunaa törmäsi nokikkain yksiraiteisella rataosuudella Andrian ja Coraton välillä Etelä-Italiassa. Onnettomuudessa kuoli 23 ihmistä ja 50 loukkaantui.",
+  "causes": [
+    "Rataosuus toimi vanhentuneella puhelinvarmistetulla liikenteenohjauksella ilman teknistä kulunvalvontaa tai raiteenvarauksen valvontaa",
+    "Liikenteenohjauksen kommunikaatiovirheen vuoksi juna lähetettiin varatulle yksiraiteiselle osuudelle",
+    "EU:n rautatieturvallisuusdirektiivin ja turvallisuusjohtamisjärjestelmien täytäntöönpanossa oli vakavia puutteita"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "DiGIFeMa",
+    "status": "report",
+    "reportUrl": "https://digifema.mit.gov.it/wp-content/uploads/2019/12/IT-5134_relazione-collisione-treni-linea-Andria-Corato_2016.pdf",
+    "reportTitle": "DiGIFeMa – Relazione d'indagine IT-5134: Andria–Corato (12.07.2016)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "DiGIFeMa – Loppuraportti IT-5134: Collisione Andria–Corato (PDF)",
+      "u": "https://digifema.mit.gov.it/wp-content/uploads/2019/12/IT-5134_relazione-collisione-treni-linea-Andria-Corato_2016.pdf",
+      "d": "2019-12-01"
+    },
+    {
+      "t": "MIT: Incidente ferroviario tra Andria e Corato del 12 luglio 2016",
+      "u": "https://www.mit.gov.it/comunicazione/news/incidente-ferroviario-tra-andria-e-corato-del-12-luglio-2016",
+      "d": "2016-07-12"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (DiGIFeMa-loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

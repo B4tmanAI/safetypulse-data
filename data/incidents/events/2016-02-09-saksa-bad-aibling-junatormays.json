@@ -1,0 +1,47 @@
+{
+  "date": "2016-02-09",
+  "published": "2016-02-09",
+  "country": "DE",
+  "location": "Bad Aibling–Kolbermoor, Baijeri (Mangfalltalbahn)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 12,
+  "injuries": 85,
+  "casualtyNote": "12 kuollutta, 85 loukkaantunutta",
+  "title": "Kaksi Meridian-aluejunaa törmäsi nokikkain Bad Aiblingissa",
+  "summary": "Kaksi Meridian-aluejunaa törmäsi nokikkain kaarteessa yksiraiteisella Mangfalltalbahn-radalla Bad Aiblingin ja Kolbermoorin välillä. Onnettomuudessa kuoli 12 ihmistä ja 85 loukkaantui.",
+  "causes": [
+    "Liikenteenohjaaja antoi virheellisesti apuopasteen (Ersatzsignal) varatulle yksiraiteiselle osuudelle ohittaen teknisen asetinlaitteen varmistuksen",
+    "Liikenteenohjaajan tarkkaavaisuus oli herpaantunut työvuoron aikana, ja hätäpuhelu lähetettiin ensin väärällä painikkeella"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "BEU",
+    "status": "report",
+    "reportUrl": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Downloads/BEU/Untersuchungsberichte/2016/114_Bad_Aibling_-_Kolbermoor.html",
+    "reportTitle": "BEU – Untersuchungsbericht 114: Bad Aibling – Kolbermoor (09.02.2016)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BEU – Loppuraportti: Zugkollision Bad Aibling – Kolbermoor",
+      "u": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Downloads/BEU/Untersuchungsberichte/2016/114_Bad_Aibling_-_Kolbermoor.html",
+      "d": "2018-10-29"
+    },
+    {
+      "t": "DW: Two tragic mistakes led to Bavarian train crash",
+      "u": "https://www.dw.com/en/two-tragic-mistakes-led-to-bavarian-train-crash/a-19147431",
+      "d": "2016-03-29"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (BEU-loppuraportti 10/2018)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

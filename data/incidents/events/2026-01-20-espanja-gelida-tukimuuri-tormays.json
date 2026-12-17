@@ -1,0 +1,46 @@
+{
+  "date": "2026-01-20",
+  "published": "2026-01-20",
+  "country": "ES",
+  "location": "Gelida, Barcelona (Rodalies R4)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 1,
+  "injuries": 37,
+  "casualtyNote": "1 kuollut (veturinkuljettajaharjoittelija), 37 loukkaantunutta",
+  "title": "Rodalies-lähijuna törmäsi sortuneeseen tukimuuriin Gelidassa",
+  "summary": "Rodalies de Catalunya -lähijuna törmäsi rankkasateiden seurauksena raiteille sortuneeseen moottoritien ylikulkusillan betoniseen tukimuuriin Gelidan lähellä. Onnettomuudessa kuoli ohjaamossa ollut kuljettajaharjoittelija ja 37 ihmistä loukkaantui.",
+  "causes": [
+    "Rankkasateiden heikentämä betoninen tukimuuri sortui radan aukean tilan ulottumaan (alustava arvio)"
+  ],
+  "causeStatus": "preliminary",
+  "investigation": {
+    "body": "CIAF",
+    "status": "preliminary",
+    "reportUrl": "https://www.transportes.gob.es/organos-colegiados/ciaf/investigaciones-en-curso/expediente-01126",
+    "reportTitle": "CIAF – Expediente 011/2026 (Gelida)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "CIAF – Expediente 011/2026 (Gelida, tutkintasivu)",
+      "u": "https://www.transportes.gob.es/organos-colegiados/ciaf/investigaciones-en-curso/expediente-01126",
+      "d": "2026-01-21"
+    },
+    {
+      "t": "CIAF – Tiedote Gelidan onnettomuustutkinnasta (PDF)",
+      "u": "https://www.transportes.gob.es/recursos_mfom/nota_de_la_ciaf_sobre_la_investigacion_del_accidente_de_gelida.pdf",
+      "d": "2026-01-22"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (CIAF-tutkinta käynnissä)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

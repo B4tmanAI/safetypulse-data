@@ -1,0 +1,41 @@
+{
+  "date": "2022-09-09",
+  "published": "2022-09-10",
+  "country": "HR",
+  "location": "Rajić, Novska (Vinkovci–Novska)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 3,
+  "injuries": 11,
+  "casualtyNote": "3 kuollutta, 11 loukkaantunutta",
+  "title": "Matkustajajuna törmäsi pysähtyneeseen tavarajunaan Novskassa",
+  "summary": "Vinkovcista Novskaan matkannut matkustajajuna törmäsi teknisen vian vuoksi radalle pysähtyneeseen tavarajunaan Rajićin kylässä Novskan lähellä. Kolme ihmistä kuoli (kaksi rautatietyöntekijää ja yksi matkustaja) ja 11 loukkaantui.",
+  "causes": [
+    "Alustavien viranomaistietojen mukaan matkustajajuna ohitti pysähtymistä osoittaneen opastimen"
+  ],
+  "causeStatus": "preliminary",
+  "investigation": {
+    "body": "AIN",
+    "status": "ongoing",
+    "reportUrl": null,
+    "reportTitle": null,
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "AP News: 3 dead, 11 injured in Croatia train crash near Novska",
+      "u": "https://apnews.com/article/health-croatia-injuries-7044dcbcf1c5f1053aa8060f69b16a28",
+      "d": "2022-09-10"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (2010–2026 täydennys)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

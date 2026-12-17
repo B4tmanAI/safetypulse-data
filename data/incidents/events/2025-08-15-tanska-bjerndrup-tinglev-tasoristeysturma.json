@@ -1,0 +1,39 @@
+{
+  "date": "2025-08-15",
+  "published": "2025-08-15",
+  "country": "DK",
+  "location": "Bjerndrup (Tinglev–Kliplev, Etelä-Jyllanti)",
+  "category": "level_crossing",
+  "severity": "fatal",
+  "fatalities": 1,
+  "injuries": 24,
+  "casualtyNote": "1 kuollut, 24 loukkaantunutta (useita vakavasti)",
+  "title": "InterCityLyn-juna törmäsi säiliöajoneuvoon tasoristeyksessä Bjerndrupissa",
+  "summary": "Sønderborgiin matkannut InterCityLyn-matkustajajuna törmäsi puomittomassa tasoristeyksessä maatalouden säiliöajoneuvoon ja suistui raiteilta Bjerndrupissa. Yksi matkustaja kuoli ja noin 24 ihmistä loukkaantui.",
+  "causes": [],
+  "causeStatus": "under_investigation",
+  "investigation": {
+    "body": "Havarikommissionen",
+    "status": "ongoing",
+    "reportUrl": null,
+    "reportTitle": "Havarikommissionen – sagsnummer 2025-378",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "DR: Tog afsporet i Sønderjylland efter kollision ved Bjerndrup",
+      "u": "https://www.dr.dk/nyheder/indland/tog-afsporet-i-soenderjylland-flere-tilskadekommende",
+      "d": "2025-08-15"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (Havarikommissionen-tutkinta käynnissä)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2016-09-09",
+  "published": "2016-09-09",
+  "country": "ES",
+  "location": "O Porriño, Galicia (Vigo–Porto)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 4,
+  "injuries": 47,
+  "casualtyNote": "4 kuollutta, 47 loukkaantunutta",
+  "title": "Kansainvälinen matkustajajuna suistui raiteilta O Porriñossa",
+  "summary": "Vigosta Portoon matkannut kansainvälinen Celta-matkustajajuna suistui raiteilta O Porriñon aseman tulovaihteessa ja törmäsi pylvääseen. Neljä ihmistä kuoli (ml. veturinkuljettaja) ja 47 loukkaantui.",
+  "causes": [
+    "Juna ajoi poikkeavalle raiteelle johtavaan vaihteeseen yli kolminkertaisella nopeudella sallittuun 30 km/h rajoitukseen nähden",
+    "Kuljettaja ei reagoinut ennakko-opasteisiin ja kulunvalvontajärjestelmä (ASFA) ei pakottanut nopeuden alentamiseen vaihdetta ennen"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "CIAF",
+    "status": "report",
+    "reportUrl": null,
+    "reportTitle": "CIAF – Expediente 0041/2016 (O Porriño)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BBC: Spain train crash in O Porriño kills four",
+      "u": "https://www.bbc.co.uk/news/world-europe-37315566",
+      "d": "2016-09-09"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (CIAF Expediente 0041/2016)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2016-12-10",
+  "published": "2016-12-10",
+  "country": "BG",
+  "location": "Hitrino, Šumenin alue",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 7,
+  "injuries": 29,
+  "casualtyNote": "7 kuollutta, 29 loukkaantunutta",
+  "title": "Kaasusäiliöjuna suistui raiteilta ja räjähti Hitrinossa",
+  "summary": "Nestekaasua ja propeenia kuljettanut tavarajuna suistui raiteilta saapuessaan Hitrinon asemalle, jolloin rikkoutuneiden säiliövaunujen kaasuvuoto syttyi ja räjähti. Seitsemän kyläläistä kuoli, 29 loukkaantui ja kymmeniä rakennuksia tuhoutui.",
+  "causes": [
+    "Tavarajuna ajoi aseman vaihteeseen lähes kaksinkertaisella ylinopeudella (78 km/h sallitun 40 km/h sijasta)",
+    "Suistuneet säiliövaunut vaurioituivat ja purkautunut kaasu syttyi sähköjohtimien ja kipinöiden vaikutuksesta"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "Bulgarian liikenneministeriön tutkintayksikkö",
+    "status": "report",
+    "reportUrl": "https://www.mtc.government.bg/en/category/183/final-reportfrom-technical-investigation-railway-accident-derailing-freight-train-nr-90570-point-nr-5-upon-entrance-hitrino-station-10122016",
+    "reportTitle": "MTC Bulgaria – Final Report: Derailing of freight train 90570 at Hitrino (10.12.2016)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "MTC Bulgaria – Final Report: Hitrino freight train derailment",
+      "u": "https://www.mtc.government.bg/en/category/183/final-reportfrom-technical-investigation-railway-accident-derailing-freight-train-nr-90570-point-nr-5-upon-entrance-hitrino-station-10122016",
+      "d": "2017-12-10"
+    },
+    {
+      "t": "BBC: Bulgaria Hitrino train blast kills villagers",
+      "u": "https://www.bbc.com/news/world-europe-38274342",
+      "d": "2016-12-10"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (MTC-loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

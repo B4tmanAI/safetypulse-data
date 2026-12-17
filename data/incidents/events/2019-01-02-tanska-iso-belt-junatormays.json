@@ -1,0 +1,48 @@
+{
+  "date": "2019-01-02",
+  "published": "2019-01-02",
+  "country": "DK",
+  "location": "Ison-Beltin silta (Storebælt)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 8,
+  "injuries": 16,
+  "casualtyNote": "8 kuollutta, 16 loukkaantunutta",
+  "title": "Pikajuna törmäsi tavarajunasta irronneeseen perävaunuun Ison-Beltin sillalla",
+  "summary": "Kööpenhaminaan matkannut DSB:n InterCityLyn-juna törmäsi myrskytuulessa vastaantulleesta tavarajunasta irronneeseen tyhjään puoliperävaunuun Ison-Beltin läntisellä sillalla. Kahdeksan matkustajaa kuoli ja 16 loukkaantui.",
+  "causes": [
+    "Puoliperävaunun vetotapin lukitusmekanismi taskuvaunussa ei ollut lukkiutunut oikein",
+    "Voimakas sivutuuli irrotti lukitsemattoman perävaunun viereisen raiteen ulottumaan",
+    "Tuulirajoituksissa ja lukituksen tarkastusmenettelyissä oli puutteita"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "Havarikommissionen",
+    "status": "report",
+    "reportUrl": "https://havarikommissionen.dk/undersoegelsesresultater/soeg-i-jernbane/2019/2019-2-endelig",
+    "reportTitle": "Havarikommissionen – Undersøgelsesrapport 2019-2 (Storebælt)",
+    "eraUrl": "https://www.era.europa.eu/content/jns-urgent-procedure-%E2%80%98great-belt-bridge-accident-2nd-jan-2019%E2%80%99_en"
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "Havarikommissionen – Loppuraportti 2019-2 (Storebælt)",
+      "u": "https://havarikommissionen.dk/undersoegelsesresultater/soeg-i-jernbane/2019/2019-2-endelig",
+      "d": "2019-12-18"
+    },
+    {
+      "t": "ERA – JNS Urgent Procedure: Great Belt Bridge accident",
+      "u": "https://www.era.europa.eu/content/jns-urgent-procedure-%E2%80%98great-belt-bridge-accident-2nd-jan-2019%E2%80%99_en",
+      "d": "2019-01-15"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (Havarikommissionen-loppuraportti 12/2019)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

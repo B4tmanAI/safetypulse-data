@@ -1,0 +1,42 @@
+{
+  "date": "2010-06-23",
+  "published": "2010-06-24",
+  "country": "ES",
+  "location": "Castelldefels Platja, Barcelona",
+  "category": "persons",
+  "severity": "fatal",
+  "fatalities": 12,
+  "injuries": 17,
+  "casualtyNote": "12 kuollutta, 17 loukkaantunutta",
+  "title": "Pikajuna ajoi radan yli oikaisseeseen väkijoukkoon Castelldefelsissä",
+  "summary": "Asemalla pysähtymätön Alaris-pikajuna ajoi raiteiden yli oikaisseeseen juhlaväkeen Castelldefels Platjan seisakkeella juhannusaaton iltana. Kaksitoista ihmistä kuoli ja 17 loukkaantui.",
+  "causes": [
+    "CIAF:n tutkinnan mukaan lähijunasta poistunut suuri ihmisjoukko ylitti raiteet luvattomasti käytettävissä olleen alikulkutunnelin sijaan",
+    "Junan ja aseman infrastruktuurin järjestelmät toimivat normaalisti, mutta suuren matkustajamäärän ohjaus ja laiturikapasiteetti ruuhkautuivat"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "CIAF",
+    "status": "report",
+    "reportUrl": null,
+    "reportTitle": "CIAF – Expediente 0030/2010 (Castelldefels Platja)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "El País: Doce muertos arrollados por un tren en Castelldefels",
+      "u": "https://elpais.com/diario/2010/06/24/portada/1277330409_850215.html",
+      "d": "2010-06-24"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (CIAF Expediente 0030/2010)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

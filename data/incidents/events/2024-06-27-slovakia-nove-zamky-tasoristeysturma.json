@@ -1,0 +1,41 @@
+{
+  "date": "2024-06-27",
+  "published": "2024-06-27",
+  "country": "SK",
+  "location": "Nové Zámky",
+  "category": "level_crossing",
+  "severity": "fatal",
+  "fatalities": 7,
+  "injuries": 5,
+  "casualtyNote": "7 kuollutta, vähintään 5 loukkaantunutta",
+  "title": "EuroCity-juna törmäsi linja-autoon tasoristeyksessä Nové Zámkyssa",
+  "summary": "Prahasta Budapestiin matkannut kansainvälinen EuroCity-juna törmäsi linja-autoon puomein ja valoin varustetussa tasoristeyksessä Nové Zámkyssa. Linja-auto katkesi ja veturi syttyi tuleen; seitsemän linja-auton matkustajaa kuoli ja ainakin viisi loukkaantui.",
+  "causes": [
+    "Alustavien viranomaistietojen mukaan onnettomuus liittyi inhimilliseen virheeseen ratatöiden jälkeisessä tasoristeys- ja liikenteenohjaustilanteessa"
+  ],
+  "causeStatus": "preliminary",
+  "investigation": {
+    "body": "Slovakian liikenneministeriön tutkintayksikkö",
+    "status": "ongoing",
+    "reportUrl": null,
+    "reportTitle": null,
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "AP News: Train collides with bus in Slovakia, killing 7",
+      "u": "https://apnews.com/article/slovakia-train-bus-crash-nove-zamky-prague-41f1e1a8ad85cada25bff0961d70c501",
+      "d": "2024-06-27"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (2010–2026 täydennys)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

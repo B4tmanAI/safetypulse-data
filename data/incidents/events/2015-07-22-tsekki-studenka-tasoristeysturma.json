@@ -1,0 +1,41 @@
+{
+  "date": "2015-07-22",
+  "published": "2015-07-22",
+  "country": "CZ",
+  "location": "Studénka, Määrin-Sleesian lääni",
+  "category": "level_crossing",
+  "severity": "fatal",
+  "fatalities": 3,
+  "injuries": 17,
+  "casualtyNote": "3 kuollutta, 17 loukkaantunutta",
+  "title": "Pendolino-juna törmäsi rekkaan tasoristeyksessä Studénkassa",
+  "summary": "ČD:n Pendolino-suurnopeusjuna (SC 512) törmäsi noin 142 km/h nopeudella teräslevyjä kuljettaneeseen rekkaan, joka oli jäänyt sulkeutuneiden puomien väliin Studénkan tasoristeyksessä. Kolme junan matkustajaa kuoli ja 17 ihmistä loukkaantui.",
+  "causes": [
+    "Kuorma-auto ajoi tasoristeykseen varoitusvalojen jo vilkkuessa ja pysähtyi raiteille puomien laskeutuessa sen sijaan, että olisi ajanut murtuvan puomin läpi"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "Drážní inspekce",
+    "status": "report",
+    "reportUrl": "https://di.gov.cz/uploads/Zpravy/MU/DI_Studenka_150722.pdf",
+    "reportTitle": "Drážní inspekce – Závěrečná zpráva: Studénka (22.07.2015)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "Drážní inspekce – Loppuraportti: Studénka 22.07.2015 (PDF)",
+      "u": "https://di.gov.cz/uploads/Zpravy/MU/DI_Studenka_150722.pdf",
+      "d": "2016-07-22"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (DI-loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2025-07-27",
+  "published": "2025-07-27",
+  "country": "DE",
+  "location": "Riedlingen / Zell (Baden-Württemberg)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 3,
+  "injuries": 41,
+  "casualtyNote": "3 kuollutta, 41 loukkaantunutta",
+  "title": "RE 55 -aluejuna suistui maanvyöryyn Riedlingenissä",
+  "summary": "Sigmaringenista Ulmiin matkannut DB Region aluejuna (RE 55) törmäsi rankkasateen laukaisemaan maanvyöryyn ja suistui raiteilta Riedlingenin lähellä. Onnettomuudessa kuoli kolme ihmistä (veturinkuljettaja, harjoittelija ja matkustaja) ja 41 loukkaantui.",
+  "causes": [
+    "Voimakas rankkasade ylitti kuivatusjärjestelmän kapasiteetin ja laukaisi maanvyöryn raiteille",
+    "Juna kulki sallitulla nopeudella eikä maanvyöryä ollut mahdollista havaita riittävän ajoissa pysähtymistä varten"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "BEU",
+    "status": "report",
+    "reportUrl": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Fachmitteilungen/BEU/2025/018_2025_Riedlingen_-_Rechtenstein.html",
+    "reportTitle": "BEU – Riedlingen–Rechtenstein (27.07.2025)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BEU – Fachmitteilung 018/2025: Riedlingen – Rechtenstein",
+      "u": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Fachmitteilungen/BEU/2025/018_2025_Riedlingen_-_Rechtenstein.html",
+      "d": "2025-07-29"
+    },
+    {
+      "t": "Der Spiegel: Untersuchungsbericht nennt Hangrutsch als Auslöser in Riedlingen",
+      "u": "https://www.spiegel.de/panorama/zugunglueck-in-riedlingen-untersuchungsbericht-nennt-hangrutsch-als-ausloeser-a-e3438899-a680-4ffd-8fa3-2ad810746427",
+      "d": "2026-07-27"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (BEU-tutkinta)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

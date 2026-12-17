@@ -1,0 +1,43 @@
+{
+  "date": "2017-10-26",
+  "published": "2017-10-26",
+  "country": "FI",
+  "location": "Raasepori, Skogby (Hanko–Hyvinkää-rata)",
+  "category": "level_crossing",
+  "severity": "fatal",
+  "fatalities": 4,
+  "injuries": 4,
+  "casualtyNote": "4 kuollutta (3 varusmiestä ja 1 junamatkustaja), 4 vakavasti loukkaantunutta",
+  "title": "Kiskobussi törmäsi Puolustusvoimien kuorma-autoon Raaseporissa",
+  "summary": "Tammisaaresta Hankoon matkannut taajamajuna (Dm12-kiskobussi) törmäsi Puolustusvoimien maastokuorma-autoon vartioimattomassa Skogbyn tasoristeyksessä Raaseporissa. Onnettomuudessa kuoli neljä ihmistä ja neljä loukkaantui vakavasti.",
+  "causes": [
+    "Vartioimattomassa tasoristeyksessä oli heikko näkemä ja pimeät, lumisateiset sääolosuhteet",
+    "Maastokuorma-auto ajoi tasoristeykseen lähestyvän junan eteen kuljettajan havaitsematta junaa ajoissa",
+    "Vaarallisen tasoristeyksen poistaminen tai varustaminen varoituslaitoksella oli viivästynyt"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "OTKES",
+    "status": "report",
+    "reportUrl": "https://www.turvallisuustutkinta.fi/turvallisuustutkinnat/tutkintaselostukset/r2017-03-neljan-ihmisen-kuolemaan-johtanut-tasoristeysonnettomuus-raaseporissa-26-10-2017/",
+    "reportTitle": "OTKES R2017-03 – Tasoristeysonnettomuus Raaseporissa 26.10.2017",
+    "eraUrl": null
+  },
+  "finland": true,
+  "sources": [
+    {
+      "t": "OTKES R2017-03: Neljän ihmisen kuolemaan johtanut tasoristeysonnettomuus Raaseporissa 26.10.2017",
+      "u": "https://www.turvallisuustutkinta.fi/turvallisuustutkinnat/tutkintaselostukset/r2017-03-neljan-ihmisen-kuolemaan-johtanut-tasoristeysonnettomuus-raaseporissa-26-10-2017/",
+      "d": "2018-06-07"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (OTKES R2017-03)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

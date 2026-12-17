@@ -1,0 +1,47 @@
+{
+  "date": "2016-06-05",
+  "published": "2016-06-06",
+  "country": "BE",
+  "location": "Hermalle-sous-Huy / Saint-Georges-sur-Meuse (Namur–Liège)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 3,
+  "injuries": 36,
+  "casualtyNote": "3 kuollutta, 36 loukkaantunutta",
+  "title": "Matkustajajuna törmäsi tavarajunan perään Hermalle-sous-Huyssa",
+  "summary": "SNCB:n matkustajajuna törmäsi hitaasti liikkuneen tavarajunan perään Namurin ja Liègen välisellä radalla Hermalle-sous-Huyssa salamaniskun häirittyä opastinlaitteita. Kolme ihmistä kuoli ja 36 loukkaantui.",
+  "causes": [
+    "Salamanisku vaurioitti opastinjärjestelmää, ja matkustajajuna jatkoi liian suurella nopeudella näkövaraisen ajon alueella",
+    "Rataosuudella ei ollut täysimittaista jatkuvaa kulunvalvontaa estämässä peräänajoa"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "OOOE / OIB",
+    "status": "report",
+    "reportUrl": "https://mobilit.belgium.be/sites/default/files/OOOE/2016/rapport_intermediaire_hermalle.pdf",
+    "reportTitle": "OOOE – Rapport d'enquête: Hermalle-sous-Huy (05.06.2016)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "OOOE (Mobilit Belgium) – Tutkintaraportti: Hermalle-sous-Huy (PDF)",
+      "u": "https://mobilit.belgium.be/sites/default/files/OOOE/2016/rapport_intermediaire_hermalle.pdf",
+      "d": "2017-06-05"
+    },
+    {
+      "t": "BBC: Belgium train crash kills three in Hermalle-sous-Huy",
+      "u": "https://www.bbc.co.uk/news/world-europe-36457186",
+      "d": "2016-06-06"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (OOOE-raportti)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

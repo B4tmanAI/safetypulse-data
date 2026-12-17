@@ -1,0 +1,47 @@
+{
+  "date": "2018-09-20",
+  "published": "2018-09-20",
+  "country": "NL",
+  "location": "Oss, Pohjois-Brabant",
+  "category": "level_crossing",
+  "severity": "fatal",
+  "fatalities": 4,
+  "injuries": 2,
+  "casualtyNote": "4 kuollutta lasta, 2 vakavasti loukkaantunutta",
+  "title": "Matkustajajuna törmäsi päiväkodin sähköajoneuvoon tasoristeyksessä Ossissa",
+  "summary": "Matkustajajuna törmäsi päiväkodin käyttämään sähkökäyttöiseen Stint-kuljetusajoneuvoon vartioidussa tasoristeyksessä Ossissa. Neljä lasta kuoli ja kaksi muuta ajoneuvossa ollutta loukkaantui vakavasti.",
+  "causes": [
+    "Sähköajoneuvon tieliikennehyväksynnässä ja teknisen turvallisuuden arvioinnissa oli vakavia viranomaispuutteita (OVV/ILT)",
+    "Ajoneuvo ei pysähtynyt ennen sulkeutuvia tasoristeyspuomeja"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "OVV / ILT",
+    "status": "report",
+    "reportUrl": null,
+    "reportTitle": "OVV – Veilig toelaten op de weg: Lessen naar aanleiding van het ongeval met de Stint",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BBC: Four children killed in Netherlands rail crossing crash",
+      "u": "https://www.bbc.co.uk/news/world-europe-45586492",
+      "d": "2018-09-20"
+    },
+    {
+      "t": "NOS: Er wordt licht gedacht over Stints",
+      "u": "https://nos.nl/artikel/2251303-er-wordt-licht-gedacht-over-stints.html",
+      "d": "2018-09-20"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (2010–2026 täydennys)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

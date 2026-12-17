@@ -1,0 +1,41 @@
+{
+  "date": "2025-10-13",
+  "published": "2025-10-13",
+  "country": "SK",
+  "location": "Jablonov nad Turňou, Rožňava",
+  "category": "collision",
+  "severity": "major",
+  "fatalities": 0,
+  "injuries": 91,
+  "casualtyNote": "Ei kuolleita, noin 91 loukkaantunutta",
+  "title": "Kaksi pikajunaa törmäsi nokikkain Jablonov nad Turňoussa",
+  "summary": "Kaksi vastakkaisiin suuntiin kulkenutta Gemeran-pikajunaa (R 913 ja R 914) törmäsi yksiraiteisella rataosuudella tunnelin edustalla Jablonov nad Turňoussa. Kukaan ei kuollut, mutta noin 90 matkustajaa loukkaantui.",
+  "causes": [
+    "Alustavan viranomaisarvion mukaan toinen juna jätti pysähtymättä opastimelle ennen raiteiden yhdistymistä"
+  ],
+  "causeStatus": "preliminary",
+  "investigation": {
+    "body": "Slovakian liikenneministeriön tutkintayksikkö",
+    "status": "preliminary",
+    "reportUrl": null,
+    "reportTitle": null,
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "AP News: Two express trains collide in eastern Slovakia",
+      "u": "https://apnews.com/article/slovkia-train-crash-68478f9e0bd71ef4c591745d6750ad57",
+      "d": "2025-10-13"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (2010–2026 täydennys)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

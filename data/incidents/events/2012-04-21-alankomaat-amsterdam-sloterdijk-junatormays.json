@@ -1,0 +1,47 @@
+{
+  "date": "2012-04-21",
+  "published": "2012-04-21",
+  "country": "NL",
+  "location": "Amsterdam Westerpark / Sloterdijk",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 1,
+  "injuries": 117,
+  "casualtyNote": "1 kuollut, 117 loukkaantunutta",
+  "title": "Intercity- ja Sprinter-matkustajajunat törmäsivät Amsterdamissa",
+  "summary": "Sprinter-lähijuna ja kaksikerroksinen Intercity-juna törmäsivät nokikkain Amsterdam Westerparkin kohdalla Sloterdijkin ja keskusaseman välillä. Yksi matkustaja menehtyi vammoihinsa ja 117 ihmistä loukkaantui.",
+  "causes": [
+    "Sprinter-junan kuljettaja ohitti punaisen opastimen (STS-ohitus) ratatöiden aiheuttamassa tiukassa poikkeusaikataulussa",
+    "Opastimella ei ollut täydentävää ATB-Vv-kulunvalvontaa, joka olisi pysäyttänyt junan alhaisessa nopeudessa"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "OVV",
+    "status": "report",
+    "reportUrl": "https://onderzoeksraad.nl/onderzoek/treinbotsing-tussen-intercity-en-sprinter-21-april-2012/",
+    "reportTitle": "OVV – Treinbotsing Amsterdam Westerpark (21.04.2012)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "OVV – Tutkintasivu: Treinbotsing tussen intercity en sprinter 21 april 2012",
+      "u": "https://onderzoeksraad.nl/onderzoek/treinbotsing-tussen-intercity-en-sprinter-21-april-2012/",
+      "d": "2012-12-11"
+    },
+    {
+      "t": "OVV – Loppuraportti: Treinbotsing Amsterdam Westerpark (PDF)",
+      "u": "https://www.onderzoeksraad.nl/uploads/investigation-docs/1175/979692d39e20rapport-westerpark-nl-web-beveiligd.pdf",
+      "d": "2012-12-11"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (OVV-loppuraportti 12/2012)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2011-01-29",
+  "published": "2011-01-30",
+  "country": "DE",
+  "location": "Hordorf, Saksi-Anhalt (Magdeburg–Halberstadt)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 10,
+  "injuries": 23,
+  "casualtyNote": "10 kuollutta, 23 loukkaantunutta",
+  "title": "Tavarajuna ja matkustajajuna törmäsivät nokikkain Hordorfissa",
+  "summary": "Tavarajuna ja HarzElbeExpress-matkustajajuna törmäsivät nokikkain sakeassa sumussa yksiraiteisella rataosuudella Hordorfin lähellä. Onnettomuudessa kuoli 10 ihmistä ja 23 loukkaantui.",
+  "causes": [
+    "Tavarajunan kuljettaja ohitti kaksi pysähtymistä osoittanutta opastinta sakeassa sumussa",
+    "Rataosuudelta puuttui PZB-kulunvalvontajärjestelmä, joka olisi pysäyttänyt opastimen ohittaneen tavarajunan automaattisesti"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "EUB / BEU",
+    "status": "report",
+    "reportUrl": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Publikationen/EUB/DE/Untersuchungsberichte/2011/023_Hordorf.pdf?__blob=publicationFile&v=8",
+    "reportTitle": "EUB/BEU – Untersuchungsbericht 023: Hordorf (29.01.2011)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BEU/EUB – Loppuraportti 023: Zugkollision Hordorf (PDF)",
+      "u": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Publikationen/EUB/DE/Untersuchungsberichte/2011/023_Hordorf.pdf?__blob=publicationFile&v=8",
+      "d": "2011-11-15"
+    },
+    {
+      "t": "Der Spiegel: Deadly rail accident in Germany near Hordorf",
+      "u": "https://www.spiegel.de/international/germany/deadly-rail-accident-in-germany-train-driver-thought-to-have-ignored-two-stop-signals-a-742869.html",
+      "d": "2011-02-01"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (EUB/BEU-loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2020-07-07",
+  "published": "2020-07-07",
+  "country": "CZ",
+  "location": "Pernink–Nové Hamry (Karlovy Varyn lääni)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 2,
+  "injuries": 24,
+  "casualtyNote": "2 kuollutta, 24 loukkaantunutta (9 vakavasti)",
+  "title": "Kaksi matkustajajunaa törmäsi nokikkain Perninkissä",
+  "summary": "Kaksi paikallisjunaa törmäsi nokikkain yksiraiteisella D3-liikenteenohjausradalla Perninkin ja Nové Hamryn välillä. Onnettomuudessa kuoli kaksi ihmistä ja 24 loukkaantui.",
+  "causes": [
+    "Toisen junan kuljettaja lähti kohtaamispaikalta odottamatta vastaantulevaa junaa",
+    "Yksinkertaistetulla D3-rataosalla ei ollut teknistä kulunvalvonta- tai varmistusjärjestelmää inhimillisen virheen estämiseksi"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "Drážní inspekce",
+    "status": "report",
+    "reportUrl": "https://di.gov.cz/files/uploads/Zpravy/MU/DI_Pernink_Nove_Hamry_200707.pdf",
+    "reportTitle": "Drážní inspekce – Závěrečná zpráva: Pernink – Nové Hamry (07.07.2020)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "Drážní inspekce – Loppuraportti: Pernink–Nové Hamry (PDF)",
+      "u": "https://di.gov.cz/files/uploads/Zpravy/MU/DI_Pernink_Nove_Hamry_200707.pdf",
+      "d": "2021-07-07"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (DI-loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2022-05-09",
+  "published": "2022-05-09",
+  "country": "AT",
+  "location": "Münchendorf, Ala-Itävalta (Pottendorfer Linie)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 1,
+  "injuries": 13,
+  "casualtyNote": "1 kuollut, 13 loukkaantunutta",
+  "title": "Raaberbahn-aluejuna suistui raiteilta Münchendorfissa",
+  "summary": "Raaberbahnin matkustajajuna (7657) suistui raiteilta ja kaatui penkereelle Münchendorfin asemalla Pottendorfin radalla. Yksi matkustaja kuoli ja 13 ihmistä loukkaantui, osa vakavasti.",
+  "causes": [
+    "Juna ajoi vaihteeseen huomattavasti sallittua poikkeavan raiteen nopeusrajoitusta suuremmalla nopeudella"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "SUB",
+    "status": "report",
+    "reportUrl": "https://www.bmimi.gv.at/sub/berichte/schiene/2022/0522_zugentgleisung_bf_muenchendorf_275834.html",
+    "reportTitle": "SUB – Zugentgleisung Zug 7657 im Bf Münchendorf (09.05.2022)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "SUB (BMIMI) – Loppuraportti: Zugentgleisung Zug 7657 im Bf Münchendorf",
+      "u": "https://www.bmimi.gv.at/sub/berichte/schiene/2022/0522_zugentgleisung_bf_muenchendorf_275834.html",
+      "d": "2024-05-01"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (SUB-loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

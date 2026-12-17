@@ -1,0 +1,42 @@
+{
+  "date": "2017-12-14",
+  "published": "2017-12-14",
+  "country": "FR",
+  "location": "Millas, Pyrénées-Orientales",
+  "category": "level_crossing",
+  "severity": "fatal",
+  "fatalities": 6,
+  "injuries": 18,
+  "casualtyNote": "6 kuollutta koululaista, 18 loukkaantunutta",
+  "title": "Aluejuna törmäsi koulubussiin tasoristeyksessä Millasissa",
+  "summary": "TER-aluejuna törmäsi koulubussiin puomein varustetussa tasoristeyksessä nro 25 Millasissa Etelä-Ranskassa. Kuusi koululaista kuoli ja 18 loukkaantui vakavasti.",
+  "causes": [
+    "BEA-TT:n tutkinnan mukaan tasoristeyksen puomit ja varoitusvalot toimivat moitteettomasti",
+    "Linja-auto ajoi suljettuun tasoristeykseen, koska kuljettaja ei havainnut sen olevan suljettu"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "BEA-TT",
+    "status": "report",
+    "reportUrl": "https://www.bea-tt.developpement-durable.gouv.fr/millas-66-14-12-2017-collision-entre-un-train-de-r264.html",
+    "reportTitle": "BEA-TT – Rapport d'enquête technique: Millas (14.12.2017)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BEA-TT – Loppuraportti: Collision au PN 25 à Millas",
+      "u": "https://www.bea-tt.developpement-durable.gouv.fr/millas-66-14-12-2017-collision-entre-un-train-de-r264.html",
+      "d": "2019-05-16"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (BEA-TT-loppuraportti 05/2019)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

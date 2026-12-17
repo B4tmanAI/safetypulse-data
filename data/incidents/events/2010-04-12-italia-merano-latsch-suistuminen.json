@@ -1,0 +1,46 @@
+{
+  "date": "2010-04-12",
+  "published": "2010-04-12",
+  "country": "IT",
+  "location": "Latsch–Kastelbell, Merano (Vinschgaubahn, Etelä-Tiroli)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 9,
+  "injuries": 28,
+  "casualtyNote": "9 kuollutta, 28 loukkaantunutta",
+  "title": "Vinschgaubahn-aluejuna suistui maanvyöryyn Meranon lähellä",
+  "summary": "Vinschgaun laakson aluejuna suistui raiteilta rinteen yläpuolelta vyöryneen muta- ja kivivyöryn vuoksi Latschin ja Kastelbellin välillä lähellä Meranoa. Yhdeksän matkustajaa kuoli ja 28 loukkaantui.",
+  "causes": [
+    "Rinteessä rikkoutunut maatalouden kasteluputki kyllästi maaperän vedellä ja laukaisi maanvyöryn raiteille juuri junan kohdalla"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "DiGIFeMa",
+    "status": "report",
+    "reportUrl": null,
+    "reportTitle": "DiGIFeMa – Val Venosta / Laces (12.04.2010)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BBC: Italy train crash in South Tyrol kills nine",
+      "u": "https://news.bbc.co.uk/1/hi/world/europe/8615002.stm",
+      "d": "2010-04-12"
+    },
+    {
+      "t": "ANSA: Disastro treno Val Venosta",
+      "u": "https://www.ansa.it/web/notizie/regioni/trentino/2013/01/25/Prima-udienza-disastro-treno-Venosta_8137223.html",
+      "d": "2013-01-25"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (2010–2026 täydennys)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

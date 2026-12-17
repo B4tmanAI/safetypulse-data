@@ -1,0 +1,47 @@
+{
+  "date": "2013-07-24",
+  "published": "2013-07-24",
+  "country": "ES",
+  "location": "Angrois, Santiago de Compostela (Galicia)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 80,
+  "injuries": 144,
+  "casualtyNote": "80 kuollutta, 144 loukkaantunutta",
+  "title": "Alvia-suurnopeusjuna suistui kaarteessa Santiago de Compostelassa",
+  "summary": "Madridista Ferroliin matkannut Renfen Alvia-suurnopeusjuna suistui jyrkässä A Grandeiran kaarteessa Angroisissa lähellä Santiago de Compostelaa ja törmäsi betonimuuriin. Kyseessä oli yksi Euroopan 2000-luvun pahimmista junaturmista: 80 ihmistä kuoli ja 144 loukkaantui.",
+  "causes": [
+    "Juna ajoi 80 km/h rajoitettuun kaarteeseen 179 km/h nopeudella kuljettajan tarkkaavaisuuden herpaannuttua työpuhelun aikana",
+    "ERTMS-kulunvalvonta ei ollut käytössä siirtymäalueella ennen kaarretta, eikä ASFA-järjestelmä valvonut nopeuden pudotusta ennen jyrkkää kaarretta"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "CIAF",
+    "status": "report",
+    "reportUrl": null,
+    "reportTitle": "CIAF – Expediente 0054/2013 (Santiago de Compostela)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BBC: Spain train crash in Santiago de Compostela",
+      "u": "https://www.bbc.co.uk/news/world-europe-23442018",
+      "d": "2013-07-25"
+    },
+    {
+      "t": "El País: Accidente ferroviario en Santiago de Compostela",
+      "u": "https://politica.elpais.com/politica/2013/07/25/actualidad/1374714207_417911.html",
+      "d": "2013-07-25"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (CIAF Expediente 0054/2013)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

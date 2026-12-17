@@ -1,0 +1,47 @@
+{
+  "date": "2022-02-14",
+  "published": "2022-02-14",
+  "country": "DE",
+  "location": "Ebenhausen-Schäftlarn, Baijeri (Isartalbahn S7)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 1,
+  "injuries": 51,
+  "casualtyNote": "1 kuollut, 51 loukkaantunutta",
+  "title": "Kaksi S-Bahn-junaa törmäsi nokikkain Ebenhausen-Schäftlarnissa",
+  "summary": "Kaksi Münchenin S7-linjan lähijunaa törmäsi nokikkain yksiraiteisella rataosuudella Ebenhausen-Schäftlarnin aseman lähellä. Yksi matkustaja kuoli ja 51 ihmistä loukkaantui.",
+  "causes": [
+    "Veturinkuljettaja ohitti seis-opastimen ja sai PZB-hätäjarrutuksen",
+    "Kuljettaja vapautti kulunvalvonnan hätäjarrutuksen ja jatkoi matkaa ilman pakollista yhteydenottoa liikenteenohjaajaan"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "BEU",
+    "status": "report",
+    "reportUrl": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Downloads/BEU/Untersuchungsberichte/2022/238_Ebenhausen-Schaeftlarn.pdf?__blob=publicationFile&v=3",
+    "reportTitle": "BEU – Untersuchungsbericht 238: Ebenhausen-Schäftlarn (14.02.2022)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BEU – Loppuraportti: Zugkollision Bf Ebenhausen-Schäftlarn (PDF)",
+      "u": "https://www.eisenbahn-unfalluntersuchung.de/SharedDocs/Downloads/BEU/Untersuchungsberichte/2022/238_Ebenhausen-Schaeftlarn.pdf?__blob=publicationFile&v=3",
+      "d": "2025-02-14"
+    },
+    {
+      "t": "Der Spiegel: S-Bahn-Unglück bei Ebenhausen-Schäftlarn",
+      "u": "https://www.spiegel.de/panorama/justiz/bayern-lokfuehrer-nach-s-bahn-unglueck-es-war-ein-fehler-von-mir-ganz-klar-a-ff2aa8ad-72a8-4676-87f0-5279bbb8f839",
+      "d": "2023-07-01"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (BEU-loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

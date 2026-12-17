@@ -1,0 +1,47 @@
+{
+  "date": "2010-02-15",
+  "published": "2010-02-15",
+  "country": "BE",
+  "location": "Buizingen, Halle (Brysselin eteläpuoli)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 19,
+  "injuries": 171,
+  "casualtyNote": "19 kuollutta, 171 loukkaantunutta",
+  "title": "Kaksi matkustajajunaa törmäsi aamuruuhkassa Buizingenissa",
+  "summary": "Paikallisjuna ja InterCity-juna törmäsivät aamuruuhkassa lumisissa olosuhteissa Buizingenissa Hallen lähellä Brysselin eteläpuolella. Kyseessä oli Belgian modernin historian pahin junaturma: 19 ihmistä kuoli ja 171 loukkaantui.",
+  "causes": [
+    "Paikallisjuna ohitti punaisen seis-opastimen ja ajautui vastaantulevan InterCity-junan kulkutielle",
+    "Junan kalustossa ei ollut TBL1+-kulunvalvontajärjestelmää, joka olisi estänyt punaisen opastimen ohituksen"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "OOOE / OIB",
+    "status": "report",
+    "reportUrl": "https://mobilit.belgium.be/sites/default/files/OOOE/2010/rapport_fr.pdf",
+    "reportTitle": "OOOE – Rapport d'enquête de sécurité: Collision de trains à Buizingen (15.02.2010)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "OOOE (Mobilit Belgium) – Loppuraportti: Collision à Buizingen (PDF)",
+      "u": "https://mobilit.belgium.be/sites/default/files/OOOE/2010/rapport_fr.pdf",
+      "d": "2012-05-03"
+    },
+    {
+      "t": "BBC: Belgian train crash in Buizingen kills 18+",
+      "u": "https://news.bbc.co.uk/2/hi/europe/8515855.stm",
+      "d": "2010-02-15"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (OOOE-loppuraportti 05/2012)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

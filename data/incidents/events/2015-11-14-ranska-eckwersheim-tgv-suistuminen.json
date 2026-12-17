@@ -1,0 +1,47 @@
+{
+  "date": "2015-11-14",
+  "published": "2015-11-14",
+  "country": "FR",
+  "location": "Eckwersheim, Bas-Rhin (LGV Est)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 11,
+  "injuries": 42,
+  "casualtyNote": "11 kuollutta, 42 loukkaantunutta (21 vakavasti)",
+  "title": "TGV-koeajojuna suistui raiteilta ja syöksyi kanavaan Eckwersheimissa",
+  "summary": "Uuden LGV Est -suurnopeusradan käyttöönottokokeessa ollut TGV-koeajojuna suistui kaarteessa ja syöksyi osittain Marne–Rein-kanavaan Eckwersheimissa. Kyseessä oli TGV-historian ensimmäinen kuolemaan johtanut suistuminen: 11 ihmistä kuoli ja 42 loukkaantui.",
+  "causes": [
+    "Juna ajoi kaarteeseen 255 km/h nopeudella sallitun 176 km/h sijasta myöhästyneen jarrutuksen vuoksi",
+    "Koeajon aikana kulunvalvontajärjestelmät oli kytketty pois käytöstä ja ohjaamossa oli ylimääräisiä henkilöitä sekä puutteellinen vastuunjako"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "BEA-TT",
+    "status": "report",
+    "reportUrl": "https://www.bea-tt.developpement-durable.gouv.fr/eckwersheim-67-14-11-2015-deraillement-d-une-rame-r239.html",
+    "reportTitle": "BEA-TT – Rapport d'enquête technique 2015-016: Eckwersheim (14.11.2015)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BEA-TT – Tutkintasivu: Déraillement d'une rame TGV d'essai à Eckwersheim",
+      "u": "https://www.bea-tt.developpement-durable.gouv.fr/eckwersheim-67-14-11-2015-deraillement-d-une-rame-r239.html",
+      "d": "2017-05-03"
+    },
+    {
+      "t": "BEA-TT – Loppuraportti 2015-016 (PDF)",
+      "u": "https://www.bea-tt.developpement-durable.gouv.fr/IMG/pdf/rapport_beatt_2015-016.pdf",
+      "d": "2017-05-03"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (BEA-TT-loppuraportti 05/2017)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

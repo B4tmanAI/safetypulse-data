@@ -1,0 +1,47 @@
+{
+  "date": "2012-03-03",
+  "published": "2012-03-04",
+  "country": "PL",
+  "location": "Chałupki, Szczekociny (Varsova–Krakova-rata)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 16,
+  "injuries": 57,
+  "casualtyNote": "16 kuollutta, 57 loukkaantunutta",
+  "title": "Kaksi matkustajajunaa törmäsi nokikkain Szczekocinyssa",
+  "summary": "Kaksi vastakkaisiin suuntiin kulkenutta kaukoliikennejunaa törmäsi nokikkain samalla raiteella Szczekocinyn lähellä Etelä-Puolassa. Onnettomuudessa kuoli 16 ihmistä ja 57 loukkaantui.",
+  "causes": [
+    "Kahden liikenteenohjauspaikan virheellisen reitityksen ja puutteellisen viestinnän seurauksena junat ohjattiin samalle raiteelle vastakkain",
+    "Vaihteen ja opastinjärjestelmän häiriötilanteessa poikkeusmenettelyitä sovellettiin virheellisesti"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "PKBWK",
+    "status": "report",
+    "reportUrl": "https://www.gov.pl/attachment/ef563d3f-cfb4-4c35-a34f-48841f21d38d",
+    "reportTitle": "PKBWK – Raport końcowy: Szczekociny (03.03.2012)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "PKBWK (gov.pl) – Loppuraportti: Szczekociny (PDF)",
+      "u": "https://www.gov.pl/attachment/ef563d3f-cfb4-4c35-a34f-48841f21d38d",
+      "d": "2013-02-15"
+    },
+    {
+      "t": "BBC: Poland train crash in Szczekociny leaves 16 dead",
+      "u": "https://www.bbc.co.uk/news/world-europe-17248735",
+      "d": "2012-03-04"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (PKBWK-loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

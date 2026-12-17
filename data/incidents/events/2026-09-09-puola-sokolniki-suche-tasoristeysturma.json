@@ -1,0 +1,39 @@
+{
+  "date": "2026-09-09",
+  "published": "2026-09-09",
+  "country": "PL",
+  "location": "Sokolniki Suche, Masovia (Tomaszów Mazowiecki–Radom)",
+  "category": "level_crossing",
+  "severity": "fatal",
+  "fatalities": 1,
+  "injuries": 20,
+  "casualtyNote": "1 kuollut, noin 20 loukkaantunutta",
+  "title": "PKP Intercity -juna törmäsi betoniautoon tasoristeyksessä Sokolniki Suchessa",
+  "summary": "Lublinista Szczeciniin matkannut PKP Intercity -kaukoliikennejuna törmäsi tasoristeykseen ajaneeseen betonimyllyautoon Sokolniki Suchessa. Veturin ja useiden vaunujen suistuttua raiteilta yksi matkustaja kuoli ja noin 20 ihmistä loukkaantui.",
+  "causes": [],
+  "causeStatus": "under_investigation",
+  "investigation": {
+    "body": "PKBWK",
+    "status": "ongoing",
+    "reportUrl": null,
+    "reportTitle": null,
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BBC: Poland train crash in Sokolniki Suche",
+      "u": "https://www.bbc.co.uk/news/articles/cp30el2dkdlo",
+      "d": "2026-09-09"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (PKBWK-tutkinta käynnissä)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

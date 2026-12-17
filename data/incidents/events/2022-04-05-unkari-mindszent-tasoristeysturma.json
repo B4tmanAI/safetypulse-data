@@ -1,0 +1,41 @@
+{
+  "date": "2022-04-05",
+  "published": "2022-04-05",
+  "country": "HU",
+  "location": "Mindszent (Szentes–Hódmezővásárhely)",
+  "category": "level_crossing",
+  "severity": "fatal",
+  "fatalities": 5,
+  "injuries": 10,
+  "casualtyNote": "5 kuollutta (ajoneuvossa), yli 10 loukkaantunutta",
+  "title": "Matkustajajuna törmäsi pakettiautoon ja suistui Mindszentissä",
+  "summary": "Szentesin ja Hódmezővásárhelyn välillä kulkenut matkustajajuna törmäsi varoitusvalosta piittaamatta tasoristeykseen ajaneeseen pakettiautoon Mindszentissä ja suistui ojaan. Viisi ajoneuvossa ollutta kuoli ja yli kymmenen ihmistä loukkaantui.",
+  "causes": [
+    "Alustavien viranomaistietojen mukaan pakettiauto ajoi tasoristeykseen toimivasta punaisesta varoitusvalosta huolimatta"
+  ],
+  "causeStatus": "preliminary",
+  "investigation": {
+    "body": "KBSZ",
+    "status": "ongoing",
+    "reportUrl": null,
+    "reportTitle": null,
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "AP News: Train-truck collision in southern Hungary kills 5",
+      "u": "https://apnews.com/article/hungary-europe-accidents-f4bb77cad901c687ceaa725d4f8af7e9",
+      "d": "2022-04-05"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (2010–2026 täydennys)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

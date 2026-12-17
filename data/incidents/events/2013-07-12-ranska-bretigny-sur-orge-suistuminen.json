@@ -1,0 +1,47 @@
+{
+  "date": "2013-07-12",
+  "published": "2013-07-12",
+  "country": "FR",
+  "location": "Brétigny-sur-Orge, Essonne (Pariisi–Limoges)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 7,
+  "injuries": 30,
+  "casualtyNote": "7 kuollutta, yli 30 loukkaantunutta",
+  "title": "Intercités-juna suistui vaihteessa Brétigny-sur-Orgessa",
+  "summary": "Pariisista Limogesiin matkannut Intercités 3657 -matkustajajuna suistui raiteilta Brétigny-sur-Orgen aseman tulovaihteessa, jolloin vaunuja kaatui asemalaiturille. Seitsemän ihmistä kuoli ja yli 30 loukkaantui.",
+  "causes": [
+    "Vaihteen pulttiliitoksesta irronnut sidekisko kääntyi ja kiilautui vaihteen risteykseen suistaen junan raiteilta",
+    "Vaihteen tarkastus- ja kunnossapitokäytännöissä oli puutteita, joiden vuoksi liitoksen heikkeneminen jäi havaitsematta"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "BEA-TT",
+    "status": "report",
+    "reportUrl": "https://www.bea-tt.developpement-durable.gouv.fr/bretigny-sur-orge-91-12-07-2013-deraillement-d-un-r198.html",
+    "reportTitle": "BEA-TT – Rapport d'enquête technique 2013-009: Brétigny-sur-Orge",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BEA-TT – Tutkintasivu: Déraillement à Brétigny-sur-Orge",
+      "u": "https://www.bea-tt.developpement-durable.gouv.fr/bretigny-sur-orge-91-12-07-2013-deraillement-d-un-r198.html",
+      "d": "2015-09-18"
+    },
+    {
+      "t": "BEA-TT – Loppuraportti 2013-009 (PDF)",
+      "u": "https://www.bea-tt.developpement-durable.gouv.fr/IMG/pdf/Rapport_BEATT_2013_009-2.pdf",
+      "d": "2015-09-18"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (BEA-TT-loppuraportti 09/2015)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

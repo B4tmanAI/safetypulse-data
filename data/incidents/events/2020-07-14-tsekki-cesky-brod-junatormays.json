@@ -1,0 +1,41 @@
+{
+  "date": "2020-07-14",
+  "published": "2020-07-14",
+  "country": "CZ",
+  "location": "Český Brod (Praha–Kolín)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 1,
+  "injuries": 35,
+  "casualtyNote": "1 kuollut (veturinkuljettaja), 35 loukkaantunutta",
+  "title": "Lähijuna törmäsi pysähtyneen tavarajunan perään Český Brodissa",
+  "summary": "CityElefant-lähijuna (Os 9359) törmäsi pysähtyneen tavarajunan perään Český Brodin lähellä Prahan itäpuolella. Lähijunan kuljettaja kuoli ja 35 matkustajaa loukkaantui.",
+  "causes": [
+    "Veturinkuljettaja ei pysäyttänyt junaa seis-opastimelle äkillisen sairauskohtauksen vuoksi"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "Drážní inspekce",
+    "status": "report",
+    "reportUrl": "https://di.gov.cz/mimoradne-udalosti/setrene-mimoradne-udalosti-a-zaverecne-zpravy/cesky-brod-2020",
+    "reportTitle": "Drážní inspekce – Závěrečná zpráva: Český Brod (14.07.2020)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "Drážní inspekce – Loppuraportti: Český Brod 2020",
+      "u": "https://di.gov.cz/mimoradne-udalosti/setrene-mimoradne-udalosti-a-zaverecne-zpravy/cesky-brod-2020",
+      "d": "2021-07-14"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (DI-loppuraportti)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

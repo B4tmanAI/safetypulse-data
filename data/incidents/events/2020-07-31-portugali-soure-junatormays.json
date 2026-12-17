@@ -1,0 +1,47 @@
+{
+  "date": "2020-07-31",
+  "published": "2020-07-31",
+  "country": "PT",
+  "location": "Soure (Linha do Norte)",
+  "category": "collision",
+  "severity": "fatal",
+  "fatalities": 2,
+  "injuries": 44,
+  "casualtyNote": "2 kuollutta (ratatyökoneen miehistö), 44 loukkaantunutta",
+  "title": "Alfa Pendular -suurnopeusjuna törmäsi ratatyökoneeseen Souressa",
+  "summary": "Lissabonista Bragaan matkannut Alfa Pendular -suurnopeusjuna törmäsi pääradalle siirtyneeseen ajolankojen huoltoajoneuvoon Souren aseman lähellä. Kaksi ratatyökoneen työntekijää kuoli ja 44 matkustajaa sekä henkilökunnan jäsentä loukkaantui.",
+  "causes": [
+    "Ratatyökoneen miehistö ohitti punaisen opastimen ja siirtyi pääradalle erehtyen viereisen raiteen opasteesta",
+    "Ratatyökoneessa ei ollut CONVEL-kulunvalvontajärjestelmää aiemmasta turvallisuussuosituksesta huolimatta"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "GPIAAF",
+    "status": "report",
+    "reportUrl": "https://www.gpiaaf.gov.pt/upload/processos/d055088.pdf",
+    "reportTitle": "GPIAAF – Relatório Final de Investigação de Segurança: Soure (31.07.2020)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "GPIAAF – Loppuraportti: Colisão em Soure (PDF)",
+      "u": "https://www.gpiaaf.gov.pt/upload/processos/d055088.pdf",
+      "d": "2021-10-01"
+    },
+    {
+      "t": "BBC: Portugal train crash kills two and injures dozens",
+      "u": "https://www.bbc.co.uk/news/world-europe-53615259",
+      "d": "2020-07-31"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (GPIAAF-loppuraportti 10/2021)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

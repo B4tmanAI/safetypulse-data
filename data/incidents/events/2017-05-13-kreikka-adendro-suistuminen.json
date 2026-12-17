@@ -1,0 +1,47 @@
+{
+  "date": "2017-05-13",
+  "published": "2017-05-14",
+  "country": "EL",
+  "location": "Adendro (Ateena–Thessaloniki-päärata)",
+  "category": "derailment",
+  "severity": "fatal",
+  "fatalities": 3,
+  "injuries": 10,
+  "casualtyNote": "3 kuollutta, 10 loukkaantunutta",
+  "title": "InterCity-juna suistui ylinopeudella rakennukseen Adendrossa",
+  "summary": "Ateenasta Thessalonikiin matkannut InterCity 58 -matkustajajuna suistui raiteilta ja törmäsi radanvarren asuinrakennukseen Adendrossa Pohjois-Kreikassa. Kolme ihmistä kuoli ja kymmenen loukkaantui.",
+  "causes": [
+    "Juna ajoi vaihteeseen huomattavasti sallittua nopeusrajoitusta suuremmalla nopeudella",
+    "Rataosuudella ei ollut toimivaa automaattista kulunvalvontajärjestelmää ylinopeuden estämiseksi"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "Kreikan rautatieonnettomuustutkintakomissio",
+    "status": "report",
+    "reportUrl": null,
+    "reportTitle": "Adendro IC 58 – virallinen tutkintaselostus (2017)",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "BBC: Greece train derails and hits house near Adendro",
+      "u": "https://www.bbc.co.uk/news/world-europe-39912678",
+      "d": "2017-05-14"
+    },
+    {
+      "t": "Reuters: Train derails in northern Greece, crashes into house",
+      "u": "https://uk.reuters.com/article/uk-greece-train-idUKKBN1890TU?il=0",
+      "d": "2017-05-14"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (2010–2026 täydennys)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}

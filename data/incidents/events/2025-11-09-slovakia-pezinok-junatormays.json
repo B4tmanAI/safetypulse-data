@@ -1,0 +1,42 @@
+{
+  "date": "2025-11-09",
+  "published": "2025-11-09",
+  "country": "SK",
+  "location": "Pezinok (Bratislava–Žilina-päärata)",
+  "category": "collision",
+  "severity": "major",
+  "fatalities": 0,
+  "injuries": 79,
+  "casualtyNote": "Ei kuolleita, noin 79 loukkaantunutta",
+  "title": "Pikajuna törmäsi aluejunan perään Pezinokissa",
+  "summary": "Košicesta Bratislavaan kulkenut pikajuna törmäsi aluejunan perään Pezinokin aseman läheisyydessä. Kukaan ei menehtynyt, mutta kymmeniä matkustajia loukkaantui ja vietiin sairaalahoitoon.",
+  "causes": [
+    "Liikenneministeriön tutkinnan mukaan kuljettaja lähti asemalta punaisen seis-opasteen vastaisesti",
+    "ETCS-kulunvalvonnan puuttuminen kalustosta ei estänyt opastimen ohitusta"
+  ],
+  "causeStatus": "confirmed",
+  "investigation": {
+    "body": "Slovakian liikenneministeriön tutkintayksikkö",
+    "status": "report",
+    "reportUrl": null,
+    "reportTitle": "Pezinok 09.11.2025 – liikenneministeriön tutkintaselostus",
+    "eraUrl": null
+  },
+  "finland": false,
+  "sources": [
+    {
+      "t": "STVR / Radio Slovakia International: Zugunglück bei Pezinok",
+      "u": "https://dersi.stvr.sk/clanky/nachrichten/421069/zugungluck-bei-pezinok",
+      "d": "2025-11-10"
+    }
+  ],
+  "origin": "manuaalinen",
+  "lastChecked": "2026-12-17",
+  "updates": [
+    {
+      "d": "2026-12-17",
+      "note": "Pohja-aineiston kirjaus (2010–2026 täydennys)"
+    }
+  ],
+  "updatedAt": "2026-12-17T11:46:00+02:00"
+}
