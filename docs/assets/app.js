@@ -2,14 +2,27 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
+const SAFE_FLAG_RE = /^[a-z0-9_-]+$/i;
+const safeFlagKey = k => (typeof k === "string" && SAFE_FLAG_RE.test(k) ? k : "");
+const safeHttpUrl = u => (typeof u === "string" && /^https?:\/\//i.test(u.trim()) ? u.trim() : "");
+const applyStyle = (n, css) => {
+  if (!css || typeof css !== "string") return;
+  for (const decl of css.split(";")) {
+    const idx = decl.indexOf(":");
+    if (idx === -1) continue;
+    const prop = decl.slice(0, idx).trim();
+    const val = decl.slice(idx + 1).trim();
+    if (prop && val) n.style.setProperty(prop, val);
+  }
+};
 const el = (t, a = {}, ...kids) => {
   const n = document.createElement(t);
   for (const [k, v] of Object.entries(a)) {
     if (v == null || v === false) continue;
     if (k === "class") n.className = v;
-    else if (k === "style") n.style.cssText = v;
+    else if (k === "style") applyStyle(n, String(v));
     else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
-    else if (k === "href") { if (/^https?:\/\//i.test(String(v))) n.setAttribute(k, v); }
+    else if (k === "href") { const su = safeHttpUrl(String(v)); if (su) n.setAttribute(k, su); }
     else n.setAttribute(k, String(v));
   }
   for (const c of kids.flat()) {
@@ -22,7 +35,9 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const svgEl = (t, a = {}, ...kids) => {
   const n = document.createElementNS(SVG_NS, t);
   for (const [k, v] of Object.entries(a)) {
-    if (v != null && v !== false) n.setAttribute(k, String(v));
+    if (v == null || v === false) continue;
+    if (k === "style") applyStyle(n, String(v));
+    else n.setAttribute(k, String(v));
   }
   for (const c of kids.flat()) {
     if (c == null || c === false) continue;
@@ -534,7 +549,7 @@ function renderLineSvg(container, legendEl, years, series, opts = {}) {
     }
     s.vals.forEach((v, i) => {
       if (v == null) return;
-      const flg = s.flags && s.flags[i];
+      const flg = safeFlagKey(s.flags && s.flags[i]);
       const tip = `${s.label} (${years[i]}): ${fmtNum(v)}${opts.unitSuffix || ""}` +
         (flg && IDX.flags[flg] ? ` · ${IDX.flags[flg].label}` : "");
       const ptEl = svgEl("circle", {
@@ -1298,8 +1313,9 @@ async function renderExplorer() {
     tr.append(el("th", {scope: "row"}, `${r.cc} · ${r.name}`));
     r.vals.forEach((v, idx) => {
       const flg = st.exFlags ? r.flags[idx] : null;
-      const tip = flg && IDX.flags[flg] ? `${r.name} ${yearsSlice[idx]}: ${IDX.flags[flg].label}` : null;
-      tr.append(el("td", {class: "num" + (flg ? ` flag-${flg}` : ""), title: tip}, fmtNum(v)));
+      const safeFlg = safeFlagKey(flg);
+      const tip = safeFlg && IDX.flags[safeFlg] ? `${r.name} ${yearsSlice[idx]}: ${IDX.flags[safeFlg].label}` : null;
+      tr.append(el("td", {class: "num" + (safeFlg ? ` flag-${safeFlg}` : ""), title: tip}, fmtNum(v)));
     });
     tbody.append(tr);
   });
@@ -1308,7 +1324,8 @@ async function renderExplorer() {
   const flLeg = $("exFlagLegend"); flLeg.textContent = "";
   if (st.exFlags) {
     Object.entries(IDX.flags).forEach(([k, info]) => {
-      flLeg.append(el("span", {}, el("i", {class: "swatch", style: `background:var(--f-${k})`}), info.label));
+      const sk = safeFlagKey(k);
+      if (sk) flLeg.append(el("span", {}, el("i", {class: "swatch", style: `background:var(--f-${sk})`}), info.label));
     });
   }
 
@@ -1865,7 +1882,8 @@ function renderSources() {
 
   const sf = $("srcFlags"); sf.textContent = "";
   Object.entries(IDX.flags).forEach(([k, info]) => {
-    sf.append(el("span", {}, el("i", {class: "swatch", style: `background:var(--f-${k})`}), `${info.label} (${info.en})`));
+    const sk = safeFlagKey(k);
+    if (sk) sf.append(el("span", {}, el("i", {class: "swatch", style: `background:var(--f-${sk})`}), `${info.label} (${info.en})`));
   });
 
   $("srcScope").textContent = STATUS && STATUS.eraLastUpdate ? `ERA-julkaisu ${fmtDateFi(STATUS.eraLastUpdate)}` : "";
@@ -1996,8 +2014,8 @@ function exportIncidentsCsv() {
       (it.causes || []).join(" | "),
       inv.body || "",
       invSt[inv.status] || inv.status || "",
-      inv.reportUrl || inv.eraUrl || "",
-      (it.sources || []).map(s => s.u).join(" ")
+      safeHttpUrl(inv.reportUrl || inv.eraUrl || ""),
+      (it.sources || []).map(s => safeHttpUrl(s.u)).filter(Boolean).join(" ")
     ].map(esc).join(";"));
   });
   const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {type: "text/csv;charset=utf-8"});
