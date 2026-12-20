@@ -5,7 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Rautatieturvallisuus · SafetyPulse</title>
+<meta name="theme-color" content="#1d5a7e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Euroopan unionin rautatieviraston (ERA) Common Safety Indicators (CSI) -tilastojen seuranta ja analyysityökalu.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rautatieturvallisuus · SafetyPulse">
+<meta property="og:description" content="Euroopan unionin rautatieviraston (ERA) Common Safety Indicators (CSI) -tilastojen seuranta ja analyysityökalu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5a7e'/%3E%3Crect x='11' y='5' width='10' height='17' rx='5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='16' y1='22' x2='16' y2='27' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='12' y1='27' x2='20' y2='27' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10.2' r='2.3' fill='%235bc48c'/%3E%3Ccircle cx='16' cy='16.8' r='2.1' fill='%236fb3db' opacity='.5'/%3E%3C/svg%3E">
 <script>try{const t=localStorage.getItem("tk-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -630,7 +635,12 @@ footer{font-size:12px;color:var(--muted)}
     </section>
 
     <section class="panel" aria-label="Onnettomuus- ja tutkintaraporttiseuranta">
-      <header><h2>Merkittävien onnettomuuksien ja tutkintaraporttien seuranta</h2><span class="eyebrow" id="incSrcScope"></span></header>
+      <header>
+        <div>
+          <h2>Merkittävien onnettomuuksien ja tutkintaraporttien seuranta</h2>
+        </div>
+        <span class="eyebrow" id="incSrcScope">Viikoittainen seuranta</span>
+      </header>
       <p style="margin-top:0"><strong>Onnettomuudet</strong>-välilehti kokoaa merkittävimmät eurooppalaiset rautatieonnettomuudet sekä kansallisten tutkintaviranomaisten (NIB) ja ERA:n <a href="https://www.era.europa.eu/era-folder/accident-investigation" target="_blank" rel="noopener noreferrer">Rail Accident Investigation</a> -portaalin julkaisemat tutkintaraportit keskeisine syineen. Tietoja päivitetään viikoittain, ja ne täydentävät vuosittaisia ERA CSI -tilastoja.</p>
       <p class="chart-note" style="margin-bottom:12px">Keskeiset syyt kirjataan ainoastaan tutkintaviranomaisen alustavan tiedotteen tai loppuraportin perusteella — uutisvaiheessa olevien onnettomuuksien syyt täydentyvät vasta tutkinnan edetessä.</p>
       <div class="scroll"><table class="logtbl" id="incSrcTable"></table></div>
@@ -665,7 +675,6 @@ footer{font-size:12px;color:var(--muted)}
           <h2>Merkittävimmät onnettomuudet ja tutkintaraportit</h2>
           <p class="chart-note" id="incTableSub" style="margin-top:2px"></p>
         </div>
-        <span class="eyebrow" id="incUpdatedChip"></span>
       </header>
       <div class="scroll">
         <table class="logtbl inc-tbl" id="incTable"></table>
@@ -674,7 +683,7 @@ footer{font-size:12px;color:var(--muted)}
     </section>
   </div>
 
-  <footer>SafetyPulse · Epävirallinen visualisointi · Lähde: © <a href="https://www.era.europa.eu/domains/accident-incident/common-safety-indicators-csis" target="_blank" rel="noopener noreferrer">European Union Agency for Railways (ERA), Common Safety Indicators</a> · <button class="reset" id="footerSourcesBtn" type="button">Lähteet ja menetelmät</button>. Tarkista sitovat viralliset luvut aina ERA:n alkuperäisestä julkaisusta.</footer>
+  <footer id="foot">SafetyPulse · Epävirallinen visualisointi · Lähde: © <a href="https://www.era.europa.eu/domains/accident-incident/common-safety-indicators-csis" target="_blank" rel="noopener noreferrer">European Union Agency for Railways (ERA), Common Safety Indicators</a>. Tarkista sitovat viralliset luvut aina ERA:n alkuperäisestä julkaisusta. <button class="reset" id="footerSourcesBtn" type="button">Lähteet ja menetelmät →</button></footer>
 </div>
 
 <script>
@@ -823,6 +832,11 @@ function fmtDateFi(iso) {
   if (!m) return String(iso);
   return `${+m[3]}.${+m[2]}.${m[1]}`;
 }
+const pad2 = n => String(n).padStart(2, "0");
+function isoDateObj(s) {
+  const d = s ? new Date(s) : null;
+  return d && !Number.isNaN(d.getTime()) ? d : null;
+}
 function median(arr) {
   const s = arr.filter(v => v != null && Number.isFinite(v)).sort((a,b) => a - b);
   if (!s.length) return null;
@@ -831,7 +845,8 @@ function median(arr) {
 }
 
 async function fetchJson(url) {
-  const r = await fetch(url, {cache: "no-cache"});
+  const sep = url.includes("?") ? "&" : "?";
+  const r = await fetch(`${url}${sep}t=${Date.now()}`, {cache: "no-store"});
   if (!r.ok) throw new Error(`HTTP ${r.status} (${url})`);
   return r.json();
 }
@@ -1029,61 +1044,132 @@ function renderWinChips(container, currentWin, onChange) {
 }
 
 /* Teemanappi (jaettu tk-theme) */
+const mqDark = matchMedia("(prefers-color-scheme: dark)");
+function effTheme() {
+  return document.documentElement.dataset.theme || (mqDark.matches ? "dark" : "light");
+}
+function paintThemeBtn() {
+  const d = effTheme() === "dark";
+  const b = $("themeBtn");
+  b.textContent = d ? "\u2600\uFE0E" : "\u263E";
+  const l = d ? "Vaihda vaaleaan teemaan" : "Vaihda tummaan teemaan";
+  b.setAttribute("aria-label", l);
+  b.title = l;
+}
 function initTheme() {
-  const btn = $("themeBtn");
-  const cur = () => document.documentElement.dataset.theme ||
-    (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
-  const paint = () => {
-    const d = cur() === "dark";
-    btn.textContent = d ? "☀" : "☾";
-    btn.title = d ? "Vaihda vaaleaan teemaan" : "Vaihda tummaan teemaan";
-    btn.setAttribute("aria-label", btn.title);
-  };
-  btn.addEventListener("click", () => {
-    const next = cur() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("tk-theme", next); } catch (e) {}
-    paint();
+  $("themeBtn").addEventListener("click", () => {
+    const n = effTheme() === "dark" ? "light" : "dark";
+    const r = document.documentElement;
+    if (n === (mqDark.matches ? "dark" : "light")) {
+      delete r.dataset.theme;
+      try { localStorage.removeItem("tk-theme"); } catch (e) {}
+    } else {
+      r.dataset.theme = n;
+      try { localStorage.setItem("tk-theme", n); } catch (e) {}
+    }
+    paintThemeBtn();
   });
-  paint();
+  mqDark.addEventListener("change", paintThemeBtn);
+  paintThemeBtn();
 }
 
 /* Välilehdet */
-function goTab(name) {
+const TABS = ["yleiskuva", "onnettomuudet", "selain", "vertailu", "suomi", "korrelaatio", "lahteet"];
+function showTab(name) {
+  if (!TABS.includes(name)) name = "yleiskuva";
   st.tab = name;
-  document.querySelectorAll(".tab").forEach(b => {
-    const on = b.dataset.tab === name;
+  TABS.forEach(k => {
+    const on = k === name;
+    $("tab-" + k).hidden = !on;
+    const b = $("tabbtn-" + k);
     b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
   });
-  document.querySelectorAll(".tabpanel").forEach(p => {
-    p.hidden = p.id !== `tab-${name}`;
-  });
+  try { localStorage.setItem("sp-tab", name); } catch (e) {}
   renderActiveTab();
 }
+function goTab(name) {
+  if (!TABS.includes(name)) name = "yleiskuva";
+  if (location.hash.slice(1) === name) showTab(name);
+  else location.hash = name;
+  window.scrollTo(0, 0);
+}
 function initTabs() {
-  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
+  window.addEventListener("hashchange", () => {
+    const h = location.hash.slice(1);
+    if (TABS.includes(h)) showTab(h);
+  });
+  document.querySelectorAll(".tab").forEach(b => {
+    b.addEventListener("click", () => goTab(b.dataset.tab));
+    b.addEventListener("keydown", e => {
+      const i = TABS.indexOf(b.dataset.tab);
+      let n = null;
+      if (e.key === "ArrowRight") n = (i + 1) % TABS.length;
+      else if (e.key === "ArrowLeft") n = (i - 1 + TABS.length) % TABS.length;
+      if (n != null) {
+        e.preventDefault();
+        goTab(TABS[n]);
+        $("tabbtn-" + TABS[n]).focus();
+      }
+    });
+  });
   const footerSrc = $("footerSourcesBtn");
   if (footerSrc) {
-    footerSrc.addEventListener("click", () => {
-      goTab("lahteet");
-      window.scrollTo({top: 0, behavior: "smooth"});
-    });
+    footerSrc.addEventListener("click", () => goTab("lahteet"));
   }
   const tabs = document.querySelector(".tabs");
   const updH = () => document.documentElement.style.setProperty("--tabs-h", tabs.offsetHeight + "px");
   updH();
-  addEventListener("resize", updH);
+  if (window.ResizeObserver) new ResizeObserver(updH).observe(tabs);
+  else addEventListener("resize", updH);
 }
 
-/* Tilapalkki */
+/* Tilapalkki (yksi päivitystieto oikeassa yläkulmassa) */
+function setStatus(kind, text) {
+  $("dot").className = "dot" + (kind ? " " + kind : "");
+  $("statusText").textContent = text;
+}
 function renderStatus() {
   if (!STATUS) return;
-  const dot = $("dot"), txt = $("statusText");
   const yrs = STATUS.years || [];
   const span = yrs.length ? `${yrs[0]}–${yrs[yrs.length - 1]}` : "";
-  const era = STATUS.eraLastUpdate ? `päivitetty ${fmtDateFi(STATUS.eraLastUpdate)}` : "";
-  dot.className = "dot live";
-  txt.textContent = ["ERA CSI" + (span ? ` ${span}` : ""), era].filter(Boolean).join(" · ");
+  const stamps = [STATUS.updatedAt, STATUS.incidentsUpdatedAt, STATUS.checkedAt]
+    .map(isoDateObj).filter(Boolean).sort((a, b) => b - a);
+  if (stamps.length) {
+    const d = stamps[0];
+    setStatus("live", `Päivitetty ${d.getDate()}.${d.getMonth() + 1}. klo ${pad2(d.getHours())}.${pad2(d.getMinutes())}`);
+  } else {
+    const era = STATUS.eraLastUpdate ? `Päivitetty ${fmtDateFi(STATUS.eraLastUpdate)}` : "ERA CSI";
+    setStatus("live", era);
+  }
+  const tip = [
+    "ERA CSI" + (span ? ` ${span}` : ""),
+    STATUS.eraLastUpdate ? `ERA-julkaisu ${fmtDateFi(STATUS.eraLastUpdate)}` : "",
+    STATUS.countryCount ? `${STATUS.countryCount} maata` : "",
+    STATUS.indicatorCount ? `${STATUS.indicatorCount} indikaattoria` : "",
+    STATUS.incidentCount ? `${STATUS.incidentCount} onnettomuutta` : "",
+  ].filter(Boolean).join(" · ");
+  $("status").title = tip;
+  renderFooter();
+}
+function renderFooter() {
+  const ft = $("foot");
+  if (!ft) return;
+  const stats = [];
+  if (STATUS && STATUS.countryCount) stats.push(`${STATUS.countryCount} maata`);
+  if (STATUS && STATUS.indicatorCount) stats.push(`${STATUS.indicatorCount} indikaattoria`);
+  if (STATUS && STATUS.incidentCount) stats.push(`${STATUS.incidentCount} onnettomuutta`);
+  ft.replaceChildren(
+    "SafetyPulse · Epävirallinen visualisointi · Lähde: © ",
+    el("a", {
+      href: "https://www.era.europa.eu/domains/accident-incident/common-safety-indicators-csis",
+      target: "_blank",
+      rel: "noopener noreferrer"
+    }, "European Union Agency for Railways (ERA), Common Safety Indicators"),
+    stats.length ? ` · ${stats.join(", ")}.` : ".",
+    " Tarkista sitovat viralliset luvut aina ERA:n alkuperäisestä julkaisusta. ",
+    el("button", {class: "reset", type: "button", onclick: () => goTab("lahteet")}, "Lähteet ja menetelmät →")
+  );
 }
 
 /* SVG-viivakaavio (monisarjainen) */
@@ -2496,9 +2582,7 @@ function renderSources() {
   // Onnettomuus- ja tutkintaraporttiseurannan lähteet
   const incScope = $("incSrcScope");
   if (incScope) {
-    incScope.textContent = INCIDENTS && INCIDENTS.updatedAt
-      ? `Päivitetty ${fmtDateFi(INCIDENTS.updatedAt)}`
-      : "Viikoittainen seuranta";
+    incScope.textContent = "Viikoittainen seuranta";
   }
   const incTbl = $("incSrcTable");
   if (incTbl) {
@@ -2672,7 +2756,6 @@ function renderIncidents() {
 
   const rows = filteredIncidents();
   $("incTableSub").textContent = `Näytetään ${rows.length} / ${allItems.length} kirjatusta onnettomuudesta. Lähde: ERA Accident Investigation, kansalliset tutkintaviranomaiset (NIB) ja luotettavat uutislähteet.`;
-  $("incUpdatedChip").textContent = INCIDENTS && INCIDENTS.updatedAt ? `Päivitetty ${fmtDateFi(INCIDENTS.updatedAt)}` : "";
 
   const tbl = $("incTable");
   tbl.textContent = "";
@@ -2952,30 +3035,58 @@ function initControls() {
   });
 }
 
+const REFRESH_MS = 10 * 60 * 1000;
+let loadedOnce = false;
+async function loadData() {
+  try {
+    const [idxRes, statusRes, incRes] = await Promise.allSettled([
+      fetchJson("data/index.json"),
+      fetchJson("data/status.json"),
+      fetchJson("data/incidents.json")
+    ]);
+    if (idxRes.status === "fulfilled") {
+      const idx = idxRes.value;
+      idx.countryMap = Object.fromEntries(idx.countries.map(c => [c.code, c.name]));
+      idx.indMap = Object.fromEntries(idx.indicators.map(i => [i.code, i]));
+      IDX = idx;
+    }
+    if (statusRes.status === "fulfilled") STATUS = statusRes.value;
+    if (incRes.status === "fulfilled") INCIDENTS = incRes.value;
+    if ((idxRes.status === "rejected" || statusRes.status === "rejected") && !loadedOnce) {
+      throw (idxRes.reason || statusRes.reason || new Error("Datan lataus epäonnistui"));
+    }
+    const first = !loadedOnce;
+    loadedOnce = true;
+    renderStatus();
+    if (first) {
+      initControls();
+      let t = location.hash.slice(1);
+      if (!TABS.includes(t)) {
+        t = "yleiskuva";
+        try { const v = localStorage.getItem("sp-tab"); if (TABS.includes(v)) t = v; } catch (e) {}
+      }
+      showTab(t);
+    } else {
+      if (INCIDENTS && INCIDENTS.incidentCount) {
+        $("n-onnettomuudet").textContent = String(INCIDENTS.incidentCount);
+      }
+      await renderActiveTab();
+    }
+    if ([idxRes, statusRes, incRes].some(x => x.status === "rejected")) {
+      setStatus("warn", "Osa tiedoista ei latautunut. Näytetyt tiedot voivat olla vanhoja.");
+    }
+  } catch (err) {
+    setStatus("warn", "Tietoja ei voitu ladata. Lataa sivu myöhemmin uudelleen.");
+    $("picTitle").textContent = "Tietoja ei voitu ladata";
+    $("picText").textContent = String(err);
+    showTab("yleiskuva");
+  }
+}
 async function boot() {
   initTheme();
   initTabs();
-  try {
-    const [idx, status, incidents] = await Promise.all([
-      fetchJson("data/index.json"),
-      fetchJson("data/status.json"),
-      fetchJson("data/incidents.json").catch(() => null)
-    ]);
-    idx.countryMap = Object.fromEntries(idx.countries.map(c => [c.code, c.name]));
-    idx.indMap = Object.fromEntries(idx.indicators.map(i => [i.code, i]));
-    IDX = idx;
-    STATUS = status;
-    INCIDENTS = incidents;
-    renderStatus();
-    initControls();
-    goTab("yleiskuva");
-  } catch (err) {
-    $("dot").className = "dot warn";
-    $("statusText").textContent = "Datan lataus epäonnistui";
-    $("picTitle").textContent = "Tietoja ei voitu ladata";
-    $("picText").textContent = String(err);
-    goTab("yleiskuva");
-  }
+  await loadData();
+  setInterval(loadData, REFRESH_MS);
 }
 
 boot();
