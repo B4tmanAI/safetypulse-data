@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-18",
+  "published": "2026-12-18",
+  "country": "FI",
+  "location": "Mäntyluodon satama-alue, Pori",
+  "category": "level_crossing",
+  "severity": "major",
+  "fatalities": 0,
+  "injuries": 0,
+  "casualtyNote": "Ei loukkaantuneita",
+  "title": "Juna ja puutavararekka törmäsivät tasoristeyksessä Porin Mäntyluodossa",
+  "summary": "Rikastelastissa ollut juna ja täydessä lastissa ollut puutavararekka törmäsivät tasoristeyksessä Mäntyluodon satama-alueella Porissa perjantaiaamuna. Kukaan ei loukkaantunut, eikä onnettomuudella ollut vaikutuksia satama-alueen ulkopuolelle.",
+  "causes": [],
+  "causeStatus": "under_investigation",
+  "investigation": {
+    "body": null,
+    "status": "initial",
+    "reportUrl": null,
+    "reportTitle": null,
+    "eraUrl": null
+  },
+  "finland": true,
+  "sources": [
+    {
+      "t": "Yle: Porin satama-alueella tasoristeysonnettomuus",
+      "u": "https://yle.fi/a/74-20263058",
+      "d": "2026-12-18"
+    }
+  ],
+  "origin": "viikoittainen",
+  "lastChecked": "2026-12-21",
+  "updates": [],
+  "updatedAt": "2026-12-21T03:11:50+02:00"
+}

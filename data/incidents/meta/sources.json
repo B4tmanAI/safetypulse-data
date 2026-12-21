@@ -5,8 +5,8 @@
       "country": "EU",
       "method": "page",
       "url": "https://www.era.europa.eu/era-folder/accident-investigation",
-      "lastChecked": null,
-      "lastStatus": null,
+      "lastChecked": "2026-12-21T03:09:17+02:00",
+      "lastStatus": "ok",
       "newestSeen": null,
       "newestTitle": null
     },
@@ -15,9 +15,9 @@
       "country": "FI",
       "method": "page",
       "url": "https://turvallisuustutkinta.fi/fi/index/tutkintaselostukset/raideliikenne.html",
-      "lastChecked": null,
-      "lastStatus": null,
-      "newestSeen": null,
+      "lastChecked": "2026-12-21T03:09:17+02:00",
+      "lastStatus": "ok",
+      "newestSeen": "2024-10-15",
       "newestTitle": null
     },
     "raib": {
@@ -25,9 +25,9 @@
       "country": "UK",
       "method": "feed",
       "url": "https://www.gov.uk/government/organisations/rail-accident-investigation-branch.atom",
-      "lastChecked": null,
-      "lastStatus": null,
-      "newestSeen": null,
+      "lastChecked": "2026-12-21T03:09:17+02:00",
+      "lastStatus": "ok",
+      "newestSeen": "2026-12-16",
       "newestTitle": null
     },
     "beu": {
@@ -35,8 +35,8 @@
       "country": "DE",
       "method": "page",
       "url": "https://www.eisenbahn-unfalluntersuchung.de/DE/Untersuchungen/Untersuchungsberichte/untersuchungsberichte_node.html",
-      "lastChecked": null,
-      "lastStatus": null,
+      "lastChecked": "2026-12-21T03:09:17+02:00",
+      "lastStatus": "ok",
       "newestSeen": null,
       "newestTitle": null
     },
@@ -45,9 +45,9 @@
       "country": "SE",
       "method": "page",
       "url": "https://www.shk.se/utredningar/spartrafik",
-      "lastChecked": null,
-      "lastStatus": null,
-      "newestSeen": null,
+      "lastChecked": "2026-12-21T03:09:17+02:00",
+      "lastStatus": "ok",
+      "newestSeen": "2026-11-12",
       "newestTitle": null
     },
     "sh_no": {
@@ -55,9 +55,9 @@
       "country": "NO",
       "method": "page",
       "url": "https://havarikommisjonen.no/Jernbane/Avgitte-rapporter",
-      "lastChecked": null,
-      "lastStatus": null,
-      "newestSeen": null,
+      "lastChecked": "2026-12-21T03:09:17+02:00",
+      "lastStatus": "ok",
+      "newestSeen": "2025-01-22",
       "newestTitle": null
     },
     "beatt": {
@@ -65,8 +65,8 @@
       "country": "FR",
       "method": "page",
       "url": "https://www.bea-tt.developpement-durable.gouv.fr/transports-ferroviaires-et-guides-r12.html",
-      "lastChecked": null,
-      "lastStatus": null,
+      "lastChecked": "2026-12-21T03:09:17+02:00",
+      "lastStatus": "ok",
       "newestSeen": null,
       "newestTitle": null
     },
@@ -75,24 +75,24 @@
       "country": "ES",
       "method": "search",
       "url": "https://www.transportes.gob.es/organos-colegiados/ciaf",
-      "lastChecked": null,
-      "lastStatus": null
+      "lastChecked": "2026-12-21T03:11:50+02:00",
+      "lastStatus": "ok"
     },
     "ovv": {
       "name": "Onderzoeksraad voor Veiligheid (Alankomaat)",
       "country": "NL",
       "method": "search",
       "url": "https://onderzoeksraad.nl/en/",
-      "lastChecked": null,
-      "lastStatus": null
+      "lastChecked": "2026-12-21T03:11:50+02:00",
+      "lastStatus": "ok"
     },
     "sust": {
       "name": "SUST (Sveitsi)",
       "country": "CH",
       "method": "search",
       "url": "https://www.sust.admin.ch/",
-      "lastChecked": null,
-      "lastStatus": null
+      "lastChecked": "2026-12-21T03:11:50+02:00",
+      "lastStatus": "ok"
     }
   }
 }
