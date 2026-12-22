@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Siirry sisältöön</a>
 <div class="wrap">
   <div class="pulse-bar">
     <a class="pulse-brand" href="/"><span aria-hidden="true">←</span><span class="pulse-brand-dot" aria-hidden="true"></span><span>Pulse</span></a>
@@ -44,6 +45,7 @@
     <button class="tab" role="tab" id="tabbtn-lahteet" data-tab="lahteet" aria-controls="tab-lahteet" type="button">Lähteet</button>
   </nav>
 
+  <main id="main-content">
   <!-- 1. YLEISKUVA -->
   <div class="tabpanel" id="tab-yleiskuva" role="tabpanel" aria-labelledby="tabbtn-yleiskuva" hidden>
     <section class="summary" aria-label="Tilannekuva">
@@ -133,7 +135,12 @@
             <option value="r07">Per mrd. tonnikm (R07)</option>
           </select>
         </label>
-        <label class="sel" for="exY0">Vuodet <select id="exY0"></select>–<select id="exY1"></select></label>
+        <div class="sel-group">
+          <label class="sel" for="exY0">Vuodet</label>
+          <select id="exY0" aria-label="Alkuvuosi"></select>
+          <span aria-hidden="true">–</span>
+          <select id="exY1" aria-label="Loppuvuosi"></select>
+        </div>
         <label class="sel"><input type="checkbox" id="exFlags" checked> poikkeamavärit</label>
         <button class="reset" id="exReset" type="button">Palauta</button>
       </div>
@@ -369,11 +376,12 @@
             <option value="r08">Per ratakm (R08)</option>
           </select>
         </label>
-        <label class="sel" for="scYear">Vuosi
+        <div class="sel-group">
+          <label class="sel" for="scYear">Vuosi</label>
           <button class="btn" id="scPrev" type="button" aria-label="Edellinen vuosi">←</button>
           <select id="scYear"></select>
           <button class="btn" id="scNext" type="button" aria-label="Seuraava vuosi">→</button>
-        </label>
+        </div>
         <div class="chips" id="scWin" role="group" aria-label="Hajontakaavion jakso"></div>
       </div>
     </section>
@@ -494,6 +502,7 @@
       <p class="empty-state" id="incEmpty" hidden>Valituilla suodattimilla ei löytynyt onnettomuuksia.</p>
     </section>
   </div>
+  </main>
 
   <footer id="foot">SafetyPulse · Epävirallinen visualisointi · Lähde: © <a href="https://www.era.europa.eu/domains/accident-incident/common-safety-indicators-csis" target="_blank" rel="noopener noreferrer">European Union Agency for Railways (ERA), Common Safety Indicators</a>. Tarkista sitovat viralliset luvut aina ERA:n alkuperäisestä julkaisusta. <button class="reset" id="footerSourcesBtn" type="button">Lähteet ja menetelmät →</button></footer>
 </div>
